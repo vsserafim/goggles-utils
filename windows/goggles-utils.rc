@@ -1,0 +1,41 @@
+// The resources of the two executables: the icon, the manifest (visual styles, per-monitor DPI and
+// UTF-8 as the code page) and the version. build.ps1 compiles with /d CLI for goggles-utils-cli.
+#pragma code_page(65001)
+#include <windows.h>
+#include "resources.h"
+
+IDI_GOGGLES_UTILS ICON "goggles-utils.ico"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "goggles-utils.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION GOGGLES_UTILS_VERSAO_NUM
+ PRODUCTVERSION GOGGLES_UTILS_VERSAO_NUM
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+#ifdef CLI
+            VALUE "FileDescription", "Goggles Utils (command line)"
+            VALUE "OriginalFilename", "goggles-utils-cli.exe"
+#else
+            VALUE "FileDescription", "Goggles Utils"
+            VALUE "OriginalFilename", "goggles-utils.exe"
+#endif
+            VALUE "FileVersion", GOGGLES_UTILS_VERSAO
+            VALUE "LegalCopyright", "Copyright (c) 2026 Vinícius Serafim and contributors. MIT License."
+            VALUE "InternalName", "goggles-utils"
+            VALUE "ProductName", "Goggles Utils"
+            VALUE "ProductVersion", GOGGLES_UTILS_VERSAO
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">Compartilhar diagnóstico</string>
+    <string name="share_short">Compartilhar</string>
+    <string name="no_diagnostics">O Android não deixou criar o arquivo do diagnóstico.</string>
+    <string name="last_failure">O aplicativo fechou por uma falha na última vez. O diagnóstico diz o motivo.</string>
+    <string name="version">Versão %1$s</string>
+    <string name="licenses">Licenças</string>
+
+    <!-- The home screen -->
+    <string name="start_liveview">O que passa nos óculos aparece nesta tela, e dá para gravar.</string>
+    <string name="start_pcsim">A tela deste aparelho aparece dentro dos óculos.</string>
+    <string name="start_transmitting">Transmitindo agora</string>
+    <string name="start_attach">Ao pôr os óculos no cabo, o aplicativo abre sozinho na última das duas que você usou.</string>
+
+    <!-- LiveView -->
+    <string name="record">Gravar</string>
+    <string name="stop">Parar</string>
+    <string name="stop_recording">Parar gravação</string>
+
+    <string name="waiting_title">Conecte os óculos</string>
+    <string name="waiting_working">O vídeo abre sozinho quando os óculos aparecerem no cabo.</string>
+    <string name="step_otg">Nos óculos, em Settings → About, ligue OTG Wired Connection.</string>
+    <string name="step_sharing">Empurre o botão 5D para trás e ligue Share Liveview to Mobile Device via Wi-Fi. A imagem vem pelo cabo, mas só com essa opção ligada.</string>
+    <string name="step_cable">Feche o DJI Fly e ligue os óculos a este aparelho com um cabo USB-C de dados.</string>
+    <string name="connect">Conectar</string>
+
+    <string name="busy_title">A transmissão aos óculos está ligada</string>
+    <string name="busy_text">O cabo só serve a uma função de cada vez. Para usar o LiveView, a transmissão do PCSim VTX tem de parar.</string>
+    <string name="busy_button">Parar e abrir o LiveView</string>
+
+    <string name="permission_title">Permita o acesso aos óculos</string>
+    <string name="permission_text">O Android só deixa o aplicativo receber o vídeo pelo cabo com a sua autorização.</string>
+    <string name="permission_button">Permitir acesso</string>
+
+    <string name="connecting_title">Conectando aos óculos</string>
+    <string name="connecting_working">Abrindo o vídeo…</string>
+
+    <string name="no_answer_title">Os óculos não responderam</string>
+    <string name="no_answer_working">O aplicativo continua tentando.</string>
+    <string name="step_replug">Tire o cabo e ponha de novo.</string>
+    <string name="step_close_fly">Feche o DJI Fly, se ele estiver aberto.</string>
+    <string name="step_restart">Se continuar assim, desligue e ligue os óculos.</string>
+
+    <string name="no_video_title">Óculos conectados, mas sem vídeo</string>
+    <string name="no_video_working">O vídeo aparece sozinho assim que os óculos mandarem.</string>
+    <string name="step_sharing_off">Nos óculos, empurre o botão 5D para trás e ligue Share Liveview to Mobile Device via Wi-Fi. Se já estava ligado, desligue e ligue de novo.</string>
+    <string name="step_no_aircraft">Sem aeronave vinculada, ligue também Camera View Recording, nas configurações avançadas da câmera.</string>
+
+    <string name="no_image_title">O vídeo chega, mas não aparece</string>
+    <string name="no_image_text">Este aparelho recebe o vídeo dos óculos e não conseguiu mostrá-lo. Com o diagnóstico dá para saber por quê.</string>
+    <string name="no_image_working">O aplicativo continua tentando.</string>
+
+    <string name="failed_title">Sem conexão com os óculos</string>
+    <string name="failed_working">O aplicativo continua tentando.</string>
+    <string name="accessory_failed">O vídeo não veio. Ligue OTG Wired Connection nos óculos, e ponha o cabo de novo.</string>
+
+    <string name="live">Ao vivo</string>
+    <string name="status">Ao vivo · %1$d imagens/s</string>
+    <plurals name="frozen">
+        <item quantity="one">Imagem parada há %1$d segundo</item>
+        <item quantity="other">Imagem parada há %1$d segundos</item>
+    </plurals>
+
+    <!-- The recording -->
+    <string name="recording_waiting">● Esperando o vídeo para gravar</string>
+    <string name="saved">Gravação de %1$s salva na galeria.</string>
+    <string name="saved_goes_on">Primeiro arquivo cheio e salvo na galeria. A gravação continua em outro.</string>
+    <string name="saved_connection_lost">Gravação de %1$s salva na galeria. Se o vídeo voltar logo, ela continua em outro arquivo.</string>
+    <string name="saved_no_space">O espaço do aparelho está acabando. A gravação parou e foi salva na galeria, com %1$s.</string>
+    <string name="saved_not_written">A gravação parou por uma falha ao gerar o arquivo. O que havia foi salvo na galeria, com %1$s.</string>
+    <plurals name="saved_missing">
+        <item quantity="one">%1$s Falta %2$d imagem, que o aparelho não gravou a tempo.</item>
+        <item quantity="other">%1$s Faltam %2$d imagens, que o aparelho não gravou a tempo.</item>
+    </plurals>
+    <string name="not_saved_no_space">Não há espaço para gravar. Libere pelo menos 500 MB no aparelho.</string>
+    <string name="not_saved">A gravação não foi salva, por uma falha ao gerar o arquivo.</string>
+    <string name="saved_unreadable">A gravação terminou, mas o arquivo não abre como vídeo. Ele ficou em Filmes → Goggles Utils.</string>
+    <string name="open_recording">Ver vídeo</string>
+    <string name="no_player">Nenhum aplicativo deste aparelho abriu o vídeo. Ele está em Filmes → Goggles Utils.</string>
+
+    <!-- PCSim VTX, off -->
+    <string name="pcsim_step_cable">Ligue os óculos a este aparelho com um cabo USB-C de dados.</string>
+    <string name="pcsim_step_otg">Com o cabo posto, ligue neles OTG Wired Connection, em Settings → About.</string>
+    <string name="pcsim_step_menu">Abra neles More → PC Sim.</string>
+    <string name="transmit_screen">Transmitir a tela</string>
+    <string name="transmit_touchpad">Transmitir com a tela preta, como touchpad</string>
+    <string name="transmit_touchpad_hint">A tela daqui escurece, e os toques nela movem um cursor nos óculos. Três dedos ao mesmo tempo saem.</string>
+    <string name="transmit_test">Transmitir o vídeo da prova</string>
+    <string name="transmit_test_hint">Um vídeo gravado, para saber se um problema é do cabo ou da captura da tela.</string>
+
+    <!-- PCSim VTX, on -->
+    <string name="transmitting_title">Transmitindo aos óculos</string>
+    <string name="back_to_touchpad">Voltar ao touchpad</string>
+    <string name="stop_transmitting">Parar a transmissão</string>
+    <string name="notification_channel">Transmissão da tela</string>
+    <string name="notification_title">A tela está indo para os óculos</string>
+    <string name="vpn_session">Óculos pelo cabo</string>
+
+    <!-- The cursor color -->
+    <string name="cursor_color">Cor do cursor do touchpad</string>
+    <string name="cursor_color_now">Cor do cursor do touchpad: %1$s</string>
+    <string name="color_white">Branco</string>
+    <string name="color_yellow">Amarelo</string>
+    <string name="color_green">Verde</string>
+    <string name="color_cyan">Ciano</string>
+    <string name="color_orange">Laranja</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_red">Vermelho</string>
+
+    <!-- The touchpad -->
+    <string name="touchpad_name">Goggles Utils: a tela preta, como touchpad</string>
+    <string name="touchpad_description">Enquanto o Goggles Utils transmite aos óculos no modo touchpad, deixa a tela do aparelho preta e usa os toques nela para mover um cursor e tocar no aplicativo que aparece nos óculos. Não lê o que está na tela. Três dedos ao mesmo tempo saem do modo.</string>
+    <string name="touchpad_help">Um dedo move o cursor, e um toque clica\nDois dedos rolam, e um toque dos dois volta\n\nTrês dedos ao mesmo tempo saem daqui</string>
+    <string name="touchpad_no_goggles">Os óculos pararam de receber\n\nTrês dedos ao mesmo tempo mostram a tela</string>
+    <string name="touchpad_not_on">O Android não ligou o touchpad. Ligue-o na Acessibilidade.</string>
+    <string name="accessibility_title">Falta ligar o touchpad no Android</string>
+    <string name="accessibility_text">Na Acessibilidade, abra “%1$s” e ligue. Depois volte aqui e toque no botão de novo. O aplicativo o desliga no fim da transmissão, porque há banco que não abre com ele ligado.\n\nSe o Android não deixar, abra as informações do aplicativo, os três pontos, e Permitir configurações restritas.</string>
+    <string name="accessibility_open">Abrir a Acessibilidade</string>
+    <string name="not_now">Agora não</string>
+
+    <!-- Why the transmission did not start, or stopped -->
+    <string name="vpn_denied">Sem a permissão de VPN não há como falar com os óculos: é por ela que o vídeo sai pelo cabo. Nada vai para a internet.</string>
+    <string name="capture_denied">A captura da tela não foi permitida.</string>
+    <string name="capture_ended">O Android encerrou a captura da tela, e a transmissão parou. Bloquear o aparelho faz isso.</string>
+    <string name="transmission_failed">A transmissão parou por um erro: %1$s</string>
+
+    <!-- What the transmission is doing -->
+    <string name="state_opening_network">Abrindo a rede dos óculos no cabo</string>
+    <string name="state_calling_pcsim">Chamando o PC Sim</string>
+    <string name="state_usb_permission">Esperando a permissão do USB</string>
+    <string name="state_usb_host">Os óculos estão no comando do USB: com o cabo posto, ligue neles OTG Wired Connection, em Settings > About, e depois abra More > PC Sim</string>
+    <string name="state_no_goggles">Sem os óculos no USB</string>
+    <string name="state_no_goggles_others">Sem os óculos no USB; nele só há %1$s</string>
+    <string name="cable_failed">Cabo: %1$s</string>
+    <string name="pcsim_failed">PC Sim: %1$s</string>
+
+    <!-- The reasons from the cable -->
+    <string name="cable_queue">a leitura USB não entrou na fila</string>
+    <string name="cable_control">o controle USB não saiu (%1$d)</string>
+    <string name="cable_write">a escrita USB falhou (%1$d de %2$d)</string>
+    <string name="cable_read">a leitura USB falhou</string>
+    <string name="cable_empty">a leitura USB só volta vazia</string>
+    <string name="cable_gone">os óculos saíram do USB</string>
+    <string name="cable_gone_opening">os óculos saíram do USB ao abrir: %1$s</string>
+    <string name="cable_busy">o cabo ainda está com a outra função deste aplicativo</string>
+    <string name="cable_no_rndis">os óculos não mostram a função RNDIS no USB</string>
+    <string name="cable_no_rndis_data">os óculos não mostram os dados do RNDIS no USB</string>
+    <string name="cable_no_bulk">falta um dos bulk do RNDIS</string>
+    <string name="cable_not_opened">o Android não abriu os óculos no USB</string>
+    <string name="cable_taken">outro programa está com os óculos: feche o DJI Fly e os parecidos</string>
+    <string name="rndis_not_started">o RNDIS não inicializou</string>
+    <string name="rndis_no_address">o RNDIS não deu o endereço</string>
+    <string name="rndis_no_reception">o RNDIS não ligou a recepção</string>
+    <string name="goggles_silent">os óculos não responderam em %1$s pelo cabo</string>
+
+    <!-- The reasons from PC Sim, from the encoder and from the drawing -->
+    <string name="pcsim_closed">os óculos fecharam antes do R</string>
+    <string name="pcsim_unexpected">resposta fora do protocolo: %1$d</string>
+    <string name="pcsim_no_answer">os óculos não responderam</string>
+    <string name="pcsim_refused">os óculos recusaram a conexão: abra More > PC Sim neles</string>
+    <string name="vpn_not_given">o Android não deu a VPN</string>
+    <string name="encoder_refused">o codificador do aparelho recusou 1080p a %1$d quadros/s</string>
+    <string name="encoder_not_opened">o codificador não abriu: %1$s</string>
+    <string name="encoder_failed">o codificador caiu: %1$s</string>
+    <string name="encoder_stopped">o codificador parou de entregar quadros</string>
+    <string name="opengl_missing">o aparelho não dá um OpenGL que o codificador leia</string>
+    <string name="opengl_drawing">o OpenGL recusou o desenho: %1$s</string>
+    <string name="opengl_failed">%1$s falhou: 0x%2$x</string>
+
+    <!-- The transmission measurements -->
+    <string name="stats_second">%1$d fps, %2$.1f Mb/s, maior intervalo %3$.0f ms, maior quadro %4$d KB</string>
+    <string name="stats_images">%1$.0f imagens novas/s, %2$.0f ms da tela ao H.264, pior %3$.0f ms</string>
+    <string name="stats_still">tela parada</string>
+    <plurals name="stats_stretch">
+        <item quantity="one">%1$s sem cair, %2$d quadro, média %3$.2f, pior segundo %4$s; %5$s seguidos a %6$d fps</item>
+        <item quantity="other">%1$s sem cair, %2$d quadros, média %3$.2f, pior segundo %4$s; %5$s seguidos a %6$d fps</item>
+    </plurals>
+    <string name="stats_criterion">CRITÉRIO CUMPRIDO</string>
+    <string name="stats_more">%1$s, %2$s</string>
+</resources>

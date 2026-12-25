@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the touchpad uses: tapping. Without canRetrieveWindowContent and without events, Android shows it
+     nothing of what the other apps have on the screen. Touchpad only asks for the touches while the screen is black. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/touchpad_description" />

@@ -1,0 +1,46 @@
+name: Problem
+description: Something does not work, or a text is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Portuguese, as you prefer. Issues are public: remove serial numbers, names and places from logs and pictures.
+  - type: dropdown
+    id: function
+    attributes:
+      label: Function
+      options: [LiveView, VTX, DVR, Installer, Translation, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Goggles Utils version and system
+      placeholder: 0.2.0, Windows 11 25H2 / 0.2.0, Android 16 on a Pixel 9
+    validations:
+      required: true
+  - type: input
+    id: goggles
+    attributes:
+      label: Goggles
+      description: Firmware, and the version of Tinkerglass or Visor, if you use one of them. Not needed for the DVR.
+      placeholder: Goggles 3, firmware 01.00.xxxx, Tinkerglass 0.5.0
+  - type: input
+    id: card
+    attributes:
+      label: Graphics card and driver
+      description: For VTX and the DVR.
+      placeholder: RTX 3060, driver 576.02
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did, what happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: On Windows, Diagnostics > Copy the log. On Android, Share diagnostics.
+      render: text

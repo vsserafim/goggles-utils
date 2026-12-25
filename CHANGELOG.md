@@ -1,0 +1,51 @@
+# Changelog
+
+One version for Windows and Android, the one in the `VERSION` file. Versions 0.1.0 and 0.2.0, only
+for Windows, came before this repository, and their installers are not here.
+
+## Unreleased
+
+**New**
+
+- The interface in English, Spanish, French, Italian, Polish and German, besides Portuguese, on Windows, in the installer, on the
+  command line and on Android. On Windows, it follows the language of the system, and the box at the top right corner or
+  `--lang` changes it.
+- The commands and options of the command line, and the options of the app, have English names. The Portuguese ones still work.
+- **Licenses**, in Diagnostics on Windows and on the start screen on Android.
+- Documentation in English, with pictures and the versions tested, a guide for contributors and automatic builds.
+
+**Changed**
+
+- The self-test is `--selftest`, and ends with `SELFTEST_OK` or `SELFTEST_FAILED`. The columns of the `send --log` file have
+  English names.
+- The diagnostics files are now `diagnostics.txt` and `diagnostics-previous.txt`, and no longer have window titles or the name of
+  the user's folder.
+- The installer is now `goggles-utils-<version>.exe`, without the word "instalador".
+- Android: the touchpad service is only on while transmitting, because some banking apps do not open while it is on.
+
+**Fixed**
+
+- Windows 11: a line no longer crosses the text of the empty DVR list.
+- Android: the steps shown while waiting for LiveView come in the order that works: cable, OTG, sharing.
+- The installer now has all the license notices of FFmpeg, of what is inside it and of the NVIDIA headers.
+
+## 0.2.0 - 2026-12-25
+
+**New**
+
+- **VTX**, the new name of PCSim VTX, sends to **Tinkerglass**, through its PC Display mod, or to **Visor**, through PC Sim.
+- **LiveView** comes from **Tinkerglass**, through its Screen Cast mod, or from **DJI**, through the USB network.
+- With Tinkerglass there is no network to set up, and LiveView and VTX work at the same time.
+- **DVR**: a power limit for the NVIDIA card during the conversion, 250 W by default, so that a
+  conversion with AI does not overload a UPS or a portable battery.
+
+**Changed**
+
+- Command line: `enviar --destino H:P` became `enviar --destino visor@H:P`, and `liveview --destino H:P` became
+  `liveview --fonte dji@H:P`. In the app, `--destino H:P` became `--destino visor@H:P`, and `--destino-liveview H:P` became
+  `--fonte-liveview dji@H:P`.
+
+## 0.1.0 - 2026-12-24
+
+The first version, for Windows: it joins Goggle 3 LiveView and pcsim-vtx in one app, and converts the recordings of the Visor
+analog DVR, with the Enhanced, Enhanced with AI and Visor original images.

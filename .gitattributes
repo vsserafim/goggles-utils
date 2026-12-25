@@ -1,0 +1,4 @@
+# Every file Git recognizes as text comes in and goes out with LF, whatever the core.autocrlf of the
+# machine; "auto" leaves out what it detects as binary, such as the .ico.
+* text=auto eol=lf
+*.bat text eol=crlf

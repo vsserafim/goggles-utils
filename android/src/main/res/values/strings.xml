@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the base language; the others are in the values-xx folders, with the same names and the same %1$s, and
+     TranslationsTest checks that. What has translatable="false" is only here. The menus of the goggles are not
+     translated. -->
+<resources>
+    <string name="app_name" translatable="false">Goggles Utils</string>
+    <string name="liveview" translatable="false">LiveView</string>
+    <string name="pcsim_vtx" translatable="false">PCSim VTX</string>
+
+    <string name="share">Share diagnostics</string>
+    <string name="share_short">Share</string>
+    <string name="no_diagnostics">Android did not let the app create the diagnostics file.</string>
+    <string name="last_failure">The app closed on an error last time. The diagnostics say why.</string>
+    <string name="version">Version %1$s</string>
+    <string name="licenses">Licenses</string>
+
+    <!-- The home screen -->
+    <string name="start_liveview">See what the goggles show on this screen, and record it.</string>
+    <string name="start_pcsim">See this device\'s screen inside the goggles.</string>
+    <string name="start_transmitting">Transmitting now</string>
+    <string name="start_attach">When you plug the goggles in, the app opens by itself on the last of the two you used.</string>
+
+    <!-- LiveView -->
+    <string name="record">Record</string>
+    <string name="stop">Stop</string>
+    <string name="stop_recording">Stop recording</string>
+
+    <string name="waiting_title">Connect the goggles</string>
+    <string name="waiting_working">The video opens by itself when the goggles show up on the cable.</string>
+    <string name="step_otg">On the goggles, in Settings → About, turn on OTG Wired Connection.</string>
+    <string name="step_sharing">Push the 5D button back and turn on Share Liveview to Mobile Device via Wi-Fi. The picture comes over the cable, but only with it on.</string>
+    <string name="step_cable">Close DJI Fly and connect the goggles to this device with a USB-C data cable.</string>
+    <string name="connect">Connect</string>
+
+    <string name="busy_title">You are transmitting to the goggles</string>
+    <string name="busy_text">The cable serves only one function at a time. To use LiveView, the PCSim VTX transmission has to stop.</string>
+    <string name="busy_button">Stop and open LiveView</string>
+
+    <string name="permission_title">Allow access to the goggles</string>
+    <string name="permission_text">Android only lets the app receive the video over the cable with your permission.</string>
+    <string name="permission_button">Allow access</string>
+
+    <string name="connecting_title">Connecting to the goggles</string>
+    <string name="connecting_working">Opening the video…</string>
+
+    <string name="no_answer_title">The goggles did not respond</string>
+    <string name="no_answer_working">The app keeps trying.</string>
+    <string name="step_replug">Unplug the cable and plug it in again.</string>
+    <string name="step_close_fly">Close DJI Fly, if it is open.</string>
+    <string name="step_restart">If nothing changes, turn the goggles off and on.</string>
+
+    <string name="no_video_title">Goggles connected, but no video</string>
+    <string name="no_video_working">The video shows up by itself as soon as the goggles send it.</string>
+    <string name="step_sharing_off">On the goggles, push the 5D button back and turn on Share Liveview to Mobile Device via Wi-Fi. If it was already on, turn it off and on again.</string>
+    <string name="step_no_aircraft">With no drone linked, also turn on Camera View Recording, in the advanced camera settings.</string>
+
+    <string name="no_image_title">The video arrives, but does not show</string>
+    <string name="no_image_text">This device receives the video from the goggles and could not show it. The diagnostics can tell why.</string>
+    <string name="no_image_working">The app keeps trying.</string>
+
+    <string name="failed_title">No connection to the goggles</string>
+    <string name="failed_working">The app keeps trying.</string>
+    <string name="accessory_failed">The video did not come. Turn on OTG Wired Connection on the goggles, and plug the cable in again.</string>
+
+    <string name="live">Live</string>
+    <string name="status">Live · %1$d fps</string>
+    <plurals name="frozen">
+        <item quantity="one">Picture frozen for %1$d second</item>
+        <item quantity="other">Picture frozen for %1$d seconds</item>
+    </plurals>
+
+    <!-- The recording. %1$s is the duration, such as 1:23, except in saved_missing, where it is one of the sentences
+         above it. -->
+    <string name="recording_time" translatable="false">● %1$s</string>
+    <string name="recording_waiting">● Waiting for the video to record</string>
+    <string name="saved">Recording of %1$s saved to the gallery.</string>
+    <string name="saved_goes_on">First file full and saved to the gallery. The recording goes on in another.</string>
+    <string name="saved_connection_lost">Recording of %1$s saved to the gallery. If the video comes back soon, it goes on in another file.</string>
+    <string name="saved_no_space">The device is running out of space. The recording stopped and was saved to the gallery, with %1$s.</string>
+    <string name="saved_not_written">The recording stopped because the file could not be written. What was recorded is in the gallery, with %1$s.</string>
+    <plurals name="saved_missing">
+        <item quantity="one">%1$s %2$d frame is missing, which the device did not record in time.</item>
+        <item quantity="other">%1$s %2$d frames are missing, which the device did not record in time.</item>
+    </plurals>
+    <string name="not_saved_no_space">There is no space to record. Free up at least 500 MB on the device.</string>
+    <string name="not_saved">The recording was not saved, because the file could not be written.</string>
+    <string name="saved_unreadable">The recording ended, but the file does not open as a video. It is in Movies → Goggles Utils.</string>
+    <string name="open_recording">Watch video</string>
+    <string name="no_player">No app on this device could open the video. It is in Movies → Goggles Utils.</string>
+
+    <!-- PCSim VTX, off -->
+    <string name="pcsim_step_cable">Connect the goggles to this device with a USB-C data cable.</string>
+    <string name="pcsim_step_otg">With the cable in, turn on OTG Wired Connection on the goggles, in Settings → About.</string>
+    <string name="pcsim_step_menu">On the goggles, open More → PC Sim.</string>
+    <string name="transmit_screen">Transmit the screen</string>
+    <string name="transmit_touchpad">Transmit with the screen black, as a touchpad</string>
+    <string name="transmit_touchpad_hint">This screen goes dark, and touching it moves a cursor in the goggles. Three fingers at once exit.</string>
+    <string name="transmit_test">Transmit the test video</string>
+    <string name="transmit_test_hint">A recorded video, to find out whether a problem comes from the cable or from the screen capture.</string>
+
+    <!-- PCSim VTX, on -->
+    <string name="transmitting_title">Transmitting to the goggles</string>
+    <string name="back_to_touchpad">Back to the touchpad</string>
+    <string name="stop_transmitting">Stop transmitting</string>
+    <string name="notification_channel">Screen transmission</string>
+    <string name="notification_title">Your screen is going to the goggles</string>
+    <!-- How the VPN shows up in Android's settings -->
+    <string name="vpn_session">Goggles over the cable</string>
+
+    <!-- The cursor color. In cursor_color_now, %1$s is one of the colors, in lower case. -->
+    <string name="cursor_color">Touchpad cursor color</string>
+    <string name="cursor_color_now">Touchpad cursor color: %1$s</string>
+    <string name="color_white">White</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_red">Red</string>
+
+    <!-- The touchpad. The name and the description show up in Android's Accessibility. -->
+    <string name="touchpad_name">Goggles Utils: the black screen, as a touchpad</string>
+    <string name="touchpad_description">While Goggles Utils transmits to the goggles in touchpad mode, it keeps the device screen black and uses the touches on it to move a cursor and tap in the app that shows in the goggles. It does not read what is on the screen. Three fingers at once exit the mode.</string>
+    <string name="touchpad_help">One finger moves the cursor, and a tap clicks\nTwo fingers scroll, and a tap with both goes back\n\nThree fingers at once exit</string>
+    <string name="touchpad_no_goggles">The goggles stopped receiving\n\nThree fingers at once show the screen</string>
+    <string name="touchpad_not_on">Android did not turn on the touchpad. Turn it on in Accessibility.</string>
+    <string name="accessibility_title">The touchpad is still off in Android</string>
+    <string name="accessibility_text">In Accessibility, open “%1$s” and turn it on. Then come back here and tap the button again. The app turns it off when the transmission ends, because some banking apps do not open while it is on.\n\nIf Android does not let you, open the app info, the three dots, and Allow restricted settings.</string>
+    <string name="accessibility_open">Open Accessibility</string>
+    <string name="not_now">Not now</string>
+
+    <!-- Why the transmission did not start, or stopped -->
+    <string name="vpn_denied">Without the VPN permission there is no way to talk to the goggles: it is how the video goes out over the cable. Nothing goes to the internet.</string>
+    <string name="capture_denied">The screen capture was not allowed.</string>
+    <string name="capture_ended">Android ended the screen capture, and the transmission stopped. Locking the device causes this.</string>
+    <string name="transmission_failed">The transmission stopped because of an error: %1$s</string>
+
+    <!-- What the transmission is doing. In cable_failed and in pcsim_failed, %1$s is one of the reasons further
+         below. -->
+    <string name="state_opening_network">Opening the goggles network over the cable</string>
+    <string name="state_calling_pcsim">Calling PC Sim</string>
+    <string name="state_usb_permission">Waiting for the USB permission</string>
+    <string name="state_usb_host">The goggles are the USB host: with the cable in, turn on OTG Wired Connection on them, in Settings > About, and then open More > PC Sim</string>
+    <string name="state_no_goggles">No goggles on USB</string>
+    <string name="state_no_goggles_others">No goggles on USB, only %1$s</string>
+    <string name="cable_failed">Cable: %1$s</string>
+    <string name="pcsim_failed">PC Sim: %1$s</string>
+
+    <!-- The reasons from the cable -->
+    <string name="cable_queue">the USB read could not be queued</string>
+    <string name="cable_control">the USB control message could not be sent (%1$d)</string>
+    <string name="cable_write">the USB write failed (%1$d of %2$d)</string>
+    <string name="cable_read">the USB read failed</string>
+    <string name="cable_empty">the USB read keeps coming back empty</string>
+    <string name="cable_gone">the goggles disconnected from USB</string>
+    <string name="cable_gone_opening">the goggles disconnected from USB while opening: %1$s</string>
+    <string name="cable_busy">the other function of this app is still using the cable</string>
+    <string name="cable_no_rndis">the goggles do not show the RNDIS function on USB</string>
+    <string name="cable_no_rndis_data">the goggles do not show the RNDIS data on USB</string>
+    <string name="cable_no_bulk">one of the RNDIS bulk endpoints is missing</string>
+    <string name="cable_not_opened">Android did not open the goggles on USB</string>
+    <string name="cable_taken">another app is using the goggles: close DJI Fly and similar apps</string>
+    <string name="rndis_not_started">RNDIS did not start</string>
+    <string name="rndis_no_address">RNDIS did not give the address</string>
+    <string name="rndis_no_reception">RNDIS did not turn on reception</string>
+    <string name="goggles_silent">the goggles did not respond at %1$s over the cable</string>
+
+    <!-- The reasons from PC Sim, from the encoder and from the drawing -->
+    <string name="pcsim_closed">the goggles closed before the R</string>
+    <string name="pcsim_unexpected">response outside the protocol: %1$d</string>
+    <string name="pcsim_no_answer">the goggles did not respond</string>
+    <string name="pcsim_refused">the goggles refused the connection: open More > PC Sim on them</string>
+    <string name="vpn_not_given">Android did not provide the VPN</string>
+    <string name="encoder_refused">the device\'s encoder refused 1080p at %1$d fps</string>
+    <string name="encoder_not_opened">the encoder did not open: %1$s</string>
+    <string name="encoder_failed">the encoder failed: %1$s</string>
+    <string name="encoder_stopped">the encoder stopped delivering frames</string>
+    <string name="opengl_missing">the device has no OpenGL format that the encoder can read</string>
+    <string name="opengl_drawing">OpenGL refused the drawing: %1$s</string>
+    <string name="opengl_failed">%1$s failed: 0x%2$x</string>
+
+    <!-- The transmission measurements. stats_more joins one measurement to another. -->
+    <string name="stats_second">%1$d fps, %2$.1f Mb/s, longest gap %3$.0f ms, largest frame %4$d KB</string>
+    <string name="stats_images">%1$.0f new frames/s, %2$.0f ms from the screen to H.264, worst %3$.0f ms</string>
+    <string name="stats_still">still screen</string>
+    <plurals name="stats_stretch">
+        <item quantity="one">%1$s without dropping, %2$d frame, average %3$.2f, worst second %4$s; %5$s in a row at %6$d fps</item>
+        <item quantity="other">%1$s without dropping, %2$d frames, average %3$.2f, worst second %4$s; %5$s in a row at %6$d fps</item>
+    </plurals>
+    <string name="stats_criterion">CRITERION MET</string>
+    <string name="stats_more">%1$s, %2$s</string>
+</resources>

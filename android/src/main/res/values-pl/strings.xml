@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">Udostępnij diagnostykę</string>
+    <string name="share_short">Udostępnij</string>
+    <string name="no_diagnostics">Android nie pozwolił aplikacji utworzyć pliku diagnostyki.</string>
+    <string name="last_failure">Ostatnio aplikacja zamknęła się z powodu błędu. Przyczyna jest w diagnostyce.</string>
+    <string name="version">Wersja %1$s</string>
+    <string name="licenses">Licencje</string>
+
+    <!-- The home screen -->
+    <string name="start_liveview">Zobacz na tym ekranie, co pokazują gogle, i nagraj to.</string>
+    <string name="start_pcsim">Zobacz ekran tego urządzenia w goglach.</string>
+    <string name="start_transmitting">Trwa nadawanie</string>
+    <string name="start_attach">Po podłączeniu gogli aplikacja sama otworzy tę z dwóch funkcji, która była używana ostatnio.</string>
+
+    <!-- LiveView -->
+    <string name="record">Nagrywaj</string>
+    <string name="stop">Zatrzymaj</string>
+    <string name="stop_recording">Zatrzymaj nagrywanie</string>
+
+    <string name="waiting_title">Podłącz gogle</string>
+    <string name="waiting_working">Wideo otworzy się samo, gdy tylko gogle zostaną wykryte.</string>
+    <string name="step_otg">W goglach, w Settings → About, włącz OTG Wired Connection.</string>
+    <string name="step_sharing">Przesuń przycisk 5D do tyłu i włącz Share Liveview to Mobile Device via Wi-Fi. Obraz idzie kablem, ale tylko gdy ta opcja jest włączona.</string>
+    <string name="step_cable">Zamknij DJI Fly i podłącz gogle do tego urządzenia kablem USB-C do przesyłania danych.</string>
+    <string name="connect">Połącz</string>
+
+    <string name="busy_title">Trwa nadawanie do gogli</string>
+    <string name="busy_text">Kabel obsługuje tylko jedną funkcję naraz. Aby użyć LiveView, trzeba zatrzymać nadawanie PCSim VTX.</string>
+    <string name="busy_button">Zatrzymaj i otwórz LiveView</string>
+
+    <string name="permission_title">Zezwól na dostęp do gogli</string>
+    <string name="permission_text">Android pozwala aplikacji odbierać wideo przez kabel tylko za Twoją zgodą.</string>
+    <string name="permission_button">Zezwól na dostęp</string>
+
+    <string name="connecting_title">Łączenie z goglami</string>
+    <string name="connecting_working">Otwieranie wideo…</string>
+
+    <string name="no_answer_title">Gogle nie odpowiedziały</string>
+    <string name="no_answer_working">Aplikacja wciąż próbuje.</string>
+    <string name="step_replug">Odłącz kabel i podłącz go ponownie.</string>
+    <string name="step_close_fly">Zamknij aplikację DJI Fly, jeśli jest otwarta.</string>
+    <string name="step_restart">Jeśli to nie pomoże, wyłącz i włącz gogle.</string>
+
+    <string name="no_video_title">Gogle połączone, ale bez wideo</string>
+    <string name="no_video_working">Wideo pojawi się samo, gdy tylko gogle je wyślą.</string>
+    <string name="step_sharing_off">W goglach przesuń przycisk 5D do tyłu i włącz Share Liveview to Mobile Device via Wi-Fi. Jeśli opcja była już włączona, wyłącz ją i włącz ponownie.</string>
+    <string name="step_no_aircraft">Bez połączonego drona włącz też Camera View Recording, w zaawansowanych ustawieniach kamery.</string>
+
+    <string name="no_image_title">Wideo dociera, ale go nie widać</string>
+    <string name="no_image_text">To urządzenie odbiera wideo z gogli, ale nie udało się go wyświetlić. Diagnostyka może wskazać przyczynę.</string>
+    <string name="no_image_working">Aplikacja wciąż próbuje.</string>
+
+    <string name="failed_title">Brak połączenia z goglami</string>
+    <string name="failed_working">Aplikacja wciąż próbuje.</string>
+    <string name="accessory_failed">Wideo nie dotarło. Włącz w goglach OTG Wired Connection i podłącz kabel ponownie.</string>
+
+    <string name="live">Na żywo</string>
+    <string name="status">Na żywo · %1$d kl./s</string>
+    <plurals name="frozen">
+        <item quantity="one">Obraz stoi od %1$d sekundy</item>
+        <item quantity="few">Obraz stoi od %1$d sekund</item>
+        <item quantity="many">Obraz stoi od %1$d sekund</item>
+        <item quantity="other">Obraz stoi od %1$d sekundy</item>
+    </plurals>
+
+    <!-- The recording -->
+    <string name="recording_waiting">● Oczekiwanie na wideo do nagrania</string>
+    <string name="saved">Nagranie zapisane w galerii (%1$s).</string>
+    <string name="saved_goes_on">Pierwszy plik jest pełny i zapisany w galerii. Nagrywanie trwa w kolejnym.</string>
+    <string name="saved_connection_lost">Nagranie zapisane w galerii (%1$s). Jeśli wideo szybko wróci, nagrywanie wznowi się w kolejnym pliku.</string>
+    <string name="saved_no_space">Na urządzeniu kończy się miejsce. Nagrywanie zostało zatrzymane, a nagranie zapisane w galerii (%1$s).</string>
+    <string name="saved_not_written">Nagrywanie zostało zatrzymane, bo nie udało się zapisać pliku. To, co się nagrało, jest w galerii (%1$s).</string>
+    <plurals name="saved_missing">
+        <item quantity="one">%1$s Brakuje %2$d klatki, której urządzenie nie zdążyło nagrać.</item>
+        <item quantity="few">%1$s Brakuje %2$d klatek, których urządzenie nie zdążyło nagrać.</item>
+        <item quantity="many">%1$s Brakuje %2$d klatek, których urządzenie nie zdążyło nagrać.</item>
+        <item quantity="other">%1$s Brakuje %2$d klatki, której urządzenie nie zdążyło nagrać.</item>
+    </plurals>
+    <string name="not_saved_no_space">Brak miejsca na nagranie. Zwolnij na urządzeniu co najmniej 500 MB.</string>
+    <string name="not_saved">Nagranie nie zostało zachowane, bo nie udało się zapisać pliku.</string>
+    <string name="saved_unreadable">Nagrywanie się zakończyło, ale pliku nie da się otworzyć jako filmu. Znajdziesz go w folderze Movies → Goggles Utils.</string>
+    <string name="open_recording">Obejrzyj film</string>
+    <string name="no_player">Żadna aplikacja na tym urządzeniu nie potrafi otworzyć filmu. Znajdziesz go w folderze Movies → Goggles Utils.</string>
+
+    <!-- PCSim VTX, off -->
+    <string name="pcsim_step_cable">Podłącz gogle do tego urządzenia kablem USB-C do przesyłania danych.</string>
+    <string name="pcsim_step_otg">Po podłączeniu kabla włącz w goglach OTG Wired Connection, w Settings → About.</string>
+    <string name="pcsim_step_menu">W goglach otwórz More → PC Sim.</string>
+    <string name="transmit_screen">Nadawaj ekran</string>
+    <string name="transmit_touchpad">Nadawaj z czarnym ekranem jako touchpadem</string>
+    <string name="transmit_touchpad_hint">Ten ekran gaśnie, a dotykając go, przesuwasz kursor w goglach. Dotknięcie trzema palcami naraz kończy ten tryb.</string>
+    <string name="transmit_test">Nadawaj film testowy</string>
+    <string name="transmit_test_hint">Nagrany film, który pozwala sprawdzić, czy problem leży w kablu, czy w przechwytywaniu ekranu.</string>
+
+    <!-- PCSim VTX, on -->
+    <string name="transmitting_title">Nadawanie do gogli</string>
+    <string name="back_to_touchpad">Wróć do touchpada</string>
+    <string name="stop_transmitting">Zatrzymaj nadawanie</string>
+    <string name="notification_channel">Nadawanie ekranu</string>
+    <string name="notification_title">Obraz z ekranu trafia do gogli</string>
+    <string name="vpn_session">Gogle przez kabel</string>
+
+    <!-- The cursor color -->
+    <string name="cursor_color">Kolor kursora touchpada</string>
+    <string name="cursor_color_now">Kolor kursora touchpada: %1$s</string>
+    <string name="color_white">Biały</string>
+    <string name="color_yellow">Żółty</string>
+    <string name="color_green">Zielony</string>
+    <string name="color_cyan">Cyjan</string>
+    <string name="color_orange">Pomarańczowy</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_red">Czerwony</string>
+
+    <!-- The touchpad -->
+    <string name="touchpad_name">Goggles Utils: czarny ekran jako touchpad</string>
+    <string name="touchpad_description">Gdy Goggles Utils nadaje do gogli w trybie touchpada, ekran urządzenia pozostaje czarny, a dotykając go, przesuwasz kursor i klikasz w aplikacji widocznej w goglach. Usługa nie odczytuje tego, co jest na ekranie. Dotknięcie trzema palcami naraz kończy ten tryb.</string>
+    <string name="touchpad_help">Jeden palec przesuwa kursor, a dotknięcie klika\nDwa palce przewijają, a dotknięcie nimi cofa\n\nTrzy palce naraz kończą ten tryb</string>
+    <string name="touchpad_no_goggles">Gogle przestały odbierać\n\nTrzy palce naraz pokazują ekran</string>
+    <string name="touchpad_not_on">Android nie włączył touchpada. Włącz go w Ułatwieniach dostępu.</string>
+    <string name="accessibility_title">Touchpad jest nadal wyłączony w Androidzie</string>
+    <string name="accessibility_text">W Ułatwieniach dostępu otwórz „%1$s” i włącz tę usługę. Potem wróć tutaj i ponownie dotknij przycisku. Po zakończeniu nadawania aplikacja ją wyłącza, bo niektóre aplikacje bankowe nie otwierają się, gdy jest włączona.\n\nJeśli Android na to nie pozwala, otwórz informacje o aplikacji, dotknij trzech kropek i wybierz Zezwól na ustawienia z ograniczonym dostępem.</string>
+    <string name="accessibility_open">Otwórz Ułatwienia dostępu</string>
+    <string name="not_now">Nie teraz</string>
+
+    <!-- Why the transmission did not start, or stopped -->
+    <string name="vpn_denied">Bez zgody na VPN nie da się połączyć z goglami: to przez VPN wideo trafia kablem do gogli. Nic nie trafia do internetu.</string>
+    <string name="capture_denied">Nie zezwolono na przechwytywanie ekranu.</string>
+    <string name="capture_ended">Android zakończył przechwytywanie ekranu i nadawanie zostało przerwane. Dzieje się tak po zablokowaniu urządzenia.</string>
+    <string name="transmission_failed">Nadawanie zostało przerwane z powodu błędu: %1$s</string>
+
+    <!-- What the transmission is doing -->
+    <string name="state_opening_network">Otwieranie sieci gogli przez kabel</string>
+    <string name="state_calling_pcsim">Łączenie z PC Sim</string>
+    <string name="state_usb_permission">Oczekiwanie na zgodę na USB</string>
+    <string name="state_usb_host">Gogle są hostem USB: przy podłączonym kablu włącz w nich OTG Wired Connection, w Settings > About, a potem otwórz More > PC Sim</string>
+    <string name="state_no_goggles">Brak gogli na USB</string>
+    <string name="state_no_goggles_others">Brak gogli na USB, jest tylko %1$s</string>
+    <string name="cable_failed">Kabel: %1$s</string>
+    <string name="pcsim_failed">PC Sim: %1$s</string>
+
+    <!-- The reasons from the cable -->
+    <string name="cable_queue">nie udało się dodać odczytu USB do kolejki</string>
+    <string name="cable_control">nie udało się wysłać komunikatu sterującego USB (%1$d)</string>
+    <string name="cable_write">zapis USB nie powiódł się (%1$d z %2$d)</string>
+    <string name="cable_read">odczyt USB nie powiódł się</string>
+    <string name="cable_empty">odczyt USB wciąż zwraca puste dane</string>
+    <string name="cable_gone">gogle odłączyły się od USB</string>
+    <string name="cable_gone_opening">gogle odłączyły się od USB podczas otwierania: %1$s</string>
+    <string name="cable_busy">druga funkcja tej aplikacji nadal używa kabla</string>
+    <string name="cable_no_rndis">gogle nie udostępniają funkcji RNDIS przez USB</string>
+    <string name="cable_no_rndis_data">gogle nie udostępniają danych RNDIS przez USB</string>
+    <string name="cable_no_bulk">brakuje jednego z punktów końcowych bulk RNDIS</string>
+    <string name="cable_not_opened">Android nie otworzył połączenia USB z goglami</string>
+    <string name="cable_taken">inna aplikacja używa gogli: zamknij DJI Fly i podobne aplikacje</string>
+    <string name="rndis_not_started">RNDIS się nie uruchomił</string>
+    <string name="rndis_no_address">RNDIS nie podał adresu</string>
+    <string name="rndis_no_reception">RNDIS nie włączył odbioru</string>
+    <string name="goggles_silent">gogle nie odpowiedziały pod adresem %1$s przez kabel</string>
+
+    <!-- The reasons from PC Sim, from the encoder and from the drawing -->
+    <string name="pcsim_closed">gogle zamknęły połączenie przed wysłaniem R</string>
+    <string name="pcsim_unexpected">odpowiedź niezgodna z protokołem: %1$d</string>
+    <string name="pcsim_no_answer">gogle nie odpowiedziały</string>
+    <string name="pcsim_refused">gogle odrzuciły połączenie: otwórz w nich More > PC Sim</string>
+    <string name="vpn_not_given">Android nie udostępnił VPN</string>
+    <string name="encoder_refused">koder urządzenia odrzucił 1080p przy %1$d kl./s</string>
+    <string name="encoder_not_opened">nie udało się otworzyć kodera: %1$s</string>
+    <string name="encoder_failed">błąd kodera: %1$s</string>
+    <string name="encoder_stopped">koder przestał dostarczać klatki</string>
+    <string name="opengl_missing">urządzenie nie ma formatu OpenGL, który koder potrafi odczytać</string>
+    <string name="opengl_drawing">OpenGL odrzucił rysowanie: %1$s</string>
+    <string name="opengl_failed">błąd %1$s: 0x%2$x</string>
+
+    <!-- The transmission measurements -->
+    <string name="stats_second">%1$d kl./s, %2$.1f Mb/s, najdłuższy odstęp %3$.0f ms, największa klatka %4$d KB</string>
+    <string name="stats_images">%1$.0f nowych klatek/s, %2$.0f ms od ekranu do H.264, najgorzej %3$.0f ms</string>
+    <string name="stats_still">ekran bez zmian</string>
+    <plurals name="stats_stretch">
+        <item quantity="one">%1$s bez przerwy, %2$d klatka, średnio %3$.2f, najgorsza sekunda %4$s; %5$s z rzędu przy %6$d kl./s</item>
+        <item quantity="few">%1$s bez przerwy, %2$d klatki, średnio %3$.2f, najgorsza sekunda %4$s; %5$s z rzędu przy %6$d kl./s</item>
+        <item quantity="many">%1$s bez przerwy, %2$d klatek, średnio %3$.2f, najgorsza sekunda %4$s; %5$s z rzędu przy %6$d kl./s</item>
+        <item quantity="other">%1$s bez przerwy, %2$d klatki, średnio %3$.2f, najgorsza sekunda %4$s; %5$s z rzędu przy %6$d kl./s</item>
+    </plurals>
+    <string name="stats_criterion">KRYTERIUM SPEŁNIONE</string>
+    <string name="stats_more">%1$s, %2$s</string>
+</resources>

@@ -1,0 +1,16 @@
+name: Idea
+description: Something Goggles Utils could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do, and what is missing today
+      description: English or Portuguese, as you prefer.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: What you could test
+      description: Goggles, mods, graphics cards or phones you have.

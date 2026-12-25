@@ -1,0 +1,2373 @@
+# Goggles Utils for Windows: Deutsch
+# New strings from the source code come in with: pwsh windows/translations.ps1 -Update
+msgid ""
+msgstr ""
+"Project-Id-Version: goggles-utils\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: cli.cpp vtx.h
+msgid "no graphics card found through DXGI"
+msgstr "keine Grafikkarte über DXGI gefunden"
+
+#: cli.cpp
+#, c-format
+msgid "graphics card 0: %s"
+msgstr "Grafikkarte 0: %s"
+
+#. a line of the list command: the monitor, its size, its position on the desktop and its refresh rate
+#: cli.cpp
+#, c-format
+msgid "monitor %zu: %s, %ld × %ld at (%ld, %ld), %d Hz, primary"
+msgstr "Monitor %zu: %s, %ld × %ld an Position (%ld, %ld), %d Hz, Hauptanzeige"
+
+#: cli.cpp
+#, c-format
+msgid "monitor %zu: %s, %ld × %ld at (%ld, %ld), %d Hz"
+msgstr "Monitor %zu: %s, %ld × %ld an Position (%ld, %ld), %d Hz"
+
+#: cli.cpp
+msgid "windows (content only, in physical pixels):"
+msgstr "Fenster (nur der Inhalt, in physischen Pixeln):"
+
+#: cli.cpp
+msgctxt "window"
+msgid "minimized"
+msgstr "minimiert"
+
+#: cli.cpp
+#, c-format
+msgid "graphics card power mode for Goggles Utils: %s"
+msgstr "Energiemodus der Grafikkarte für Goggles Utils: %s"
+
+#: cli.cpp
+msgid "power: on, off, or nothing to see the current mode"
+msgstr "power: on, off oder nichts, um den aktuellen Modus zu sehen"
+
+#: cli.cpp
+#, c-format
+msgid "Goggles Utils profile saved in the driver, with goggles-utils.exe and goggles-utils-cli.exe: %s; to undo it, goggles-utils-cli power off"
+msgstr "Profil von Goggles Utils im Treiber gespeichert, mit goggles-utils.exe und goggles-utils-cli.exe: %s; rückgängig mit goggles-utils-cli power off"
+
+#: cli.cpp
+#, c-format
+msgid "no Goggles Utils profile in the driver; now: %s"
+msgstr "kein Profil von Goggles Utils im Treiber; aktuell: %s"
+
+#: cli.cpp
+msgid "network: setup, undo, or nothing to see its current state"
+msgstr "network: setup, undo oder nichts, um den aktuellen Zustand zu sehen"
+
+#: cli.cpp
+#, c-format
+msgid "Windows will ask for permission to let netsh set up adapter %d"
+msgstr "Windows fragt gleich nach der Berechtigung, damit netsh den Adapter %d einrichten kann"
+
+#: cli.cpp
+#, c-format
+msgid "Windows will ask for permission to let netsh return adapter %d to automatic"
+msgstr "Windows fragt gleich nach der Berechtigung, damit netsh den Adapter %d wieder auf automatisch stellen kann"
+
+#. the command-line help; what a person types, such as send, --fps and nvidia, stays as it is
+#: cli.cpp
+msgid "the screens on graphics card 0 and the windows"
+msgstr "die Bildschirme an Grafikkarte 0 und die Fenster"
+
+#: cli.cpp
+msgid "the graphics card power profile for Goggles Utils"
+msgstr "das Energieprofil der Grafikkarte für Goggles Utils"
+
+#: cli.cpp
+msgid "192.168.60.1/30 on the goggles USB adapter, through the Windows permission prompt (UAC)"
+msgstr "192.168.60.1/30 auf dem USB-Adapter der Brille, über die Windows-Abfrage (UAC)"
+
+#: cli.cpp
+msgid "[options]"
+msgstr "[Optionen]"
+
+#: cli.cpp
+msgid "receives what the goggles show"
+msgstr "empfängt, was die Brille zeigt"
+
+#: cli.cpp
+msgid "VTX: sends the screen or the window to the goggles"
+msgstr "VTX: sendet den Bildschirm oder das Fenster an die Brille"
+
+#. placeholders: the file to convert and, optional, the file to write
+#: cli.cpp
+msgid "RECORDING [OUTPUT] [options]"
+msgstr "AUFNAHME [AUSGABE] [Optionen]"
+
+#: cli.cpp
+msgid "converts a recording from the Visor analog DVR, VISR_0001_UNPROCESSED.mp4 into VISR_0001.mp4, next to it"
+msgstr "konvertiert eine Aufnahme des analogen DVR von Visor, VISR_0001_UNPROCESSED.mp4 zu VISR_0001.mp4, im selben Ordner"
+
+#: cli.cpp
+msgid "for developers: checks the program itself, without the goggles"
+msgstr "für Entwickler: prüft das Programm selbst, ohne Brille"
+
+#: cli.cpp
+msgid "the version"
+msgstr "die Version"
+
+#: cli.cpp
+msgid "this help"
+msgstr "diese Hilfe"
+
+#. placeholder: the name of a file
+#: cli.cpp
+msgid "FILE"
+msgstr "DATEI"
+
+#. placeholder: the name of a file
+#: cli.cpp
+msgid "saves the video to an MP4 as it came, without recompressing"
+msgstr "speichert das Video unverändert als MP4, ohne es neu zu komprimieren"
+
+#: cli.cpp
+msgid "starts recording S seconds later"
+msgstr "startet die Aufnahme S Sekunden später"
+
+#: cli.cpp
+msgid "saves the H.264 as it came"
+msgstr "speichert das H.264 unverändert"
+
+#: cli.cpp
+msgid "only receives, without decoding"
+msgstr "empfängt nur, ohne zu decodieren"
+
+#: cli.cpp
+msgid "tinkerglass (the default), through Screen Cast, or dji, through the USB network; add @H:P for test goggles"
+msgstr "tinkerglass (Standard) über Screen Cast oder dji über das USB-Netzwerk; mit angehängtem @H:P für eine Testbrille"
+
+#: cli.cpp
+msgid "stops after S seconds"
+msgstr "stoppt nach S Sekunden"
+
+#: cli.cpp
+msgid "monitor on graphics card 0, as numbered by list"
+msgstr "Monitor an Grafikkarte 0, nummeriert wie in list"
+
+#. placeholder: a piece of text; the description repeats it
+#: cli.cpp
+msgid "TEXT"
+msgstr "TEXT"
+
+#. placeholder: a piece of text; the description repeats it
+#: cli.cpp
+msgid "the window whose title contains TEXT, or whose program is TEXT"
+msgstr "das Fenster, dessen Titel TEXT enthält oder dessen Programm TEXT ist"
+
+#: cli.cpp
+msgid "a moving bar, to see the pacing on the goggles"
+msgstr "ein wandernder Balken, der zeigt, wie gleichmäßig das Bild auf der Brille läuft"
+
+#: cli.cpp
+msgid "the window with its title bar and borders"
+msgstr "das Fenster mit Titelleiste und Rahmen"
+
+#: cli.cpp
+msgid "without the mouse pointer on the goggles"
+msgstr "ohne den Mauszeiger auf der Brille"
+
+#: cli.cpp
+msgid "the frames per second and, below, the bitrate, in the corner of the goggles, every 5 s"
+msgstr "die Frames pro Sekunde und darunter die Bitrate, in der Ecke des Brillenbilds, alle 5 s"
+
+#. of the stats on the goggles
+#: cli.cpp
+msgid "their size, in frame pixels, from 12 to 120 (28)"
+msgstr "Größe dieser Werte, in Pixeln des Frames, von 12 bis 120 (28)"
+
+#. of the stats on the goggles
+#: cli.cpp
+msgid "their color, in hexadecimal (ffffff, white)"
+msgstr "Farbe dieser Werte, hexadezimal (ffffff, Weiß)"
+
+#: cli.cpp
+msgid "frames per second (100)"
+msgstr "Frames pro Sekunde (100)"
+
+#: cli.cpp
+msgid "H.264 bitrate, in Mb/s (the recommended one for --fps: 12 at 50, 16 at 60, 24 at 100, 30 at 120)"
+msgstr "H.264-Bitrate in Mbit/s (empfohlen je nach --fps: 12 bei 50, 16 bei 60, 24 bei 100, 30 bei 120)"
+
+#: cli.cpp
+msgid "tinkerglass (the default) or visor; add @H:P for a test receiver"
+msgstr "tinkerglass (Standard) oder visor; mit angehängtem @H:P für einen Testempfänger"
+
+#: cli.cpp
+msgid "auto, vblank or timer (auto: vblank if the monitor is a multiple of --fps)"
+msgstr "auto, vblank oder timer (auto: vblank, wenn die Monitorfrequenz ein Vielfaches von --fps ist)"
+
+#: cli.cpp
+msgid "saves the H.264 that was sent"
+msgstr "speichert das gesendete H.264"
+
+#: cli.cpp
+msgid "saves the times of each frame to a CSV"
+msgstr "speichert die Zeiten jedes Frames in einer CSV-Datei"
+
+#: cli.cpp
+msgid "with Visor, uses the VMS2 handshake, without asking for the diagnostic lines"
+msgstr "verwendet bei Visor den VMS2-Handshake, ohne die Diagnosezeilen anzufordern"
+
+#: cli.cpp
+msgid "enhanced (the default), ai (enhanced, at twice the size) or original, like Visor's"
+msgstr "enhanced (verbessert, Standard), ai (verbessert, in doppelter Größe) oder original (wie bei Visor)"
+
+#: cli.cpp
+msgid "0 lossless, 1 high (the default), 2 balanced, 3 medium, 4 smallest"
+msgstr "0 verlustfrei, 1 hoch (Standard), 2 ausgewogen, 3 mittel, 4 kleinste Datei"
+
+#: cli.cpp
+msgid "video bitrate, in Mb/s, instead of the quality"
+msgstr "Video-Bitrate in Mbit/s, statt der Qualität"
+
+#: cli.cpp
+msgid "limits the file to that many MB, of one million bytes"
+msgstr "begrenzt die Datei auf so viele MB zu je einer Million Byte"
+
+#: cli.cpp
+msgid "nvidia or windows (NVIDIA's, if there is one)"
+msgstr "nvidia oder windows (der von NVIDIA, falls vorhanden)"
+
+#: cli.cpp
+msgid "the most the NVIDIA card can draw (250); with it, the two ffmpeg processes together get at most a quarter of the processor; 0 removes both limits"
+msgstr "höchster Verbrauch der NVIDIA-Karte in Watt (250); damit bekommen die beiden ffmpeg-Prozesse zusammen höchstens ein Viertel des Prozessors; 0 hebt beide Limits auf"
+
+#: cli.cpp
+msgid "only reports what the file says about its pictures"
+msgstr "gibt nur aus, was die Datei über ihre Bilder sagt"
+
+#: cli.cpp
+#, c-format
+msgid "goggles-utils-cli %s: receives LiveView from the Goggles 3, and sends them a screen or a window from the PC, through the Tinkerglass PC Display or the Visor PC Sim"
+msgstr "goggles-utils-cli %s: empfängt das LiveView der Goggles 3 und sendet einen Bildschirm oder ein Fenster des PCs an die Brille, über PC Display von Tinkerglass oder PC Sim von Visor"
+
+#: cli.cpp
+msgid "with any command:"
+msgstr "bei jedem Befehl:"
+
+#: cli.cpp
+#, c-format
+msgid "the language of this run: %s"
+msgstr "die Sprache für diesen Aufruf: %s"
+
+#: cli.cpp
+msgid "liveview options:"
+msgstr "Optionen für liveview:"
+
+#: cli.cpp
+msgid "what send transmits (one of the three; with none, monitor 0):"
+msgstr "was send überträgt (eines der drei; ohne Angabe Monitor 0):"
+
+#: cli.cpp
+msgid "send options:"
+msgstr "Optionen für send:"
+
+#: cli.cpp
+msgid "dvr options:"
+msgstr "Optionen für dvr:"
+
+#: cli.cpp
+msgid "Before liveview: with Tinkerglass, just connect the goggles over USB, and Screen Cast opens by itself; with DJI, set up the network and, on the goggles, push the 5D button back and turn on Share Liveview to Mobile Device via Wi-Fi."
+msgstr "Vor liveview: Mit Tinkerglass schließen Sie die Brille einfach per USB an, Screen Cast öffnet sich von selbst. Mit DJI richten Sie das Netzwerk ein, drücken auf der Brille die 5D-Taste nach hinten und aktivieren Share Liveview to Mobile Device via Wi-Fi."
+
+#: cli.cpp
+msgid "Before send: with Tinkerglass, just connect the goggles over USB, and PC Display opens by itself; with Visor, open More > PC Sim on them, set up the network, and stop VisorSim."
+msgstr "Vor send: Mit Tinkerglass schließen Sie die Brille einfach per USB an, PC Display öffnet sich von selbst. Mit Visor öffnen Sie auf der Brille More > PC Sim, richten das Netzwerk ein und beenden VisorSim."
+
+#: cli.cpp
+msgid "The former Portuguese names of the commands and options still work."
+msgstr "Die früheren portugiesischen Namen der Befehle und Optionen funktionieren weiterhin."
+
+#: cli.cpp
+#, c-format
+msgid "missing value for %s"
+msgstr "der Wert für %s fehlt"
+
+#: cli.cpp
+#, c-format
+msgid "there is no language %s; the available ones are: %s"
+msgstr "die Sprache %s gibt es nicht; verfügbar sind: %s"
+
+#: cli.cpp
+msgid "the source is tinkerglass or dji; add @HOST:PORT for a test receiver"
+msgstr "die Quelle ist tinkerglass oder dji, mit angehängtem @HOST:PORT für einen Testempfänger"
+
+#: cli.cpp
+#, c-format
+msgid "unknown option: %s"
+msgstr "unbekannte Option: %s"
+
+#. the stats of each second, on one line: video units, bitrate, pictures, size | units lost, units that missed the decoder
+#: cli.cpp
+#, c-format
+msgid "[%4.0f s] %.1f units/s, %.1f Mb/s, %.1f pictures/s, %d × %d | %llu lost, %llu left out of the decoder"
+msgstr "[%4.0f s] %.1f Einheiten/s, %.1f Mbit/s, %.1f Bilder/s, %d × %d | %llu verloren, %llu nicht decodiert"
+
+#. the file, the video units saved, the units lost and, in the second one, the error
+#: cli.cpp
+#, c-format
+msgid "recording: %s, %llu units, %llu lost"
+msgstr "Aufnahme: %s, %llu Einheiten, %llu verloren"
+
+#. the file, the video units saved, the units lost and, in the second one, the error
+#: cli.cpp
+#, c-format
+msgid "recording: %s, %llu units, %llu lost: %s"
+msgstr "Aufnahme: %s, %llu Einheiten, %llu verloren: %s"
+
+#: cli.cpp
+#, c-format
+msgid "reading %3.0f%%"
+msgstr "Lesen %3.0f %%"
+
+#: cli.cpp
+#, c-format
+msgid "converting %3.0f%%"
+msgstr "Konvertierung %3.0f %%"
+
+#: cli.cpp
+#, c-format
+msgid "adjusting to the size %3.0f%%"
+msgstr "Anpassung an die Größe %3.0f %%"
+
+#: cli.cpp
+msgid "stopped, and no file was left"
+msgstr "gestoppt, es blieb keine Datei zurück"
+
+#. the file, the length of its video, how long the conversion took and the size of the file
+#: cli.cpp
+#, c-format
+msgid "%s: %.1f s of video in %.1f s, %.1f MB, with the NVIDIA card encoder"
+msgstr "%s: %.1f s Video in %.1f s, %.1f MB, mit dem Encoder der NVIDIA-Karte"
+
+#: cli.cpp
+#, c-format
+msgid "%s: %.1f s of video in %.1f s, %.1f MB, with the Windows encoder"
+msgstr "%s: %.1f s Video in %.1f s, %.1f MB, mit dem Encoder von Windows"
+
+#: cli.cpp
+msgid "Winsock did not start"
+msgstr "Winsock ließ sich nicht starten"
+
+#: cli.cpp
+#, c-format
+msgid "the stats color must be RRGGBB, in hexadecimal, not %s"
+msgstr "die Farbe der Werte muss RRGGBB sein, hexadezimal, nicht %s"
+
+#: cli.cpp
+#, c-format
+msgid "the target is tinkerglass or visor, with @H:P added for a test receiver, not %s"
+msgstr "das Ziel ist tinkerglass oder visor, mit angehängtem @H:P für einen Testempfänger, nicht %s"
+
+#: cli.cpp
+#, c-format
+msgid "no window has \"%s\" in its title or program; list shows the available ones"
+msgstr "kein Fenster hat „%s“ im Titel oder im Programmnamen; list zeigt, welche es gibt"
+
+#. how many pictures of the screen or window were new; "source down" when it cannot be captured for now
+#: cli.cpp
+#, c-format
+msgid "new picture %.1f/s (source down)"
+msgstr "neue Bilder %.1f/s (Quelle ausgefallen)"
+
+#. how many pictures of the screen or window were new; "source down" when it cannot be captured for now
+#: cli.cpp
+#, c-format
+msgid "new picture %.1f/s"
+msgstr "neue Bilder %.1f/s"
+
+#. the stats of each second, on one line; %s is "new picture 60.0/s"; "period" is the time between two frames
+#: cli.cpp
+#, c-format
+msgid "[%4.0f s] %llu frames, %.1f/s, %.1f Mb/s | %s | between sends max %.1f ms, %llu over 1.5 periods, %llu skipped | encoding avg %.1f max %.1f ms, %llu took longer than the period"
+msgstr "[%4.0f s] %llu Frames, %.1f/s, %.1f Mbit/s | %s | zwischen zwei Frames max. %.1f ms, %llu über 1,5 Perioden, %llu übersprungen | Codierung Ø %.1f max. %.1f ms, %llu länger als die Periode"
+
+#: cli.cpp
+#, c-format
+msgid "the goggles sent: %s"
+msgstr "von der Brille: %s"
+
+#: cli.cpp page_vtx.cpp
+#, c-format
+msgid "on the goggles: %s"
+msgstr "auf der Brille: %s"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI does not take a %dx%d image"
+msgstr "die KI nimmt kein Bild mit %dx%d an"
+
+#: dvr_ai.h
+msgid "the graphics card gets the AI math wrong"
+msgstr "die Grafikkarte verrechnet sich bei der KI"
+
+#: dvr_ai.h
+#, c-format
+msgid "the graphics card did not accept a frame from the AI (0x%08lx)"
+msgstr "die Grafikkarte hat ein Bild der KI nicht angenommen (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI could not reach the graphics card (0x%08lx)"
+msgstr "die KI konnte die Grafikkarte nicht erreichen (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI could not open DirectML on the graphics card (0x%08lx)"
+msgstr "die KI konnte DirectML auf der Grafikkarte nicht öffnen (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI could not open its queue on the graphics card (0x%08lx)"
+msgstr "die KI konnte ihre Warteschlange auf der Grafikkarte nicht öffnen (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI found no memory on the graphics card (0x%08lx)"
+msgstr "die KI hat auf der Grafikkarte keinen Speicher bekommen (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the graphics card did not accept one of the AI steps (0x%08lx)"
+msgstr "die Grafikkarte hat einen der KI-Schritte nicht angenommen (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the graphics card did not accept the AI neural network (0x%08lx)"
+msgstr "die Grafikkarte hat das neuronale Netz der KI nicht angenommen (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI could not start its neural network on the graphics card (0x%08lx)"
+msgstr "die KI konnte ihr neuronales Netz auf der Grafikkarte nicht starten (0x%08lx)"
+
+#: dvr_ai.h
+#, c-format
+msgid "the graphics card did not accept the AI weights (0x%08lx)"
+msgstr "die Grafikkarte hat die Gewichte der KI nicht angenommen (0x%08lx)"
+
+#: dvr_ai.h
+msgid "the graphics card could not handle the AI: choose the Enhanced image"
+msgstr "die Grafikkarte ist mit der KI überfordert: Wählen Sie als Bild „Verbessert“"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI could not open Direct3D 12 on the graphics card (0x%08lx)"
+msgstr "die KI konnte Direct3D 12 auf der Grafikkarte nicht öffnen (0x%08lx)"
+
+#: dvr_ai.h
+msgid "this Windows does not have DirectML, which the AI needs"
+msgstr "diesem Windows fehlt DirectML, das die KI braucht"
+
+#: dvr_ai.h
+msgid "the AI asked for more descriptors than there were"
+msgstr "die KI hat mehr Deskriptoren angefordert, als es gab"
+
+#: dvr_ai.h
+#, c-format
+msgid "%s is missing or damaged: reinstall Goggles Utils"
+msgstr "%s fehlt oder ist beschädigt: Installieren Sie Goggles Utils neu"
+
+#: dvr_ai.h
+#, c-format
+msgid "the AI could not record its commands on the graphics card (0x%08lx)"
+msgstr "die KI konnte ihre Befehle auf der Grafikkarte nicht aufzeichnen (0x%08lx)"
+
+#: dvr_gpu.h
+#, c-format
+msgid "the graphics card is out of memory (0x%08lx)"
+msgstr "der Speicher der Grafikkarte reicht nicht (0x%08lx)"
+
+#: dvr_gpu.h
+#, c-format
+msgid "the graphics card did not respond (0x%08lx)"
+msgstr "die Grafikkarte hat nicht geantwortet (0x%08lx)"
+
+#: dvr_gpu.h
+#, c-format
+msgid "the graphics card could not be found (0x%08lx)"
+msgstr "die Grafikkarte wurde nicht gefunden (0x%08lx)"
+
+#: dvr_gpu.h
+msgid "this PC has no graphics card with Direct3D 11"
+msgstr "dieser PC hat keine Grafikkarte mit Direct3D 11"
+
+#: dvr_gpu.h
+#, c-format
+msgid "the graphics card did not open Direct3D 11 (0x%08lx)"
+msgstr "die Grafikkarte hat Direct3D 11 nicht geöffnet (0x%08lx)"
+
+#: dvr_gpu.h
+#, c-format
+msgid "the graphics card did not accept one of the steps (0x%08lx)"
+msgstr "die Grafikkarte hat einen der Schritte nicht angenommen (0x%08lx)"
+
+#: dvr_recording.h
+msgid "the MP4 file is corrupted"
+msgstr "die MP4-Datei ist beschädigt"
+
+#: dvr_recording.h
+#, c-format
+msgid "could not open the file (Windows error %lu)"
+msgstr "die Datei ließ sich nicht öffnen (Windows-Fehler %lu)"
+
+#: dvr_recording.h
+msgid "the file is cut short: copy it from the card again"
+msgstr "die Datei ist unvollständig: Kopieren Sie sie noch einmal von der Speicherkarte"
+
+#: dvr_recording.h
+#, c-format
+msgid "could not read the file (Windows error %lu)"
+msgstr "die Datei ließ sich nicht lesen (Windows-Fehler %lu)"
+
+#: dvr_recording.h
+msgid "this is a fragmented MP4, not a goggles recording"
+msgstr "das ist ein fragmentiertes MP4 und keine Aufnahme der Brille"
+
+#: dvr_recording.h
+msgid "there is no MP4 index: either this is not an MP4, or the recording did not finish properly"
+msgstr "der MP4-Index fehlt: Entweder ist das kein MP4, oder die Aufnahme wurde nicht richtig beendet"
+
+#: dvr_recording.h
+msgid "the file has no pictures"
+msgstr "die Datei enthält keine Bilder"
+
+#: dvr_recording.h
+msgid "the pictures are out of order, which the Visor DVR never does"
+msgstr "die Bilder sind nicht in der richtigen Reihenfolge, was beim DVR von Visor nie vorkommt"
+
+#: dvr_recording.h
+msgid "this is not HEVC, and it has the full height: it looks already converted"
+msgstr "das ist kein HEVC und hat die volle Höhe: Es sieht schon konvertiert aus"
+
+#: dvr_recording.h
+msgid "this is not HEVC: the Visor analog DVR records in HEVC"
+msgstr "das ist kein HEVC: Der analoge DVR von Visor nimmt in HEVC auf"
+
+#: dvr_recording.h
+#, c-format
+msgid "this is a %d × %d video, and a recording of fields has 240 or 288 lines"
+msgstr "das ist ein Video mit %d × %d, eine Aufnahme aus Halbbildern hat 240 oder 288 Zeilen"
+
+#: dvr_recording.h
+msgid "the file has no video"
+msgstr "die Datei enthält kein Video"
+
+#: dvr_recording.h
+#, c-format
+msgid "picture %zu is corrupted"
+msgstr "Bild %zu ist beschädigt"
+
+#: dvr_recording.h
+#, c-format
+msgid "the video has %zu pictures, but the MP4 index has %zu"
+msgstr "das Video hat %zu Bilder, der MP4-Index aber %zu"
+
+#. a line of the log. The notice is the text card at the start of a recording; a held period repeats the picture before it
+#: dvr.h
+#, c-format
+msgid "%zu pictures, %zu with a mark: %zu fields (%zu top, %zu bottom, %zu without lines), %zu repeated, %zu black, %zu from the notice; %zu jumps in the count; %zu held periods"
+msgstr "%zu Bilder, %zu mit Markierung: %zu Halbbilder (%zu obere, %zu untere, %zu ohne Zeilen), %zu wiederholt, %zu schwarz, %zu vom Hinweis; %zu Sprünge in der Zählung; %zu gehaltene Perioden"
+
+#: dvr.h
+#, c-format
+msgid "output: starts with the top lines, %zu periods as they came, %zu shifted half a line, %zu inserted, %zu black"
+msgstr "Ausgabe: beginnt mit den oberen Zeilen, %zu Perioden unverändert, %zu um eine halbe Zeile verschoben, %zu eingefügt, %zu schwarz"
+
+#: dvr.h
+#, c-format
+msgid "output: starts with the bottom lines, %zu periods as they came, %zu shifted half a line, %zu inserted, %zu black"
+msgstr "Ausgabe: beginnt mit den unteren Zeilen, %zu Perioden unverändert, %zu um eine halbe Zeile verschoben, %zu eingefügt, %zu schwarz"
+
+#. the choices of the DVR quality, from the biggest file to the smallest
+#: dvr.h
+msgid "Lossless"
+msgstr "Verlustfrei"
+
+#. the choices of the DVR quality, from the biggest file to the smallest
+#: dvr.h
+msgid "High"
+msgstr "Hoch"
+
+#. the choices of the DVR quality, from the biggest file to the smallest
+#: dvr.h
+msgid "Balanced"
+msgstr "Ausgewogen"
+
+#. the choices of the DVR quality, from the biggest file to the smallest
+#: dvr.h
+msgid "Medium"
+msgstr "Mittel"
+
+#. the choices of the DVR quality, from the biggest file to the smallest
+#: dvr.h
+msgid "Smallest"
+msgstr "Kleinste Datei"
+
+#. the choices of the DVR image
+#: dvr.h
+msgid "Enhanced"
+msgstr "Verbessert"
+
+#. the choices of the DVR image
+#: dvr.h
+msgid "Enhanced with AI"
+msgstr "Verbessert mit KI"
+
+#. the choices of the DVR image
+#: dvr.h
+msgid "Visor original"
+msgstr "Visor-Original"
+
+#: dvr.h
+msgid "lossless conversion needs an NVIDIA card"
+msgstr "verlustfreies Konvertieren geht nur mit einer NVIDIA-Karte"
+
+#: dvr.h
+#, c-format
+msgid "the output folder does not exist: %s"
+msgstr "den Ausgabeordner gibt es nicht: %s"
+
+#: dvr.h liveview.h
+#, c-format
+msgid "the file %s already exists"
+msgstr "die Datei %s gibt es schon"
+
+#: dvr.h
+msgid "the recording has only the notice at the start, and no pictures of the flight"
+msgstr "die Aufnahme enthält nur den Hinweis am Anfang und keine Bilder vom Flug"
+
+#: dvr.h
+#, c-format
+msgid "could not give the file its name (Windows error %lu)"
+msgstr "die Datei ließ sich nicht umbenennen (Windows-Fehler %lu)"
+
+#: dvr.h liveview.h
+#, c-format
+msgid "decoder: %s"
+msgstr "Decoder: %s"
+
+#: dvr.h
+#, c-format
+msgid "the recording has no marks: the fields are taken alternately, starting with the top lines (by a margin of %d in %d pairs); if a picture was repeated or lost, the order may be swapped from there on"
+msgstr "die Aufnahme hat keine Markierungen: Die Halbbilder werden abwechselnd genommen, beginnend mit den oberen Zeilen (mit einem Vorsprung von %d bei %d Paaren); wurde ein Bild wiederholt oder ging eines verloren, kann die Reihenfolge ab dort vertauscht sein"
+
+#: dvr.h
+#, c-format
+msgid "the recording has no marks: the fields are taken alternately, starting with the bottom lines (by a margin of %d in %d pairs); if a picture was repeated or lost, the order may be swapped from there on"
+msgstr "die Aufnahme hat keine Markierungen: Die Halbbilder werden abwechselnd genommen, beginnend mit den unteren Zeilen (mit einem Vorsprung von %d bei %d Paaren); wurde ein Bild wiederholt oder ging eines verloren, kann die Reihenfolge ab dort vertauscht sein"
+
+#: dvr.h
+#, c-format
+msgid "%.0f s of video do not fit in %g MB"
+msgstr "%.0f s Video passen nicht in %g MB"
+
+#: dvr.h
+#, c-format
+msgid "at %d kb/s, to fit in %g MB"
+msgstr "mit %d kbit/s, damit es in %g MB passt"
+
+#: dvr.h
+#, c-format
+msgid "the video did not get below %g MB"
+msgstr "das Video ließ sich nicht unter %g MB bringen"
+
+#. the reason, and the name of the DVR image used instead: "Enhanced" or "Visor original"
+#: dvr.h
+#, c-format
+msgid "%s; using %s instead"
+msgstr "%s; verwendet wird stattdessen „%s“"
+
+#: dvr.h
+#, c-format
+msgid "the decoder gave %zu pictures, and the file has %zu"
+msgstr "der Decoder hat %zu Bilder geliefert, die Datei hat aber %zu"
+
+#: dvr.h
+msgid "the video could not be written"
+msgstr "das Video konnte nicht geschrieben werden"
+
+#: dvr.h
+#, c-format
+msgid "the video could not be written: %s"
+msgstr "das Video konnte nicht geschrieben werden: %s"
+
+#: ffmpeg_process.h
+#, c-format
+msgid "%s is missing: reinstall Goggles Utils"
+msgstr "%s fehlt: Installieren Sie Goggles Utils neu"
+
+#: ffmpeg_process.h
+#, c-format
+msgid "could not start ffmpeg (Windows error %lu)"
+msgstr "ffmpeg ließ sich nicht starten (Windows-Fehler %lu)"
+
+#: liveview.h
+msgid "the recording did not start: no video arrived that it could start from, and no file was kept"
+msgstr "die Aufnahme hat nicht begonnen: Es kam kein Video, mit dem sie beginnen konnte, und es blieb keine Datei zurück"
+
+#: liveview.h
+msgid "the MP4 could not be finalized"
+msgstr "das MP4 konnte nicht abgeschlossen werden"
+
+#: liveview.h vtx.h
+#, c-format
+msgid "could not open the file %s"
+msgstr "die Datei %s ließ sich nicht öffnen"
+
+#. a technical log line; a unit is one piece of the video stream
+#: liveview.h
+#, c-format
+msgid "end: %llu units received, %llu lost, %llu pictures"
+msgstr "Ende: %llu Einheiten empfangen, %llu verloren, %llu Bilder"
+
+#: liveview.h
+msgid "a recording is already in progress"
+msgstr "es läuft bereits eine Aufnahme"
+
+#: liveview.h
+msgid "the decoder stopped working"
+msgstr "der Decoder arbeitet nicht mehr"
+
+#: liveview.h
+msgid "receiving the video from the goggles"
+msgstr "das Video der Brille wird empfangen"
+
+#: liveview.h
+msgid "the video from the goggles stopped; Screen Cast is still open, waiting for it"
+msgstr "es kommt kein Video mehr von der Brille; Screen Cast ist noch offen und wartet darauf"
+
+#: liveview.h
+msgid "Screen Cast opened, but the goggles are not sending the picture"
+msgstr "Screen Cast hat sich geöffnet, aber die Brille sendet kein Bild"
+
+#. %s is a whole sentence, the reason
+#: liveview.h
+#, c-format
+msgid "%s; trying again"
+msgstr "%s; neuer Versuch"
+
+#: liveview.h tinkerglass.h visor.h
+#, c-format
+msgid "invalid address: %s"
+msgstr "ungültige Adresse: %s"
+
+#: liveview.h
+msgid "the goggles USB network is not ready on this PC yet"
+msgstr "das USB-Netzwerk der Brille ist auf diesem PC noch nicht bereit"
+
+#: liveview.h
+msgid "another program is already receiving LiveView from the goggles: close it"
+msgstr "ein anderes Programm empfängt schon das LiveView der Brille: Schließen Sie es"
+
+#: liveview.h
+#, c-format
+msgid "could not open the goggles network (Winsock %d)"
+msgstr "das Netzwerk der Brille ließ sich nicht öffnen (Winsock %d)"
+
+#: liveview.h
+msgid "the goggles are on the USB network, but their LiveView is not answering yet"
+msgstr "die Brille ist im USB-Netzwerk, aber ihr LiveView antwortet noch nicht"
+
+#: liveview.h
+#, c-format
+msgid "the goggles network failed (Winsock %d)"
+msgstr "das Netzwerk der Brille ist ausgefallen (Winsock %d)"
+
+#: liveview.h
+msgid "the video from the goggles stopped; asking for it again"
+msgstr "es kommt kein Video mehr von der Brille; es wird neu angefordert"
+
+#: liveview.h
+msgid "the goggles answered but are not sending the video: turn on LiveView sharing on them"
+msgstr "die Brille hat geantwortet, sendet aber kein Video: Aktivieren Sie dort die LiveView-Freigabe"
+
+#: liveview.h
+msgid "no answer from the goggles on the USB network: unplug the cable and plug it back in"
+msgstr "keine Antwort der Brille im USB-Netzwerk: Ziehen Sie das Kabel ab und stecken Sie es wieder ein"
+
+#: liveview.h
+#, c-format
+msgid "no answer from %s"
+msgstr "keine Antwort von %s"
+
+#. a choice of the DVR bitrate: the one that the Quality choice asks for
+#: page_dvr.cpp
+msgid "Set by quality"
+msgstr "Nach Qualität"
+
+#: page_dvr.cpp
+msgid "1 Mb/s (~8 MB/min)"
+msgstr "1 Mbit/s (~8 MB/min)"
+
+#: page_dvr.cpp
+msgid "2 Mb/s (~15 MB/min)"
+msgstr "2 Mbit/s (~15 MB/min)"
+
+#: page_dvr.cpp
+msgid "4 Mb/s (~30 MB/min)"
+msgstr "4 Mbit/s (~30 MB/min)"
+
+#: page_dvr.cpp
+msgid "6 Mb/s (~45 MB/min)"
+msgstr "6 Mbit/s (~45 MB/min)"
+
+#: page_dvr.cpp
+msgid "8 Mb/s (~60 MB/min)"
+msgstr "8 Mbit/s (~60 MB/min)"
+
+#: page_dvr.cpp
+msgid "12 Mb/s (~90 MB/min)"
+msgstr "12 Mbit/s (~90 MB/min)"
+
+#: page_dvr.cpp
+msgid "20 Mb/s (~150 MB/min)"
+msgstr "20 Mbit/s (~150 MB/min)"
+
+#: page_dvr.cpp
+msgid "No limit"
+msgstr "Unbegrenzt"
+
+#: page_dvr.cpp
+msgid "10 MB (Discord)"
+msgstr "10 MB (Discord)"
+
+#: page_dvr.cpp
+msgid "25 MB (email)"
+msgstr "25 MB (E-Mail)"
+
+#: page_dvr.cpp
+msgid "50 MB"
+msgstr "50 MB"
+
+#: page_dvr.cpp
+msgid "100 MB"
+msgstr "100 MB"
+
+#: page_dvr.cpp
+msgid "250 MB"
+msgstr "250 MB"
+
+#: page_dvr.cpp
+msgid "500 MB"
+msgstr "500 MB"
+
+#. a choice of the power limit: the graphics card draws up to that many watts
+#: page_dvr.cpp
+msgid "Card up to 300 W"
+msgstr "Karte bis 300 W"
+
+#. a choice of the power limit: the graphics card draws up to that many watts
+#: page_dvr.cpp
+msgid "Card up to 250 W"
+msgstr "Karte bis 250 W"
+
+#. a choice of the power limit: the graphics card draws up to that many watts
+#: page_dvr.cpp
+msgid "Card up to 200 W"
+msgstr "Karte bis 200 W"
+
+#. a choice of the power limit: the graphics card draws up to that many watts
+#: page_dvr.cpp
+msgid "Card up to 150 W"
+msgstr "Karte bis 150 W"
+
+#. the Videos folder of Windows, with the name File Explorer gives it in this language
+#. the folder, with the name Windows shows for it in your language
+#: page_dvr.cpp page_liveview.cpp
+msgid "Videos"
+msgstr "Videos"
+
+#: page_dvr.cpp
+msgid "Convert"
+msgstr "Konvertieren"
+
+#. shown on a button, keep it short
+#: page_dvr.cpp page_vtx.cpp
+msgid "Stopping…"
+msgstr "Wird gestoppt…"
+
+#. shown on a button, keep it short
+#: page_dvr.cpp page_vtx.cpp
+msgid "Stop"
+msgstr "Stoppen"
+
+#: page_dvr.cpp
+msgid "Queued"
+msgstr "Wartet"
+
+#: page_dvr.cpp
+msgid "Click Convert"
+msgstr "Klicken Sie auf „Konvertieren“"
+
+#. one line, cut at the end if it does not fit: up to some 75 characters, with the folder
+#: page_dvr.cpp
+#, c-format
+msgid "The videos go to %s, and the recordings stay as they are."
+msgstr "Videos landen in %s, die Aufnahmen bleiben unverändert."
+
+#: page_dvr.cpp
+msgid "MP4 recordings"
+msgstr "MP4-Aufnahmen"
+
+#: page_dvr.cpp
+msgid "All files"
+msgstr "Alle Dateien"
+
+#: page_dvr.cpp
+msgid "Analog DVR recordings"
+msgstr "Analoge DVR-Aufnahmen"
+
+#: page_dvr.cpp
+msgid "Folder for the converted videos"
+msgstr "Ordner für die konvertierten Videos"
+
+#: page_dvr.cpp
+msgid "Drag the Visor analog DVR recordings here, the VISR_…_UNPROCESSED.mp4 files, or click Add."
+msgstr "Ziehen Sie die Aufnahmen des analogen DVR von Visor hierher, also die Dateien VISR_…_UNPROCESSED.mp4, oder klicken Sie auf „Hinzufügen“."
+
+#: page_dvr.cpp
+msgid "Each frame is completed with the neighboring fields, following the motion, and comes out with less noise and more sharpness."
+msgstr "Jedes Bild wird anhand der Bewegung aus den benachbarten Halbbildern ergänzt und hat danach weniger Rauschen und mehr Schärfe."
+
+#: page_dvr.cpp
+msgid "The Enhanced image at twice the size, through a neural network: cleaner outlines and lettering, and the finest texture a little smoother. Takes about four times as long, and needs a good graphics card."
+msgstr "Wie „Verbessert“, aber doppelt so groß, durch ein neuronales Netz: sauberere Konturen und Schriften, feinste Texturen etwas glatter. Dauert etwa viermal so lange und braucht eine gute Grafikkarte."
+
+#: page_dvr.cpp
+msgid "Like the Visor converter: joins the fields and removes the interlacing, and leaves the rest as it is."
+msgstr "Wie der Konverter von Visor: fügt die Halbbilder zusammen, entfernt das Interlacing und lässt den Rest, wie er ist."
+
+#: page_dvr.cpp
+msgid "The video has 59.94 fps in NTSC and 50 in PAL, and keeps the date of the recording."
+msgstr "Das Video hat 59,94 fps bei NTSC und 50 bei PAL und behält das Datum der Aufnahme."
+
+#: page_dvr.cpp
+#, c-format
+msgid "converting %s"
+msgstr "Konvertierung: %s"
+
+#: page_dvr.cpp
+msgid "Reading…"
+msgstr "Wird gelesen…"
+
+#: page_dvr.cpp
+msgid "Reading the recording…"
+msgstr "Aufnahme wird gelesen…"
+
+#. shown after the name of the area: "DVR · converting"
+#: page_dvr.cpp
+msgid "converting"
+msgstr "Konvertierung"
+
+#: page_dvr.cpp
+msgid "Reading the recording"
+msgstr "Aufnahme wird gelesen"
+
+#: page_dvr.cpp
+msgid "Adjusting to the maximum size"
+msgstr "Anpassung an die maximale Größe"
+
+#. what is being done, and how much of it is done: "Converting, 45%"
+#: page_dvr.cpp
+#, c-format
+msgid "%s, %d%%"
+msgstr "%s, %d %%"
+
+#: page_dvr.cpp
+#, c-format
+msgid "%s · %d%%"
+msgstr "%s · %d %%"
+
+#. "Converting · 45% · 1:23 left", in minutes and seconds
+#: page_dvr.cpp
+#, c-format
+msgid "%s · %d%% · %d:%02d left"
+msgstr "%s · %d %% · noch %d:%02d"
+
+#. the converted file, its size and, in the second one, the bitrate that made it fit in the maximum size
+#: page_dvr.cpp
+#, c-format
+msgid "%s, %s MB"
+msgstr "%s, %s MB"
+
+#. the converted file, its size and, in the second one, the bitrate that made it fit in the maximum size
+#: page_dvr.cpp
+#, c-format
+msgid "%s, %s MB, at %s Mb/s to fit"
+msgstr "%s, %s MB, mit %s Mbit/s, damit es passt"
+
+#: page_dvr.cpp
+msgid "without the marks, the order of the fields is a guess"
+msgstr "ohne die Markierungen ist die Reihenfolge der Halbbilder nur geraten"
+
+#: page_dvr.cpp
+msgid "Stopped: queued"
+msgstr "Gestoppt: wartet"
+
+#: page_dvr.cpp
+#, c-format
+msgid "Not converted: %s"
+msgstr "Nicht konvertiert: %s"
+
+#: page_dvr.cpp page_vtx.cpp
+msgid "Stopped"
+msgstr "Gestoppt"
+
+#: page_dvr.cpp
+#, c-format
+msgid "%d recording converted, %d failed"
+msgid_plural "%d recordings converted, %d failed"
+msgstr[0] "%d Aufnahme konvertiert, %d fehlgeschlagen"
+msgstr[1] "%d Aufnahmen konvertiert, %d fehlgeschlagen"
+
+#: page_dvr.cpp
+#, c-format
+msgid "%d recording converted"
+msgid_plural "%d recordings converted"
+msgstr[0] "%d Aufnahme konvertiert"
+msgstr[1] "%d Aufnahmen konvertiert"
+
+#. one line, cut at the end if it does not fit: up to some 75 characters, with the folder
+#: page_dvr.cpp
+#, c-format
+msgid "The videos are in %s. Double-click a line to open its video."
+msgstr "Videos in %s. Doppelklick auf eine Zeile öffnet das Video."
+
+#: page_dvr.cpp
+msgid "The conversion is finished"
+msgstr "Die Konvertierung ist fertig"
+
+#: page_dvr.cpp
+msgid "Recordings"
+msgstr "Aufnahmen"
+
+#: page_dvr.cpp
+msgid "Add recordings…"
+msgstr "Hinzufügen…"
+
+#: page_dvr.cpp
+msgid "Remove from the list"
+msgstr "Aus Liste entfernen"
+
+#: page_dvr.cpp
+msgid "Image"
+msgstr "Bild"
+
+#: page_dvr.cpp
+msgid "Quality"
+msgstr "Qualität"
+
+#: page_dvr.cpp
+msgid "Bitrate"
+msgstr "Bitrate"
+
+#: page_dvr.cpp
+msgid "Maximum size"
+msgstr "Maximale Größe"
+
+#: page_dvr.cpp
+msgid "Power limit"
+msgstr "Leistungslimit"
+
+#: page_dvr.cpp
+msgid "Output folder"
+msgstr "Ausgabeordner"
+
+#: page_dvr.cpp
+msgid "Choose…"
+msgstr "Wählen…"
+
+#: page_dvr.cpp
+msgid "Show the videos"
+msgstr "Videos anzeigen"
+
+#: page_dvr.cpp
+msgid "No recordings in the list"
+msgstr "Keine Aufnahmen in der Liste"
+
+#: page_liveview.cpp
+msgid "Connect the goggles to the PC"
+msgstr "Schließen Sie die Brille an den PC an"
+
+#: page_liveview.cpp
+msgid "With the goggles on, and a USB-C cable that carries data."
+msgstr "Schalten Sie sie ein und nehmen Sie ein USB-C-Kabel, das auch Daten überträgt."
+
+#: page_liveview.cpp
+msgid "Install Screen Cast on them"
+msgstr "Installieren Sie Screen Cast auf der Brille"
+
+#: page_liveview.cpp
+msgid "It is a Tinkerglass mod, installed from the Tinkerglass page in the browser. It opens by itself when you connect."
+msgstr "Das ist eine Mod von Tinkerglass, die Sie im Browser über die Tinkerglass-Seite installieren. Sie öffnet sich beim Verbinden von selbst."
+
+#: page_liveview.cpp
+msgid "Without Tinkerglass, change the source"
+msgstr "Ohne Tinkerglass: Wechseln Sie die Quelle"
+
+#: page_liveview.cpp
+msgid "With the DJI source, the video comes over the goggles USB network, and the goggles are set up another way."
+msgstr "Mit der Quelle DJI kommt das Video über das USB-Netzwerk der Brille, und die Brille wird anders vorbereitet."
+
+#. the menu names stay in English, as the goggles show them
+#: page_liveview.cpp
+msgid "Turn on the wired OTG connection"
+msgstr "Aktivieren Sie die OTG-Kabelverbindung"
+
+#. the menu names stay in English, as the goggles show them
+#: page_liveview.cpp
+msgid "On the goggles, in Settings > About, turn on OTG Wired Connection."
+msgstr "Aktivieren Sie auf der Brille unter Settings > About die Option OTG Wired Connection."
+
+#. the menu names stay in English, as the goggles show them
+#: page_liveview.cpp
+msgid "Share LiveView"
+msgstr "Geben Sie das LiveView frei"
+
+#. the menu names stay in English, as the goggles show them
+#: page_liveview.cpp
+msgid "Push the 5D button back and turn on Share Liveview to Mobile Device via Wi-Fi. The video comes over the cable, but only with it on."
+msgstr "Drücken Sie die 5D-Taste nach hinten und aktivieren Sie Share Liveview to Mobile Device via Wi-Fi. Das Video kommt über das Kabel, aber nur, wenn diese Option aktiv ist."
+
+#. the menu names stay in English, as the goggles show them
+#: page_liveview.cpp
+msgid "Without the drone, show the screen anyway"
+msgstr "Ohne Drohne: Zeigen Sie das Bild trotzdem an"
+
+#. the menu names stay in English, as the goggles show them
+#: page_liveview.cpp
+msgid "In Settings > Camera > Advanced Camera Settings, turn on Camera View Recording."
+msgstr "Aktivieren Sie unter Settings > Camera > Advanced Camera Settings die Option Camera View Recording."
+
+#: page_liveview.cpp
+msgid "See on your PC what the goggles show"
+msgstr "Sehen Sie am PC, was die Brille zeigt"
+
+#: page_liveview.cpp
+msgid "Set them up like this and click Connect."
+msgstr "Bereiten Sie die Brille so vor und klicken Sie auf „Verbinden“."
+
+#: page_liveview.cpp
+msgid "Live video from the goggles"
+msgstr "Live-Video der Brille"
+
+#: page_liveview.cpp
+msgid "Live"
+msgstr "Live"
+
+#. what is going on, shown on the LiveView tab after its name: keep it short
+#: page_liveview.cpp
+msgctxt "activity"
+msgid "recording"
+msgstr "Aufnahme"
+
+#. what is going on, shown on the LiveView tab after its name: keep it short
+#: page_liveview.cpp
+msgctxt "activity"
+msgid "live"
+msgstr "live"
+
+#: page_liveview.cpp
+msgid "Looking for the goggles"
+msgstr "Brille wird gesucht"
+
+#: page_liveview.cpp
+msgid "Receiving the video"
+msgstr "Video wird empfangen"
+
+#: page_liveview.cpp
+msgid "The picture is on its way."
+msgstr "Das Bild kommt gleich."
+
+#: page_liveview.cpp
+msgid "The video arrives, but no picture gets decoded"
+msgstr "Das Video kommt an, aber es wird kein Bild decodiert"
+
+#: page_liveview.cpp
+msgid "On the goggles, turn LiveView sharing off and on again."
+msgstr "Schalten Sie die LiveView-Freigabe auf der Brille aus und wieder ein."
+
+#: page_liveview.cpp
+msgid "Disconnect and connect again."
+msgstr "Klicken Sie auf „Trennen“ und dann wieder auf „Verbinden“."
+
+#: page_liveview.cpp
+msgid "The video stopped"
+msgstr "Es kommt kein Video mehr"
+
+#: page_liveview.cpp
+msgid "Asking the goggles for it again…"
+msgstr "Das Video wird neu angefordert…"
+
+#: page_liveview.cpp
+msgid "Allow Windows to set up the goggles network"
+msgstr "Erlauben Sie Windows, das Netzwerk der Brille einzurichten"
+
+#: page_liveview.cpp
+msgid "The PC gets the address 192.168.60.1/30 on their cable. The rest of the network does not change."
+msgstr "Der PC bekommt am Kabel der Brille die Adresse 192.168.60.1/30. Das übrige Netzwerk bleibt unverändert."
+
+#: page_liveview.cpp
+msgid "Waiting for the goggles on USB"
+msgstr "Warten auf die Brille am USB-Anschluss"
+
+#: page_liveview.cpp
+msgid "The PC does not see them yet. Check the cable, and that they are on."
+msgstr "Der PC sieht sie noch nicht. Prüfen Sie das Kabel und ob die Brille eingeschaltet ist."
+
+#: page_liveview.cpp
+msgid "The goggles are on USB, without a network"
+msgstr "Die Brille ist per USB angeschlossen, aber ohne Netzwerk"
+
+#: page_liveview.cpp
+msgid "The goggles network has a conflict"
+msgstr "Konflikt im Netzwerk der Brille"
+
+#: page_liveview.cpp
+msgid "The reason is at the bottom of the window."
+msgstr "Der Grund steht unten im Fenster."
+
+#: page_liveview.cpp
+msgid "The goggles network is not set up yet"
+msgstr "Das Netzwerk der Brille ist noch nicht eingerichtet"
+
+#: page_liveview.cpp
+msgid "Click Set up the network, at the bottom, and allow Windows to do it."
+msgstr "Klicken Sie unten auf „Netzwerk einrichten“ und bestätigen Sie die Windows-Abfrage."
+
+#: page_liveview.cpp
+msgid "The goggles answered, but no video is coming"
+msgstr "Die Brille hat geantwortet, aber es kommt kein Video"
+
+#: page_liveview.cpp
+msgid "Turn on LiveView sharing on them. If it was already on, turn it off and on again."
+msgstr "Aktivieren Sie dort die LiveView-Freigabe. War sie schon aktiv, schalten Sie sie aus und wieder ein."
+
+#. shown on the LiveView tab, after its name: keep it short
+#: page_liveview.cpp
+msgctxt "activity"
+msgid "waiting for the goggles"
+msgstr "Warten auf die Brille"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "Connect"
+msgstr "Verbinden"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "Disconnect"
+msgstr "Trennen"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "Disconnecting…"
+msgstr "Wird getrennt…"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "Record"
+msgstr "Aufnehmen"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "Stop recording"
+msgstr "Aufnahme stoppen"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "Saving…"
+msgstr "Wird gespeichert…"
+
+#: page_liveview.cpp
+#, c-format
+msgid "recording: %s"
+msgstr "Aufnahme: %s"
+
+#: page_liveview.cpp
+#, c-format
+msgid "Not recorded: %s"
+msgstr "Nicht aufgenommen: %s"
+
+#: page_liveview.cpp
+#, c-format
+msgid "recording to %s"
+msgstr "Aufnahme in %s"
+
+#: page_liveview.cpp
+msgctxt "activity"
+msgid "Recording"
+msgstr "Aufnahme läuft"
+
+#: page_liveview.cpp
+#, c-format
+msgid "Recording with an error: %s"
+msgstr "Aufnahme mit Fehler: %s"
+
+#. the first %s is a folder, and the second, a file
+#: page_liveview.cpp
+#, c-format
+msgid "Recorded in %s: %s (the disk could not keep up with %llu frame)"
+msgid_plural "Recorded in %s: %s (the disk could not keep up with %llu frames)"
+msgstr[0] "Aufgenommen in %s: %s (für %llu Bild war der Datenträger zu langsam)"
+msgstr[1] "Aufgenommen in %s: %s (für %llu Bilder war der Datenträger zu langsam)"
+
+#. the first %s is a folder, and the second, a file
+#: page_liveview.cpp
+#, c-format
+msgid "Recorded in %s: %s"
+msgstr "Aufgenommen in %s: %s"
+
+#: page_liveview.cpp
+#, c-format
+msgid "recording: %llu units, %llu lost"
+msgstr "Aufnahme: %llu Einheiten, %llu verloren"
+
+#: page_liveview.cpp
+#, c-format
+msgid "recording: %llu units, %llu lost, %s"
+msgstr "Aufnahme: %llu Einheiten, %llu verloren, %s"
+
+#: page_liveview.cpp
+#, c-format
+msgid "connecting to %s"
+msgstr "Verbindung zu %s wird hergestellt"
+
+#: page_liveview.cpp
+msgid "Disconnected"
+msgstr "Getrennt"
+
+#. a technical log line; a unit is one piece of the video stream
+#: page_liveview.cpp
+#, c-format
+msgid "%.1f units/s, %.1f Mb/s, %.1f pictures/s, %d × %d, %llu lost, %llu left out of the decoder"
+msgstr "%.1f Einheiten/s, %.1f Mbit/s, %.1f Bilder/s, %d × %d, %llu verloren, %llu nicht decodiert"
+
+#: page_liveview.cpp
+#, c-format
+msgid "%s fps · %s Mb/s"
+msgstr "%s fps · %s Mbit/s"
+
+#. in the stats line: pieces of the video lost on the way
+#: page_liveview.cpp
+#, c-format
+msgid "%llu lost"
+msgid_plural "%llu lost"
+msgstr[0] "%llu verloren"
+msgstr[1] "%llu verloren"
+
+#. in the stats line: pieces of the video that came faster than they could be decoded
+#: page_liveview.cpp
+#, c-format
+msgid "%llu late"
+msgid_plural "%llu late"
+msgstr[0] "%llu zu spät"
+msgstr[1] "%llu zu spät"
+
+#: page_liveview.cpp
+#, c-format
+msgid "The LiveView source is tinkerglass or dji, not %s"
+msgstr "Die LiveView-Quelle ist tinkerglass oder dji, nicht %s"
+
+#: page_liveview.cpp
+msgid "Source"
+msgstr "Quelle"
+
+#: page_liveview.cpp
+msgid "DJI (USB network)"
+msgstr "DJI (USB-Netzwerk)"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "DJI manual"
+msgstr "DJI-Handbuch"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "Full screen (F11)"
+msgstr "Vollbild (F11)"
+
+#. shown on a button, keep it short
+#: page_liveview.cpp
+msgid "View recordings"
+msgstr "Aufnahmen anzeigen"
+
+#: page_liveview.cpp
+#, c-format
+msgid "Recording for %02d:%02d"
+msgstr "Aufnahme läuft seit %02d:%02d"
+
+#: page_vtx.cpp
+msgid "White"
+msgstr "Weiß"
+
+#: page_vtx.cpp
+msgid "Yellow"
+msgstr "Gelb"
+
+#: page_vtx.cpp
+msgid "Green"
+msgstr "Grün"
+
+#: page_vtx.cpp
+msgid "Cyan"
+msgstr "Cyan"
+
+#: page_vtx.cpp
+msgid "Orange"
+msgstr "Orange"
+
+#: page_vtx.cpp
+msgid "Magenta"
+msgstr "Magenta"
+
+#: page_vtx.cpp
+msgid "Red"
+msgstr "Rot"
+
+#: page_vtx.cpp
+msgid "minimized"
+msgstr "minimiert"
+
+#: page_vtx.cpp
+msgid "The window is minimized: restore it to send it to the goggles."
+msgstr "Das Fenster ist minimiert: Stellen Sie es wieder her, um es an die Brille zu senden."
+
+#: page_vtx.cpp
+msgid "Choose a screen or a window"
+msgstr "Wählen Sie einen Bildschirm oder ein Fenster"
+
+#: page_vtx.cpp
+#, c-format
+msgid "Screen %d"
+msgstr "Bildschirm %d"
+
+#: page_vtx.cpp
+msgid "Minimized window"
+msgstr "Minimiertes Fenster"
+
+#: page_vtx.cpp
+msgid "No preview of this window"
+msgstr "Keine Vorschau für dieses Fenster"
+
+#: page_vtx.cpp
+#, c-format
+msgid "Screen %d: %s"
+msgstr "Bildschirm %d: %s"
+
+#. the main screen
+#: page_vtx.cpp
+#, c-format
+msgid "%d Hz, main"
+msgstr "%d Hz, Hauptanzeige"
+
+#. shown on a button, keep it short
+#: page_vtx.cpp window.cpp
+msgid "Transmit"
+msgstr "Übertragen"
+
+#. a single line, best under 105 characters; Transmit is the button
+#: page_vtx.cpp
+msgid "On the goggles, open More > PC Sim. Here, choose what to send and click Transmit."
+msgstr "Auf der Brille More > PC Sim öffnen, hier die Quelle wählen und auf „Übertragen“ klicken."
+
+#. a single line, best under 105 characters; Transmit is the button
+#: page_vtx.cpp
+msgid "Connect the goggles over USB and click Transmit: PC Display opens on them by itself, no network needed."
+msgstr "Brille per USB anschließen und auf „Übertragen“ klicken: PC Display startet von selbst, ohne Netzwerk."
+
+#. a checkbox, best under 45 characters
+#: page_vtx.cpp
+msgid "Card at maximum performance (no NVIDIA driver)"
+msgstr "Maximale Leistung (kein NVIDIA-Treiber)"
+
+#: page_vtx.cpp
+msgid "Goggles Utils profile saved in the NVIDIA driver: the card stays at maximum performance while it runs."
+msgstr "Profil von Goggles Utils im NVIDIA-Treiber gespeichert: Die Karte bleibt auf maximaler Leistung, solange die App läuft."
+
+#: page_vtx.cpp
+msgid "Goggles Utils profile removed from the NVIDIA driver."
+msgstr "Profil von Goggles Utils aus dem NVIDIA-Treiber entfernt."
+
+#: page_vtx.cpp
+msgid "transmitting"
+msgstr "Übertragung"
+
+#: page_vtx.cpp
+msgid "looking for the goggles"
+msgstr "Suche nach der Brille"
+
+#: page_vtx.cpp
+msgid "Choose a screen or a window from the list."
+msgstr "Wählen Sie in der Liste einen Bildschirm oder ein Fenster."
+
+#: page_vtx.cpp
+msgid "The chosen window no longer exists."
+msgstr "Das gewählte Fenster gibt es nicht mehr."
+
+#: page_vtx.cpp
+#, c-format
+msgid "transmitting to %s: %d fps, %.0f Mb/s"
+msgstr "Übertragung an %s: %d fps, %.0f Mbit/s"
+
+#: page_vtx.cpp
+msgid "Looking for the goggles…"
+msgstr "Brille wird gesucht…"
+
+#: page_vtx.cpp
+#, c-format
+msgid "Going to the goggles: %s"
+msgstr "Geht an die Brille: %s"
+
+#: page_vtx.cpp
+msgid "What to transmit"
+msgstr "Was soll übertragen werden?"
+
+#. the two groups of a list; Windows are those of the open programs
+#: page_vtx.cpp
+msgid "Entire screens"
+msgstr "Ganze Bildschirme"
+
+#. the two groups of a list; Windows are those of the open programs
+#: page_vtx.cpp
+msgid "Windows"
+msgstr "Fenster"
+
+#: page_vtx.cpp
+msgid "Refresh the list"
+msgstr "Liste aktualisieren"
+
+#. a single line, best under 45 characters
+#: page_vtx.cpp
+msgid "How it looks on the goggles (1920 × 1080)"
+msgstr "Ansicht auf der Brille (1920 × 1080)"
+
+#: page_vtx.cpp
+msgid "Target"
+msgstr "Ziel"
+
+#: page_vtx.cpp
+msgid "Frames per second"
+msgstr "Frames pro Sekunde"
+
+#: page_vtx.cpp
+msgid "Bitrate (Mb/s)"
+msgstr "Bitrate (Mbit/s)"
+
+#. a checkbox, best under 45 characters
+#: page_vtx.cpp
+msgid "Only the window contents, without the frame"
+msgstr "Nur Fensterinhalt, ohne Rahmen"
+
+#. a checkbox, best under 45 characters
+#: page_vtx.cpp
+msgid "Show the mouse pointer on the goggles"
+msgstr "Mauszeiger auf der Brille anzeigen"
+
+#. a checkbox, best under 45 characters
+#: page_vtx.cpp
+msgid "Show the fps and the bitrate on the goggles"
+msgstr "fps und Bitrate auf der Brille anzeigen"
+
+#: page_vtx.cpp
+msgid "Size"
+msgstr "Größe"
+
+#: page_vtx.cpp
+msgid "Color"
+msgstr "Farbe"
+
+#. a checkbox, best under 45 characters
+#: page_vtx.cpp
+msgid "Hide the taskbar while sending an entire screen"
+msgstr "Taskleiste bei ganzem Bildschirm ausblenden"
+
+#. a checkbox, best under 45 characters
+#: page_vtx.cpp
+msgid "Graphics card at maximum performance"
+msgstr "Grafikkarte auf maximale Leistung"
+
+#: page_vtx.cpp
+msgid "Transmitting to the goggles"
+msgstr "Übertragung an die Brille läuft"
+
+#. a single line of stats, keep it short; "source" is how often what is on the PC changes
+#: page_vtx.cpp
+#, c-format
+msgid "%s fps · %s Mb/s · source %s fps · max interval %s ms · encoding %s ms"
+msgstr "%s fps · %s Mbit/s · Quelle %s fps · max. Abstand %s ms · Codierung %s ms"
+
+#: page_vtx.cpp
+#, c-format
+msgid "%llu delay"
+msgid_plural "%llu delays"
+msgstr[0] "%llu Verzögerung"
+msgstr[1] "%llu Verzögerungen"
+
+#: page_vtx.cpp
+msgid "The transmission stopped"
+msgstr "Die Übertragung ist abgebrochen"
+
+#: page_vtx.cpp
+#, c-format
+msgid "The target is tinkerglass or visor, not %s"
+msgstr "Das Ziel ist tinkerglass oder visor, nicht %s"
+
+#: page_vtx.cpp
+#, c-format
+msgid "Could not find the source %s"
+msgstr "Quelle %s nicht gefunden"
+
+#. the screen is the one in the goggles
+#: pcdisplay.h
+#, c-format
+msgid "%.1f fps on screen, decoded in %.1f ms"
+msgstr "%.1f fps angezeigt, in %.1f ms decodiert"
+
+#. the screen is the one in the goggles; the last value is what 95 % of the frames took at most
+#: pcdisplay.h
+#, c-format
+msgid "%.1f fps on screen, decoded in %.1f ms, from sending to screen %.1f ms (95 %% within %.1f)"
+msgstr "%.1f fps angezeigt, in %.1f ms decodiert, vom Senden bis zur Anzeige %.1f ms (95 %% in höchstens %.1f)"
+
+#: pcdisplay.h
+#, c-format
+msgid "%llu frame lost"
+msgid_plural "%llu frames lost"
+msgstr[0] "%llu Frame verloren"
+msgstr[1] "%llu Frames verloren"
+
+#. the stats above, and the frames lost
+#: pcdisplay.h
+#, c-format
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#: pcdisplay.h
+#, c-format
+msgid "connected to PC Display on Tinkerglass %s, over USB"
+msgstr "mit PC Display auf Tinkerglass %s verbunden, über USB"
+
+#: pcdisplay.h
+#, c-format
+msgid "connected to PC Display on Tinkerglass %s, at %s:%d"
+msgstr "mit PC Display auf Tinkerglass %s verbunden, unter %s:%d"
+
+#: pcdisplay.h
+#, c-format
+msgid "the goggles showed %llu frame and lost %llu; %llu never left the PC"
+msgid_plural "the goggles showed %llu frames and lost %llu; %llu never left the PC"
+msgstr[0] "die Brille hat %llu Frame gezeigt und %llu verloren; %llu haben den PC nie verlassen"
+msgstr[1] "die Brille hat %llu Frames gezeigt und %llu verloren; %llu haben den PC nie verlassen"
+
+#. what went wrong, and why
+#: pcdisplay.h screencast.h tinkerglass.h
+#, c-format
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: pcdisplay.h
+msgid "PC Display opened, but did not introduce itself"
+msgstr "PC Display hat sich geöffnet, aber nicht gemeldet"
+
+#: pcdisplay.h
+#, c-format
+msgid "PC Display on the goggles speaks protocol %u, and VTX speaks %u: update %s"
+msgstr "PC Display auf der Brille spricht Protokoll %u, VTX aber %u: Aktualisieren Sie %s"
+
+#: pcdisplay.h
+#, c-format
+msgid "PC Display asks for %u × %u images, and VTX only sends %d × %d"
+msgstr "PC Display verlangt Bilder mit %u × %u, VTX sendet aber nur %d × %d"
+
+#: pcdisplay.h
+msgid "PC Display did not confirm the video"
+msgstr "PC Display hat das Video nicht bestätigt"
+
+#: pcdisplay.h
+#, c-format
+msgid "PC Display refused the video (status %u)"
+msgstr "PC Display hat das Video abgelehnt (Status %u)"
+
+#: pcdisplay.h
+msgid "PC Display answered outside the protocol"
+msgstr "die Antwort von PC Display passt nicht zum Protokoll"
+
+#: pcdisplay.h
+msgid "PC Display was closed on the goggles"
+msgstr "PC Display wurde auf der Brille geschlossen"
+
+#: pcdisplay.h screencast.h
+msgid "the goggles stopped responding"
+msgstr "die Brille antwortet nicht mehr"
+
+#: screencast.h
+msgid "Screen Cast opened, but did not introduce itself"
+msgstr "Screen Cast hat sich geöffnet, aber nicht gemeldet"
+
+#: screencast.h
+#, c-format
+msgid "Screen Cast on the goggles speaks protocol %u, and Goggles Utils speaks %u: update %s"
+msgstr "Screen Cast auf der Brille spricht Protokoll %u, Goggles Utils aber %u: Aktualisieren Sie %s"
+
+#: screencast.h
+#, c-format
+msgid "connected to Screen Cast on Tinkerglass %s"
+msgstr "mit Screen Cast auf Tinkerglass %s verbunden"
+
+#: screencast.h
+msgid "Screen Cast answered outside the protocol"
+msgstr "die Antwort von Screen Cast passt nicht zum Protokoll"
+
+#: screencast.h
+#, c-format
+msgid "Screen Cast stopped on the goggles: %s"
+msgstr "Screen Cast wurde auf der Brille gestoppt: %s"
+
+#: screencast.h
+msgid "Screen Cast was closed on the goggles"
+msgstr "Screen Cast wurde auf der Brille geschlossen"
+
+#: tinkerglass.h
+#, c-format
+msgid "the connection to %s:%d failed (Winsock %d)"
+msgstr "die Verbindung zu %s:%d ist fehlgeschlagen (Winsock %d)"
+
+#: tinkerglass.h
+#, c-format
+msgid "%s did not open on the goggles"
+msgstr "%s hat sich auf der Brille nicht geöffnet"
+
+#: tinkerglass.h
+#, c-format
+msgid "the goggles do not have %s: install it from the Tinkerglass page"
+msgstr "%s fehlt auf der Brille: Installieren Sie es über die Tinkerglass-Seite"
+
+#: tinkerglass.h
+msgid "Tinkerglass has not finished starting on the goggles yet"
+msgstr "Tinkerglass ist auf der Brille noch nicht fertig gestartet"
+
+#: tinkerglass.h
+#, c-format
+msgid "%s did not open on the goggles: %s"
+msgstr "%s hat sich auf der Brille nicht geöffnet: %s"
+
+#: tinkerglass.h
+#, c-format
+msgid "the channel to %s did not open"
+msgstr "der Kanal zu %s ließ sich nicht öffnen"
+
+#: tinkerglass.h
+#, c-format
+msgid "the channel to %s did not open: %s"
+msgstr "der Kanal zu %s ließ sich nicht öffnen: %s"
+
+#: tinkerglass.h
+msgid "Tinkerglass did not respond: is it running on the goggles?"
+msgstr "Tinkerglass hat nicht geantwortet: Läuft es auf der Brille?"
+
+#: tinkerglass.h
+#, c-format
+msgid "Tinkerglass %s on the goggles speaks protocol %u, and Goggles Utils speaks %u: update %s"
+msgstr "Tinkerglass %s auf der Brille spricht Protokoll %u, Goggles Utils aber %u: Aktualisieren Sie %s"
+
+#: tinkerglass.h
+msgid "no goggles with Tinkerglass found on USB: are they on, plugged in, and past the startup screen?"
+msgstr "keine Brille mit Tinkerglass über USB gefunden: Ist sie eingeschaltet, angeschlossen und schon über den Startbildschirm hinaus?"
+
+#: tinkerglass.h
+msgid "another program is using the goggles: close the Tinkerglass page in the browser, or eyepiece-pc"
+msgstr "ein anderes Programm verwendet die Brille: Schließen Sie die Tinkerglass-Seite im Browser oder eyepiece-pc"
+
+#: tinkerglass.h
+#, c-format
+msgid "the Tinkerglass USB link did not open (Windows error %lu)"
+msgstr "die USB-Verbindung zu Tinkerglass ließ sich nicht öffnen (Windows-Fehler %lu)"
+
+#: tinkerglass.h
+msgid "the goggles did not receive what was sent"
+msgstr "die Brille hat nicht empfangen, was gesendet wurde"
+
+#: tinkerglass.h
+msgid "Tinkerglass stopped responding"
+msgstr "Tinkerglass antwortet nicht mehr"
+
+#: tinkerglass.h
+msgid "the goggles are no longer on USB, or Tinkerglass stopped"
+msgstr "die Brille ist nicht mehr per USB verbunden, oder Tinkerglass wurde beendet"
+
+#: tinkerglass.h
+#, c-format
+msgid "Tinkerglass closed the connection: %s"
+msgstr "Tinkerglass hat die Verbindung geschlossen: %s"
+
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network: %s"
+msgstr "USB-Netzwerk der Brille: %s"
+
+#: usb_network.h
+#, c-format
+msgid "Windows did not activate the device (code %d); unplug the cable and plug it back in"
+msgstr "Windows hat das Gerät nicht aktiviert (Code %d); ziehen Sie das Kabel ab und stecken Sie es wieder ein"
+
+#: usb_network.h
+msgid "the goggles are on USB, but Windows has not shown their network yet"
+msgstr "die Brille ist per USB angeschlossen, aber Windows zeigt ihr Netzwerk noch nicht"
+
+#: usb_network.h
+msgid "the goggles are not connected to the PC over USB"
+msgstr "die Brille ist nicht per USB mit dem PC verbunden"
+
+#. joins two network addresses
+#: usb_network.h
+#, c-format
+msgid "%s and %s"
+msgstr "%s und %s"
+
+#. an address, and two network adapters
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network conflict: %s is already on %s, and not only on %s"
+msgstr "USB-Netzwerk der Brille im Konflikt: %s liegt schon auf %s und nicht nur auf %s"
+
+#. a network adapter, and an address
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network conflict: another device on the cable of %s already uses %s"
+msgstr "USB-Netzwerk der Brille im Konflikt: Ein anderes Gerät am Kabel von %s verwendet schon %s"
+
+#. the second is a network adapter
+#: usb_network.h
+#, c-format
+msgid "Windows is checking the address %s of %s"
+msgstr "Windows prüft die Adresse %s von %s"
+
+#. a network adapter, and its address
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network ready: %s at %s"
+msgstr "USB-Netzwerk der Brille bereit: %s mit %s"
+
+#. an address, and a network adapter
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network conflict: someone set the fixed address %s on %s, and this app leaves it alone"
+msgstr "USB-Netzwerk der Brille im Konflikt: Jemand hat die Adresse %s auf %s fest eingestellt, und die App ändert daran nichts"
+
+#. a network adapter, and the addresses it has and should have
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network needs setup: %s is at %s, not at %s"
+msgstr "USB-Netzwerk der Brille nicht eingerichtet: %s hat %s, nicht %s"
+
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network needs setup: %s is on automatic, not at %s"
+msgstr "USB-Netzwerk der Brille nicht eingerichtet: %s steht auf automatisch, nicht auf %s"
+
+#: usb_network.h
+#, c-format
+msgid "Goggles USB network needs setup: %s has no address, and should be at %s"
+msgstr "USB-Netzwerk der Brille nicht eingerichtet: %s hat keine Adresse und sollte %s haben"
+
+#: usb_network.h
+msgid "the Windows permission was declined, and the network did not change"
+msgstr "die Windows-Abfrage wurde abgelehnt, das Netzwerk ist unverändert"
+
+#: usb_network.h
+#, c-format
+msgid "Windows netsh did not open (error %lu), and the network did not change"
+msgstr "netsh von Windows ließ sich nicht starten (Fehler %lu), das Netzwerk ist unverändert"
+
+#: usb_network.h
+#, c-format
+msgid "Windows netsh did not change the goggles adapter (exit code %lu)"
+msgstr "netsh von Windows hat den Adapter der Brille nicht geändert (Exitcode %lu)"
+
+#. R is the letter the goggles answer the handshake with
+#: visor.h
+#, c-format
+msgid "connected to %s:%d, R received, with diagnostics"
+msgstr "mit %s:%d verbunden, R empfangen, mit Diagnose"
+
+#. R is the letter the goggles answer the handshake with
+#: visor.h
+#, c-format
+msgid "connected to %s:%d, R received"
+msgstr "mit %s:%d verbunden, R empfangen"
+
+#: visor.h
+#, c-format
+msgid "the goggles sent %llu line, %llu malformed"
+msgid_plural "the goggles sent %llu lines, %llu malformed"
+msgstr[0] "die Brille hat %llu Zeile gesendet, %llu fehlerhaft"
+msgstr[1] "die Brille hat %llu Zeilen gesendet, %llu fehlerhaft"
+
+#: visor.h
+#, c-format
+msgid "the connection failed (Winsock %d)"
+msgstr "die Verbindung ist fehlgeschlagen (Winsock %d)"
+
+#: visor.h
+#, c-format
+msgid "no response from %s: are the goggles on USB, with their network set up on the PC?"
+msgstr "keine Antwort von %s: Ist die Brille per USB angeschlossen und ihr Netzwerk auf dem PC eingerichtet?"
+
+#: visor.h
+msgid "the goggles refused the connection: open More > PC Sim on them"
+msgstr "die Brille hat die Verbindung abgelehnt: Öffnen Sie dort More > PC Sim"
+
+#: visor.h
+#, c-format
+msgid "the handshake was not sent (Winsock %d)"
+msgstr "der Handshake wurde nicht gesendet (Winsock %d)"
+
+#. R is the letter the goggles answer the handshake with
+#: visor.h
+msgid "the goggles closed the connection before the R"
+msgstr "die Brille hat die Verbindung vor dem R geschlossen"
+
+#: visor.h
+msgid "the goggles did not answer the handshake within 6 s"
+msgstr "die Brille hat nicht innerhalb von 6 s auf den Handshake geantwortet"
+
+#: visor.h
+#, c-format
+msgid "the answer did not arrive (Winsock %d)"
+msgstr "die Antwort ist nicht angekommen (Winsock %d)"
+
+#: visor.h
+#, c-format
+msgid "the answer to the handshake is not in the protocol: 0x%02x"
+msgstr "die Antwort auf den Handshake passt nicht zum Protokoll: 0x%02x"
+
+#. the size of the image of a screen or window, and how it goes into the frame sent to the goggles
+#: vtx.h
+#, c-format
+msgid "%d × %d: fills the whole frame"
+msgstr "%d × %d: füllt das ganze Bild"
+
+#: vtx.h
+#, c-format
+msgid "%d × %d: scaled down to %d × %d, fills the whole frame"
+msgstr "%d × %d: auf %d × %d verkleinert, füllt das ganze Bild"
+
+#. goes at the end of "1280 × 720: full size, centered, %s"
+#: vtx.h
+msgid "with black above and below"
+msgstr "oben und unten schwarz"
+
+#. goes at the end of "1280 × 720: full size, centered, %s"
+#: vtx.h
+msgid "with black on the sides"
+msgstr "an den Seiten schwarz"
+
+#. goes at the end of "1280 × 720: full size, centered, %s"
+#: vtx.h
+msgid "with black all around"
+msgstr "ringsum schwarz"
+
+#. the size of an image, and "with black all around" or the like
+#: vtx.h
+#, c-format
+msgid "%d × %d: full size, centered, %s"
+msgstr "%d × %d: volle Größe, zentriert, %s"
+
+#: vtx.h
+#, c-format
+msgid "%d × %d: scaled down to %d × %d, centered, %s"
+msgstr "%d × %d: auf %d × %d verkleinert, zentriert, %s"
+
+#: vtx.h
+#, c-format
+msgid "screen %d"
+msgstr "Bildschirm %d"
+
+#: vtx.h
+#, c-format
+msgid "screen %d (%s), %ld × %ld at %d Hz"
+msgstr "Bildschirm %d (%s), %ld × %ld bei %d Hz"
+
+#. %s is the program that owns the window, like Liftoff.exe
+#: vtx.h
+#, c-format
+msgid "window of %s, content only"
+msgstr "Fenster von %s, nur der Inhalt"
+
+#. %s is the program that owns the window, like Liftoff.exe
+#: vtx.h
+#, c-format
+msgid "window of %s, with the frame"
+msgstr "Fenster von %s, mit Rahmen"
+
+#: vtx.h
+msgid "test pattern"
+msgstr "Testbild"
+
+#: vtx.h
+msgid "no source: black"
+msgstr "keine Quelle: Schwarz"
+
+#: vtx.h
+#, c-format
+msgid "Direct2D did not open on the graphics card (%s): the mouse pointer and the stats will not reach the goggles"
+msgstr "Direct2D ließ sich auf der Grafikkarte nicht öffnen (%s): Mauszeiger und Werte kommen nicht auf die Brille"
+
+#: vtx.h
+#, c-format
+msgid "Direct2D failed (%s): the mouse pointer and the stats no longer reach the goggles"
+msgstr "Direct2D ist ausgefallen (%s): Mauszeiger und Werte kommen nicht mehr auf die Brille"
+
+#: vtx.h
+#, c-format
+msgid "D3D11 did not open on the graphics card (%s)"
+msgstr "D3D11 ließ sich auf der Grafikkarte nicht öffnen (%s)"
+
+#: vtx.h
+msgid "the frame texture was not created"
+msgstr "die Textur des Frames wurde nicht erstellt"
+
+#: vtx.h
+msgid "no D3D11 video processor to scale the image down"
+msgstr "kein D3D11-Videoprozessor, um das Bild zu verkleinern"
+
+#: vtx.h
+#, c-format
+msgid "the video processor does not scale down %d × %d BGRA on this graphics card"
+msgstr "der Videoprozessor verkleinert auf dieser Grafikkarte kein BGRA mit %d × %d"
+
+#: vtx.h
+msgid "the video processor views were not created"
+msgstr "die Ansichten des Videoprozessors wurden nicht erstellt"
+
+#: vtx.h
+#, c-format
+msgid "there is no screen %d on graphics card 0"
+msgstr "an Grafikkarte 0 gibt es keinen Bildschirm %d"
+
+#: vtx.h
+msgid "Windows refused the duplication: other programs are capturing this screen"
+msgstr "Windows hat die Duplizierung verweigert: Andere Programme erfassen diesen Bildschirm"
+
+#: vtx.h
+msgid "Windows refused the duplication: secure desktop (UAC or lock screen)"
+msgstr "Windows hat die Duplizierung verweigert: sicherer Desktop (UAC oder Sperrbildschirm)"
+
+#: vtx.h
+#, c-format
+msgid "the screen duplication failed (%s)"
+msgstr "die Duplizierung des Bildschirms ist fehlgeschlagen (%s)"
+
+#: vtx.h
+msgid "the window no longer exists"
+msgstr "das Fenster gibt es nicht mehr"
+
+#: vtx.h
+msgid "this version of Windows does not capture windows through Windows.Graphics.Capture"
+msgstr "diese Windows-Version kann Fenster nicht über Windows.Graphics.Capture erfassen"
+
+#. the Windows error code, and its description
+#: vtx.h
+#, c-format
+msgid "the window capture failed (%s: %s)"
+msgstr "die Erfassung des Fensters ist fehlgeschlagen (%s: %s)"
+
+#: vtx.h
+msgid "cannot find nvEncodeAPI64.dll: VTX only encodes on an NVIDIA card, with its driver"
+msgstr "nvEncodeAPI64.dll nicht gefunden: VTX codiert nur auf einer NVIDIA-Karte mit deren Treiber"
+
+#: vtx.h
+msgid "the entry functions are missing from nvEncodeAPI64.dll"
+msgstr "in nvEncodeAPI64.dll fehlen die Einstiegsfunktionen"
+
+#: vtx.h
+#, c-format
+msgid "the NVIDIA driver has NVENC API %u.%u, and VTX needs %d.%d: update the driver"
+msgstr "der NVIDIA-Treiber hat die NVENC-API %u.%u, VTX braucht %d.%d: Aktualisieren Sie den Treiber"
+
+#: vtx.h
+msgid "the NVENC session did not open"
+msgstr "die NVENC-Sitzung ließ sich nicht öffnen"
+
+#: vtx.h
+msgid "NVENC did not provide the ultra-low latency P1 preset"
+msgstr "NVENC hat das Preset P1 mit extrem niedriger Latenz nicht geliefert"
+
+#: vtx.h
+msgid "NVENC refused the configuration"
+msgstr "NVENC hat die Konfiguration abgelehnt"
+
+#: vtx.h
+msgid "the NVENC output buffer was not created"
+msgstr "der Ausgabepuffer von NVENC wurde nicht erstellt"
+
+#: vtx.h
+msgid "NVENC did not register the frame texture"
+msgstr "NVENC hat die Textur des Frames nicht registriert"
+
+#: vtx.h
+msgid "NVENC did not map the frame"
+msgstr "NVENC hat den Frame nicht zugeordnet"
+
+#: vtx.h
+msgid "NVENC did not encode the frame"
+msgstr "NVENC hat den Frame nicht codiert"
+
+#: vtx.h
+msgid "NVENC did not deliver the frame"
+msgstr "NVENC hat den Frame nicht geliefert"
+
+#: vtx.h
+msgid "cannot find nvapi64.dll, from the NVIDIA driver"
+msgstr "nvapi64.dll des NVIDIA-Treibers nicht gefunden"
+
+#: vtx.h
+msgid "the profile functions are missing from the driver's NVAPI"
+msgstr "in der NVAPI des Treibers fehlen die Profilfunktionen"
+
+#: vtx.h
+#, c-format
+msgid "NVAPI did not open the driver profiles (%d)"
+msgstr "NVAPI hat die Treiberprofile nicht geöffnet (%d)"
+
+#. goes after "graphics card power: "
+#: vtx.h
+msgid "no NVIDIA driver"
+msgstr "kein NVIDIA-Treiber"
+
+#. goes after "graphics card power: "
+#: vtx.h
+msgid "no Goggles Utils profile: the driver default, which lowers the power when the card is not busy"
+msgstr "kein Profil von Goggles Utils: der Standard des Treibers, der die Leistung senkt, wenn die Karte wenig zu tun hat"
+
+#. a power mode, after "graphics card power: "
+#: vtx.h
+msgid "adaptive"
+msgstr "adaptiv"
+
+#. a power mode, after "graphics card power: "
+#: vtx.h
+msgid "maximum performance"
+msgstr "maximale Leistung"
+
+#. a power mode, after "graphics card power: "
+#: vtx.h
+msgid "controlled by the driver"
+msgstr "vom Treiber gesteuert"
+
+#. a power mode, after "graphics card power: "
+#: vtx.h
+msgid "consistent performance"
+msgstr "gleichbleibende Leistung"
+
+#. a power mode, after "graphics card power: "
+#: vtx.h
+msgid "minimum power"
+msgstr "minimaler Verbrauch"
+
+#. a power mode, after "graphics card power: "
+#: vtx.h
+msgid "optimal power"
+msgstr "optimale Leistung"
+
+#: vtx.h
+msgid "unknown value"
+msgstr "unbekannter Wert"
+
+#: vtx.h
+#, c-format
+msgid "the Goggles Utils profile was not removed from the driver (NVAPI %d)"
+msgstr "das Profil von Goggles Utils wurde nicht aus dem Treiber entfernt (NVAPI %d)"
+
+#: vtx.h
+#, c-format
+msgid "the profile was not saved to the driver (NVAPI %d)"
+msgstr "das Profil wurde nicht im Treiber gespeichert (NVAPI %d)"
+
+#. goes inside a sentence, as in "transmitting to %s"; without an article
+#: vtx.h
+msgid "Visor PC Sim"
+msgstr "PC Sim von Visor"
+
+#. goes inside a sentence, as in "transmitting to %s"; without an article
+#: vtx.h
+msgid "Tinkerglass PC Display"
+msgstr "PC Display von Tinkerglass"
+
+#: vtx.h
+#, c-format
+msgid "Windows error: %s"
+msgstr "Windows-Fehler: %s"
+
+#: vtx.h
+#, c-format
+msgid "error: %s"
+msgstr "Fehler: %s"
+
+#. "maximum performance", "adaptive"…
+#: vtx.h
+#, c-format
+msgid "graphics card power: %s"
+msgstr "Energiemodus der Grafikkarte: %s"
+
+#. "maximum performance", "adaptive"…
+#: vtx.h
+#, c-format
+msgid "graphics card power: %s; NVENC varies with it, and the Goggles Utils profile holds it steady"
+msgstr "Energiemodus der Grafikkarte: %s; NVENC schwankt mit, das Profil von Goggles Utils hält die Leistung konstant"
+
+#. the clock sets the pace of the frames; here, one goes at every N vblanks of the screen
+#: vtx.h
+#, c-format
+msgid "clock: the screen vblank, one frame every %d"
+msgstr "Takt: ein Frame bei jedem %d. VBlank des Bildschirms"
+
+#. the refresh rate of the screen is not a multiple of the frames per second
+#: vtx.h
+#, c-format
+msgid "clock: high-resolution timer, one frame every %.2f ms (the screen rate is not a multiple: its image may judder)"
+msgstr "Takt: hochauflösender Timer, ein Frame alle %.2f ms (die Bildschirmfrequenz ist kein Vielfaches: Das Bild kann ruckeln)"
+
+#: vtx.h
+#, c-format
+msgid "clock: high-resolution timer, one frame every %.2f ms"
+msgstr "Takt: hochauflösender Timer, ein Frame alle %.2f ms"
+
+#: vtx.h
+#, c-format
+msgid "the transmission stopped: %s"
+msgstr "die Übertragung ist abgebrochen: %s"
+
+#. why the connection dropped
+#: vtx.h
+#, c-format
+msgid "%s; trying again every second"
+msgstr "%s; neuer Versuch jede Sekunde"
+
+#: vtx.h
+msgid "the connection dropped"
+msgstr "die Verbindung ist abgebrochen"
+
+#. "connected to PC Display on Tinkerglass 0.5.0, over USB" or the like
+#: vtx.h
+#, c-format
+msgid "%s; %d fps, %g Mb/s"
+msgstr "%s; %d fps, %g Mbit/s"
+
+#. what went wrong; the goggles get a black image
+#: vtx.h
+#, c-format
+msgid "%s; sending black"
+msgstr "%s; es wird Schwarz gesendet"
+
+#: vtx.h
+msgid "the window closed; sending black until you choose another source"
+msgstr "das Fenster wurde geschlossen; bis Sie eine andere Quelle wählen, wird Schwarz gesendet"
+
+#: vtx.h
+msgid "the screen duplication dropped; holding the last image until it is back"
+msgstr "die Duplizierung des Bildschirms ist ausgefallen; das letzte Bild bleibt stehen, bis sie wieder läuft"
+
+#: vtx.h
+msgid "the screen duplication is back"
+msgstr "die Duplizierung des Bildschirms läuft wieder"
+
+#. at the end, "the goggles showed 100 frames…" or the like
+#: vtx.h
+#, c-format
+msgid "end: %llu frame, %.1f MB; %s"
+msgid_plural "end: %llu frames, %.1f MB; %s"
+msgstr[0] "Ende: %llu Frame, %.1f MB; %s"
+msgstr[1] "Ende: %llu Frames, %.1f MB; %s"
+
+#: window.cpp
+msgid "Diagnostics"
+msgstr "Diagnose"
+
+#: window.cpp
+msgid "Log copied."
+msgstr "Protokoll kopiert."
+
+#: window.cpp
+msgid "Not copied: another program is using the clipboard. Try again."
+msgstr "Nicht kopiert: Ein anderes Programm verwendet gerade die Zwischenablage. Versuchen Sie es erneut."
+
+#. a button; opens the folder with the licenses of the app and of what it uses
+#: window.cpp
+msgid "Licenses"
+msgstr "Lizenzen"
+
+#: window.cpp
+msgid "Open the folder"
+msgstr "Ordner öffnen"
+
+#: window.cpp
+msgid "Copy the log"
+msgstr "Protokoll kopieren"
+
+#: window.cpp
+msgid "What happened since the app was opened"
+msgstr "Was seit dem Start der App passiert ist"
+
+#: window.cpp
+#, c-format
+msgid "Saved in %s"
+msgstr "Gespeichert in %s"
+
+#: window.cpp
+#, c-format
+msgid "The one from the previous run is next to it, in %s."
+msgstr "Das Protokoll vom vorigen Start liegt daneben, in %s."
+
+#: window.cpp
+msgid "Waiting for Windows…"
+msgstr "Warten auf Windows…"
+
+#: window.cpp
+msgid "Undo the network"
+msgstr "Einrichtung aufheben"
+
+#: window.cpp
+msgid "Set up the network"
+msgstr "Netzwerk einrichten"
+
+#: window.cpp
+msgid "Before undoing the network, disconnect LiveView and stop VTX: they would drop."
+msgstr "Trennen Sie zuerst LiveView und stoppen Sie VTX: Ohne das Netzwerk würden beide abbrechen."
+
+#: window.cpp
+msgid "the window went to the tray"
+msgstr "das Fenster ist jetzt im Infobereich"
+
+#: window.cpp
+msgid "Goggles Utils is still running here"
+msgstr "Goggles Utils läuft hier weiter"
+
+#: window.cpp
+msgid "Click the icon to open the window. To close it for good, right-click and choose Exit."
+msgstr "Klicken Sie auf das Symbol, um das Fenster zu öffnen. Ganz schließen: Rechtsklick, dann „Beenden“."
+
+#: window.cpp
+msgid "Open Goggles Utils"
+msgstr "Goggles Utils öffnen"
+
+#: window.cpp
+msgid "Stop transmitting"
+msgstr "Übertragung stoppen"
+
+#: window.cpp
+msgid "Exit"
+msgstr "Beenden"
+
+#: window.cpp
+msgid "end"
+msgstr "Ende"

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share">Partager le diagnostic</string>
+    <string name="share_short">Partager</string>
+    <string name="no_diagnostics">Android n\'a pas laissé l\'application créer le fichier de diagnostic.</string>
+    <string name="last_failure">L\'application s\'est fermée à cause d\'une erreur la dernière fois. Le diagnostic dit pourquoi.</string>
+    <string name="version">Version %1$s</string>
+    <string name="licenses">Licences</string>
+
+    <!-- The home screen -->
+    <string name="start_liveview">Voyez sur cet écran ce que montre le casque, et enregistrez la vidéo.</string>
+    <string name="start_pcsim">Voyez l\'écran de cet appareil dans le casque.</string>
+    <string name="start_transmitting">Transmission en cours</string>
+    <string name="start_attach">Quand vous branchez le casque, l\'application s\'ouvre toute seule sur celle des deux fonctions que vous avez utilisée en dernier.</string>
+
+    <!-- LiveView -->
+    <string name="record">Enregistrer</string>
+    <string name="stop">Arrêter</string>
+    <string name="stop_recording">Arrêter l\'enregistrement</string>
+
+    <string name="waiting_title">Branchez le casque</string>
+    <string name="waiting_working">La vidéo s\'ouvre toute seule dès que le casque apparaît sur le câble.</string>
+    <string name="step_otg">Sur le casque, dans Settings → About, activez OTG Wired Connection.</string>
+    <string name="step_sharing">Tirez le bouton 5D vers l\'arrière et activez Share Liveview to Mobile Device via Wi-Fi. L\'image passe par le câble, mais seulement si cette option est activée.</string>
+    <string name="step_cable">Fermez DJI Fly et branchez le casque à cet appareil avec un câble USB-C de données.</string>
+    <string name="connect">Connecter</string>
+
+    <string name="busy_title">Vous transmettez vers le casque</string>
+    <string name="busy_text">Le câble ne sert qu\'à une fonction à la fois. Pour utiliser le LiveView, il faut arrêter la transmission de PCSim VTX.</string>
+    <string name="busy_button">Arrêter et ouvrir le LiveView</string>
+
+    <string name="permission_title">Autorisez l\'accès au casque</string>
+    <string name="permission_text">Android ne laisse l\'application recevoir la vidéo par le câble qu\'avec votre autorisation.</string>
+    <string name="permission_button">Autoriser l\'accès</string>
+
+    <string name="connecting_title">Connexion au casque</string>
+    <string name="connecting_working">Ouverture de la vidéo…</string>
+
+    <string name="no_answer_title">Le casque n\'a pas répondu</string>
+    <string name="no_answer_working">L\'application continue d\'essayer.</string>
+    <string name="step_replug">Débranchez puis rebranchez le câble.</string>
+    <string name="step_close_fly">Fermez DJI Fly, s\'il est ouvert.</string>
+    <string name="step_restart">Si rien ne change, éteignez puis rallumez le casque.</string>
+
+    <string name="no_video_title">Casque connecté, mais pas de vidéo</string>
+    <string name="no_video_working">La vidéo s\'affiche toute seule dès que le casque l\'envoie.</string>
+    <string name="step_sharing_off">Sur le casque, tirez le bouton 5D vers l\'arrière et activez Share Liveview to Mobile Device via Wi-Fi. Si l\'option était déjà activée, désactivez-la puis réactivez-la.</string>
+    <string name="step_no_aircraft">Sans drone appairé, activez aussi Camera View Recording, dans les paramètres avancés de la caméra.</string>
+
+    <string name="no_image_title">La vidéo arrive, mais ne s\'affiche pas</string>
+    <string name="no_image_text">Cet appareil reçoit la vidéo du casque, mais n\'a pas pu l\'afficher. Le diagnostic peut dire pourquoi.</string>
+    <string name="no_image_working">L\'application continue d\'essayer.</string>
+
+    <string name="failed_title">Pas de connexion au casque</string>
+    <string name="failed_working">L\'application continue d\'essayer.</string>
+    <string name="accessory_failed">La vidéo n\'est pas arrivée. Activez OTG Wired Connection sur le casque, puis rebranchez le câble.</string>
+
+    <string name="live">En direct</string>
+    <string name="status">En direct · %1$d ips</string>
+    <plurals name="frozen">
+        <item quantity="one">Image figée depuis %1$d seconde</item>
+        <item quantity="other">Image figée depuis %1$d secondes</item>
+    </plurals>
+
+    <!-- The recording -->
+    <string name="recording_waiting">● En attente de la vidéo à enregistrer</string>
+    <string name="saved">Enregistrement de %1$s ajouté à la galerie.</string>
+    <string name="saved_goes_on">Premier fichier plein, ajouté à la galerie. L\'enregistrement continue dans un autre.</string>
+    <string name="saved_connection_lost">Enregistrement de %1$s ajouté à la galerie. Si la vidéo revient vite, il continue dans un autre fichier.</string>
+    <string name="saved_no_space">L\'appareil n\'a presque plus d\'espace. L\'enregistrement s\'est arrêté au bout de %1$s et a été ajouté à la galerie.</string>
+    <string name="saved_not_written">L\'enregistrement s\'est arrêté car le fichier n\'a pas pu être écrit. Ce qui a été enregistré est dans la galerie (%1$s).</string>
+    <plurals name="saved_missing">
+        <item quantity="one">%1$s Il manque %2$d image, que l\'appareil n\'a pas enregistrée à temps.</item>
+        <item quantity="other">%1$s Il manque %2$d images, que l\'appareil n\'a pas enregistrées à temps.</item>
+    </plurals>
+    <string name="not_saved_no_space">Il n\'y a pas assez d\'espace pour enregistrer. Libérez au moins 500 Mo sur l\'appareil.</string>
+    <string name="not_saved">L\'enregistrement n\'a pas été sauvegardé, car le fichier n\'a pas pu être écrit.</string>
+    <string name="saved_unreadable">L\'enregistrement est terminé, mais le fichier ne s\'ouvre pas comme une vidéo. Il est dans Movies → Goggles Utils.</string>
+    <string name="open_recording">Voir la vidéo</string>
+    <string name="no_player">Aucune application de cet appareil n\'a pu ouvrir la vidéo. Elle est dans Movies → Goggles Utils.</string>
+
+    <!-- PCSim VTX, off -->
+    <string name="pcsim_step_cable">Branchez le casque à cet appareil avec un câble USB-C de données.</string>
+    <string name="pcsim_step_otg">Une fois le câble branché, activez OTG Wired Connection sur le casque, dans Settings → About.</string>
+    <string name="pcsim_step_menu">Sur le casque, ouvrez More → PC Sim.</string>
+    <string name="transmit_screen">Transmettre l\'écran</string>
+    <string name="transmit_touchpad">Transmettre en mode pavé tactile, écran noir</string>
+    <string name="transmit_touchpad_hint">Cet écran devient noir, et le toucher déplace un curseur dans le casque. Trois doigts à la fois pour quitter.</string>
+    <string name="transmit_test">Transmettre la vidéo de test</string>
+    <string name="transmit_test_hint">Une vidéo enregistrée, pour savoir si un problème vient du câble ou de la capture de l\'écran.</string>
+
+    <!-- PCSim VTX, on -->
+    <string name="transmitting_title">Transmission au casque</string>
+    <string name="back_to_touchpad">Revenir au pavé tactile</string>
+    <string name="stop_transmitting">Arrêter la transmission</string>
+    <string name="notification_channel">Transmission de l\'écran</string>
+    <string name="notification_title">Votre écran est transmis au casque</string>
+    <string name="vpn_session">Casque par câble</string>
+
+    <!-- The cursor color -->
+    <string name="cursor_color">Couleur du curseur du pavé tactile</string>
+    <string name="cursor_color_now">Couleur du curseur du pavé tactile : %1$s</string>
+    <string name="color_white">Blanc</string>
+    <string name="color_yellow">Jaune</string>
+    <string name="color_green">Vert</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_red">Rouge</string>
+
+    <!-- The touchpad -->
+    <string name="touchpad_name">Goggles Utils : pavé tactile sur écran noir</string>
+    <string name="touchpad_description">Pendant que Goggles Utils transmet au casque en mode pavé tactile, il garde l\'écran de l\'appareil noir et utilise vos gestes pour déplacer un curseur et appuyer dans l\'application affichée dans le casque. Il ne lit pas ce qui est à l\'écran. Trois doigts à la fois pour quitter ce mode.</string>
+    <string name="touchpad_help">Un doigt déplace le curseur, un appui clique\nDeux doigts font défiler, un appui des deux revient en arrière\n\nTrois doigts à la fois pour quitter</string>
+    <string name="touchpad_no_goggles">Le casque ne reçoit plus rien\n\nTrois doigts à la fois pour afficher l\'écran</string>
+    <string name="touchpad_not_on">Android n\'a pas activé le pavé tactile. Activez-le dans Accessibilité.</string>
+    <string name="accessibility_title">Le pavé tactile est encore désactivé dans Android</string>
+    <string name="accessibility_text">Dans Accessibilité, ouvrez « %1$s » et activez-le. Revenez ensuite ici et appuyez de nouveau sur le bouton. L\'application le désactive à la fin de la transmission, car certaines applications bancaires ne s\'ouvrent pas tant qu\'il est activé.\n\nSi Android refuse, ouvrez Infos sur l\'appli, les trois points, puis Autoriser les paramètres restreints.</string>
+    <string name="accessibility_open">Ouvrir Accessibilité</string>
+    <string name="not_now">Pas maintenant</string>
+
+    <!-- Why the transmission did not start, or stopped -->
+    <string name="vpn_denied">Sans l\'autorisation VPN, impossible de communiquer avec le casque : c\'est par ce VPN que la vidéo passe dans le câble. Rien ne part sur Internet.</string>
+    <string name="capture_denied">La capture de l\'écran n\'a pas été autorisée.</string>
+    <string name="capture_ended">Android a mis fin à la capture de l\'écran, et la transmission s\'est arrêtée. C\'est ce qui arrive quand l\'appareil est verrouillé.</string>
+    <string name="transmission_failed">La transmission s\'est arrêtée à cause d\'une erreur : %1$s</string>
+
+    <!-- What the transmission is doing -->
+    <string name="state_opening_network">Ouverture du réseau du casque par le câble</string>
+    <string name="state_calling_pcsim">Appel de PC Sim</string>
+    <string name="state_usb_permission">En attente de l\'autorisation USB</string>
+    <string name="state_usb_host">Le casque est l\'hôte USB : une fois le câble branché, activez-y OTG Wired Connection, dans Settings > About, puis ouvrez More > PC Sim</string>
+    <string name="state_no_goggles">Pas de casque en USB</string>
+    <string name="state_no_goggles_others">Pas de casque en USB, seulement %1$s</string>
+    <string name="cable_failed">Câble : %1$s</string>
+    <string name="pcsim_failed">PC Sim : %1$s</string>
+
+    <!-- The reasons from the cable -->
+    <string name="cable_queue">impossible de mettre la lecture USB en file d\'attente</string>
+    <string name="cable_control">impossible d\'envoyer le message de contrôle USB (%1$d)</string>
+    <string name="cable_write">l\'écriture USB a échoué (%1$d sur %2$d)</string>
+    <string name="cable_read">la lecture USB a échoué</string>
+    <string name="cable_empty">la lecture USB revient toujours vide</string>
+    <string name="cable_gone">le casque s\'est déconnecté de l\'USB</string>
+    <string name="cable_gone_opening">le casque s\'est déconnecté de l\'USB à l\'ouverture : %1$s</string>
+    <string name="cable_busy">l\'autre fonction de cette application utilise encore le câble</string>
+    <string name="cable_no_rndis">le casque ne présente pas la fonction RNDIS en USB</string>
+    <string name="cable_no_rndis_data">le casque ne présente pas les données RNDIS en USB</string>
+    <string name="cable_no_bulk">il manque un des endpoints bulk de RNDIS</string>
+    <string name="cable_not_opened">Android n\'a pas ouvert le casque en USB</string>
+    <string name="cable_taken">une autre application utilise le casque : fermez DJI Fly et les applications du même genre</string>
+    <string name="rndis_not_started">RNDIS n\'a pas démarré</string>
+    <string name="rndis_no_address">RNDIS n\'a pas donné l\'adresse</string>
+    <string name="rndis_no_reception">RNDIS n\'a pas activé la réception</string>
+    <string name="goggles_silent">le casque n\'a pas répondu à l\'adresse %1$s sur le câble</string>
+
+    <!-- The reasons from PC Sim, from the encoder and from the drawing -->
+    <string name="pcsim_closed">le casque a fermé la connexion avant le R</string>
+    <string name="pcsim_unexpected">réponse hors protocole : %1$d</string>
+    <string name="pcsim_no_answer">le casque n\'a pas répondu</string>
+    <string name="pcsim_refused">le casque a refusé la connexion : ouvrez-y More > PC Sim</string>
+    <string name="vpn_not_given">Android n\'a pas fourni le VPN</string>
+    <string name="encoder_refused">l\'encodeur de l\'appareil a refusé le 1080p à %1$d ips</string>
+    <string name="encoder_not_opened">l\'encodeur ne s\'est pas ouvert : %1$s</string>
+    <string name="encoder_failed">l\'encodeur a échoué : %1$s</string>
+    <string name="encoder_stopped">l\'encodeur ne livre plus d\'images</string>
+    <string name="opengl_missing">l\'appareil n\'a aucun format OpenGL lisible par l\'encodeur</string>
+    <string name="opengl_drawing">OpenGL a refusé le dessin : %1$s</string>
+    <string name="opengl_failed">%1$s a échoué : 0x%2$x</string>
+
+    <!-- The transmission measurements -->
+    <string name="stats_second">%1$d ips, %2$.1f Mb/s, intervalle max. %3$.0f ms, image max. %4$d Ko</string>
+    <string name="stats_images">%1$.0f nouvelles images/s, %2$.0f ms de l\'écran au H.264, au pire %3$.0f ms</string>
+    <string name="stats_still">écran fixe</string>
+    <plurals name="stats_stretch">
+        <item quantity="one">%1$s sans coupure, %2$d image, moyenne %3$.2f, pire seconde %4$s ; %5$s d\'affilée à %6$d ips</item>
+        <item quantity="other">%1$s sans coupure, %2$d images, moyenne %3$.2f, pire seconde %4$s ; %5$s d\'affilée à %6$d ips</item>
+    </plurals>
+    <string name="stats_criterion">CRITÈRE REMPLI</string>
+    <string name="stats_more">%1$s, %2$s</string>
+</resources>

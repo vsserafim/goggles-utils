@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drawing comes from windows/icon.py. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/fundo_do_icone" />
+    <foreground android:drawable="@drawable/icon_foreground" />
+</adaptive-icon>

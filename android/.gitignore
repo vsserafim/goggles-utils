@@ -1,0 +1,10 @@
+# What Gradle and Android Studio create, and the test video, which build.sh generates.
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+*.apk
+*.keystore
+src/main/assets/test_video.h264

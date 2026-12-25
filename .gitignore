@@ -1,0 +1,7 @@
+build/
+__pycache__/
+# What the tests with the simulated goggles leave at the root: one of them records the screen of the tester.
+/*.h264
+/*.mp4
+/*.csv
+/recordings/
