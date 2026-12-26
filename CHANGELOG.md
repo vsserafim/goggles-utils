@@ -3,7 +3,9 @@
 One version for Windows and Android, the one in the `VERSION` file. Versions 0.1.0 and 0.2.0, only
 for Windows, came before this repository, and their installers are not here.
 
-## Unreleased
+## 0.3.0 - 2026-12-25
+
+The first version published here, and the first one with the Android app.
 
 **New**
 
@@ -12,8 +14,8 @@ for Windows, came before this repository, and their installers are not here.
   `--lang` changes it.
 - The commands and options of the command line, and the options of the app, have English names. The Portuguese ones still work.
 - Android: **VTX**, the new name of PCSim VTX there too, sends to **Tinkerglass**, through its PC Display mod, or to **Visor**,
-  through PC Sim, and **LiveView** comes from Tinkerglass, through its Screen Cast mod, or from DJI. Tested only with simulated
-  goggles so far.
+  through PC Sim, and **LiveView** comes from Tinkerglass, through its Screen Cast mod, or from DJI. It is
+  still experimental, but it already worked with Tinkerglass on real goggles.
 - **Licenses**, in Diagnostics on Windows and on the start screen on Android.
 - Documentation in English, with pictures and the versions tested, a guide for contributors and automatic builds.
 

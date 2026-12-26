@@ -17,7 +17,7 @@ body:
     id: version
     attributes:
       label: Goggles Utils version and system
-      placeholder: 0.2.0, Windows 11 25H2 / 0.2.0, Android 16 on a Pixel 9
+      placeholder: 0.3.0, Windows 11 25H2 / 0.3.0, Android 16 on a Pixel 9
     validations:
       required: true
   - type: input

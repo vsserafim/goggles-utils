@@ -9,10 +9,9 @@ One app for the DJI Goggles 3 on the USB-C port of a phone or tablet, with no ro
 | **LiveView** | Shows and records on the device what the goggles show |
 | **VTX** | Shows the screen of the device inside the goggles, and the device's own screen can go black and work as a touchpad |
 
-**This app is experimental, and the releases do not have it yet**: to try it, [build it](#building). The two functions worked on real
-goggles as two earlier, separate apps. This one, which joins them, has new USB code and also talks to Tinkerglass, has only been
-tested against simulated goggles. [What has been tested](#what-has-been-tested) has the details, and
-[an issue](https://github.com/vsserafim/goggles-utils/issues) telling how it went on your goggles is a great help.
+**This app is experimental.** With Tinkerglass, it already worked on real goggles. LiveView from DJI and VTX to Visor worked there in two
+earlier, separate apps, and in this one only against simulated goggles. [What has been tested](#what-has-been-tested) has the details,
+and [an issue](https://github.com/vsserafim/goggles-utils/issues) telling how it went on your goggles is a great help.
 
 **Never use VTX while flying**: it replaces the flight view in the goggles with your screen. Read
 [Before you use it](../README.md#before-you-use-it) first.
@@ -34,10 +33,11 @@ newer, you can choose another one just for this app, in the Android settings.
 
 ## Install
 
-Over adb, with USB or wireless debugging on. On Samsung devices, turn off Auto Blocker first. After
-[building](#building), from the `android/` folder:
+Download `goggles-utils-<version>.apk` from the [releases](https://github.com/vsserafim/goggles-utils/releases) and check that its
+SHA-256 matches `SHA256SUMS.txt`. Then install it over adb, with USB or wireless debugging on. On Samsung devices, turn off Auto
+Blocker first.
 
-    adb install -r build/outputs/apk/debug/goggles-utils-debug.apk
+    adb install -r goggles-utils-<version>.apk
 
 If you want the touchpad, one more command lets the app turn its accessibility service on and off by itself:
 
@@ -46,7 +46,8 @@ If you want the touchpad, one more command lets the app turn its accessibility s
 It lasts until the app is uninstalled. Without it everything still works, but you turn the service on in the Accessibility settings
 before each transmission with the touchpad.
 
-Google Play Protect blocked one of the earlier apps when it was installed from a file manager. Over adb, it installed.
+From a file manager, Android may refuse it: Google Play Protect blocked one of the earlier apps that way. Over adb, it installed. An APK
+that you [built](#building) is signed with another key: uninstall one before installing the other.
 
 The first time, Android asks a few things. When you plug the goggles in, it asks whether to open the app: choose to **always** open it,
 and from then on it reconnects without asking. When you transmit, it asks to allow the screen capture and, only for Visor, the VPN.
@@ -261,6 +262,7 @@ variable, or by a `local.properties` file in `android/`, with a line such as `sd
 On Windows, the last line is `.\gradlew.bat testDebugUnitTest assembleDebug`. The APK is
 `build/outputs/apk/debug/goggles-utils-debug.apk`. It has not been built on macOS yet.
 
+- **To install it**, `adb install -r build/outputs/apk/debug/goggles-utils-debug.apk`.
 - **The debug APK** also has the [simulated goggles](#testing-without-the-goggles), and is signed with the debug key of your computer.
   Android does not install an APK over another signed with a different key: uninstall the old one first. The recordings stay.
 - **The version** is in the [`VERSION`](../VERSION) file, at the root of the repository, shared with Windows.
@@ -345,6 +347,11 @@ The simulated goggles show that the app agrees with what is known of the goggles
 
 ## What has been tested
 
+### This app, on real goggles
+
+On December 25, 2026, with Tinkerglass, on a tablet with Android 17, the author used it and everything worked. Nothing was measured, and
+there are no notes of each step.
+
 ### This app, on the emulator
 
 On Android 17, with the simulated goggles on USB. **With Tinkerglass**, on December 25, 2026, with the debug APK of the current code:
@@ -389,11 +396,12 @@ The tests on the JVM pass on the current code. One of them checks that the seven
   and 15 seconds below 57 frames, and about 30 ms from the screen to the finished H.264.
 - **The touchpad**, with a single app captured, and the cursor.
 
-### Not tested yet, on real goggles
+### Still missing, on real goggles
 
-- This app as a whole: the USB code was redone.
-- Tinkerglass, in both functions, and whether it needs OTG Wired Connection to be on.
-- The recording, what it costs the live picture, and one long enough to change files.
+- The numbers: the frame rate, the delay, the frames lost and how long it goes on without a drop.
+- LiveView from DJI and VTX to Visor, in this app: the USB code was redone.
+- Whether Tinkerglass needs OTG Wired Connection to be on.
+- What the recording costs the live picture, and one long enough to change files.
 - The touchpad on the whole screen: how dark the device gets, and whether it keeps 60 fps.
-- Unplugging and plugging the cable in, and whether OTG Wired Connection stays on without it.
+- Whether OTG Wired Connection stays on with the cable unplugged.
 - The goggles as the USB host.

@@ -75,7 +75,7 @@ Contributions are made under the [MIT License](LICENSE) of the project.
 ## Releases, for the maintainer
 
 1. Change `VERSION`, close the version in [CHANGELOG.md](CHANGELOG.md), and build from a clean clone.
-2. Attach the installer, `SHA256SUMS.txt` and, for the FFmpeg license, the source of the `ffmpeg.exe` that goes in it:
+2. Attach the installer, the APK, `SHA256SUMS.txt` and, for the FFmpeg license, the source of the `ffmpeg.exe` that goes in it:
    `ffmpeg-8.1.3.tar.xz` and `nv-codec-headers-13.0.19.1.tar.gz`, with the hashes that
    `windows/ffmpeg/build-windows-decoder-linux.sh` checks. The text of the release has to mention FFmpeg.
-3. An APK also has to be signed with the same key as the previous ones, or it does not update them.
+3. The APK has to be signed with the same key as the previous ones, or it does not update them.

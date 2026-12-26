@@ -77,7 +77,7 @@
 | **Visor**, PC Sim | Numéro non relevé, test du 7 décembre 2026 | VTX à 100 ips, mais avec pcsim-vtx, l'application qui a précédé celle-ci. Goggles Utils lui-même n'a transmis qu'à un PC Sim simulé |
 | **Visor**, DVR analogique | – | Deux enregistrements NTSC entiers convertis |
 
-Le casque est celui de l'auteur. Sous Windows 11, tout a fonctionné avec un casque simulé. L'application Android n'a été testée qu'avec un casque simulé. Si vous essayez quelque chose qui n'est pas ici, [dites-nous comment ça s'est passé](https://github.com/vsserafim/goggles-utils/issues). Le [guide Windows](windows/README.md#measured-results), en anglais, contient tous les chiffres.
+Le casque est celui de l'auteur. Sous Windows 11, tout a fonctionné avec un casque simulé. L'application Android a fonctionné avec Tinkerglass sur ce casque, depuis une tablette sous Android 17, mais rien n'a été mesuré. Si vous essayez quelque chose qui n'est pas ici, [dites-nous comment ça s'est passé](https://github.com/vsserafim/goggles-utils/issues). Le [guide Windows](windows/README.md#measured-results), en anglais, contient tous les chiffres.
 
 ## Vous utilisez Visor ?
 
@@ -131,8 +131,8 @@ L'application Android demande Android 10 ou plus récent, et fonctionne sans roo
 
 L'application s'ouvre dans la langue de Windows. La liste, dans le coin supérieur droit, permet d'en changer.
 
-L'application Android n'est pas encore dans les releases : [compilez-la](android/README.md#building) si vous voulez
-l'essayer.
+L'application Android est `goggles-utils-<version>.apk`, sur la même page. Le [guide Android](android/README.md#install), en
+anglais, explique comment l'installer.
 
 Ce logiciel utilise du code de [FFmpeg](https://ffmpeg.org), sous licence
 [LGPLv2.1 ou ultérieure](windows/ffmpeg/COPYING.LGPLv2.1), sous la forme d'un programme séparé. Le code source de

@@ -77,7 +77,7 @@
 | **Visor**, PC Sim | Número no anotado, prueba del 7 de diciembre de 2026 | VTX a 100 fps, pero con pcsim-vtx, la aplicación anterior a esta. Goggles Utils solo ha transmitido a un PC Sim simulado |
 | **Visor**, DVR analógico | – | Dos grabaciones NTSC enteras convertidas |
 
-Las gafas son las del autor. En Windows 11, todo funcionó con gafas simuladas. La aplicación de Android solo se ha probado con gafas simuladas. Si pruebas algo que no está aquí, [cuéntanos cómo te fue](https://github.com/vsserafim/goggles-utils/issues). La [guía de Windows](windows/README.md#measured-results), en inglés, tiene todos los números.
+Las gafas son las del autor. En Windows 11, todo funcionó con gafas simuladas. La aplicación de Android funcionó con Tinkerglass en estas gafas, en una tableta con Android 17, pero no se midió nada. Si pruebas algo que no está aquí, [cuéntanos cómo te fue](https://github.com/vsserafim/goggles-utils/issues). La [guía de Windows](windows/README.md#measured-results), en inglés, tiene todos los números.
 
 ## ¿Usas Visor?
 
@@ -129,7 +129,8 @@ La aplicación de Android necesita Android 10 o posterior, y no requiere root.
 
 La aplicación se abre en el idioma de Windows. Para cambiarlo, usa el cuadro de la esquina superior derecha.
 
-La aplicación de Android aún no está en la página de Releases: [compílala](android/README.md#building) si quieres probarla.
+La aplicación de Android es `goggles-utils-<versión>.apk`, en la misma página. La [guía de Android](android/README.md#install), en
+inglés, explica cómo instalarla.
 
 Este software usa código de [FFmpeg](https://ffmpeg.org), con licencia
 [LGPLv2.1 o posterior](windows/ffmpeg/COPYING.LGPLv2.1), como un programa aparte. El código fuente de FFmpeg acompaña

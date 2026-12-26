@@ -77,7 +77,7 @@ O **Goggles Utils** é um aplicativo gratuito e de código aberto que liga os DJ
 | **Visor**, PC Sim | Número não anotado, teste de 7 de dezembro de 2026 | VTX a 100 quadros/s, mas com o pcsim-vtx, o aplicativo que veio antes deste. O Goggles Utils em si só transmitiu a um PC Sim simulado |
 | **Visor**, DVR analógico | – | Duas gravações NTSC inteiras convertidas |
 
-Os óculos são os do autor. No Windows 11, tudo passou com óculos simulados. O aplicativo do Android só foi testado com óculos simulados. Se você experimentar algo que não está aqui, [conte como foi](https://github.com/vsserafim/goggles-utils/issues). O [guia do Windows](windows/README.pt-BR.md#resultados-medidos) tem todos os números.
+Os óculos são os do autor. No Windows 11, tudo passou com óculos simulados. O aplicativo do Android funcionou com o Tinkerglass nestes óculos, num tablet com o Android 17, mas nada foi medido. Se você experimentar algo que não está aqui, [conte como foi](https://github.com/vsserafim/goggles-utils/issues). O [guia do Windows](windows/README.pt-BR.md#resultados-medidos) tem todos os números.
 
 ## Você usa o Visor?
 
@@ -127,7 +127,8 @@ O aplicativo do Android pede o Android 10 ou mais novo, sem root.
 
 O aplicativo abre na língua do Windows. A caixa do canto superior direito troca a língua.
 
-O aplicativo do Android ainda não está nos Releases: para experimentar, [compile-o](android/README.pt-BR.md#compilar).
+O aplicativo do Android é o `goggles-utils-<versão>.apk`, na mesma página. O [guia do Android](android/README.pt-BR.md#instalar) diz
+como instalar.
 
 Este programa usa código do [FFmpeg](https://ffmpeg.org), sob a licença
 [LGPLv2.1 ou posterior](windows/ffmpeg/COPYING.LGPLv2.1), como um programa à parte. O código-fonte do FFmpeg vai em cada Release.

@@ -9,10 +9,10 @@ Um aplicativo só para os DJI Goggles 3 no USB-C do celular ou do tablet, sem ro
 | **LiveView** | Mostra e grava no aparelho o que os óculos mostram |
 | **VTX** | Mostra a tela do aparelho dentro dos óculos, e a tela do próprio aparelho pode ficar preta e servir de touchpad |
 
-**Este aplicativo é experimental, e ainda não está nos Releases**: para experimentar, [compile-o](#compilar). As duas funções já
-funcionaram em óculos de verdade, em dois aplicativos anteriores, separados. Este, que junta os dois, tem o código do USB refeito e fala
-também com o Tinkerglass, só foi testado contra óculos simulados. Os detalhes estão em [O que já foi testado](#o-que-já-foi-testado), e
-[contar como foi](https://github.com/vsserafim/goggles-utils/issues) nos seus óculos ajuda muito.
+**Este aplicativo é experimental.** Com o Tinkerglass, ele já funcionou em óculos de verdade. O LiveView da DJI e o VTX para o Visor
+funcionaram neles em dois aplicativos anteriores, separados, e neste só contra óculos simulados. Os detalhes estão em
+[O que já foi testado](#o-que-já-foi-testado), e [contar como foi](https://github.com/vsserafim/goggles-utils/issues) nos seus óculos
+ajuda muito.
 
 **Nunca use o VTX voando**: ele troca a imagem do voo nos óculos pela sua tela. Leia primeiro
 [Antes de usar](../README.pt-BR.md#antes-de-usar).
@@ -34,10 +34,11 @@ dá para escolher outra só para este aplicativo, nas configurações do Android
 
 ## Instalar
 
-Pelo adb, com a depuração USB ou sem fio ligada. Nos aparelhos da Samsung, desligue antes o Bloqueador automático. Depois de
-[compilar](#compilar), da pasta `android/`:
+Baixe o `goggles-utils-<versão>.apk` dos [Releases](https://github.com/vsserafim/goggles-utils/releases) e confira se o SHA-256 dele
+bate com o do `SHA256SUMS.txt`. Depois, instale pelo adb, com a depuração USB ou sem fio ligada. Nos aparelhos da Samsung, desligue
+antes o Bloqueador automático.
 
-    adb install -r build/outputs/apk/debug/goggles-utils-debug.apk
+    adb install -r goggles-utils-<versão>.apk
 
 Se você quiser o touchpad, mais um comando deixa o aplicativo ligar e desligar sozinho o serviço de acessibilidade dele:
 
@@ -46,7 +47,8 @@ Se você quiser o touchpad, mais um comando deixa o aplicativo ligar e desligar 
 Vale até o aplicativo ser desinstalado. Sem isso tudo funciona, mas é você quem liga o serviço, nas configurações de Acessibilidade,
 antes de cada transmissão com o touchpad.
 
-O Google Play Protect bloqueou um dos aplicativos anteriores, instalado pelo gerenciador de arquivos. Pelo adb, ele entrou.
+Pelo gerenciador de arquivos, o Android pode recusá-lo: o Google Play Protect bloqueou assim um dos aplicativos anteriores. Pelo adb, ele
+entrou. Um APK que você [compilou](#compilar) tem outra chave: desinstale um antes de instalar o outro.
 
 Na primeira vez, o Android faz algumas perguntas. Quando você liga os óculos, ele pergunta se deve abrir o aplicativo: escolha
 **sempre**, e daí em diante a reconexão não pergunta mais nada. Quando você transmite, ele pede para permitir a captura da tela e, só
@@ -264,6 +266,7 @@ duas, e o `sdkmanager "platforms;android-36" "build-tools;36.0.0"` também. O Gr
 No Windows, a última linha é `.\gradlew.bat testDebugUnitTest assembleDebug`. O APK é o
 `build/outputs/apk/debug/goggles-utils-debug.apk`. No macOS, ainda não foi compilado.
 
+- **Para instalar**, `adb install -r build/outputs/apk/debug/goggles-utils-debug.apk`.
 - **O APK de debug** tem também os [óculos simulados](#testar-sem-os-óculos), e é assinado com a chave de debug do seu computador. O
   Android não instala um APK por cima de outro assinado com outra chave: desinstale o antigo antes. As gravações ficam.
 - **A versão** é a do arquivo [`VERSION`](../VERSION), na raiz do repositório, a mesma do Windows.
@@ -348,6 +351,11 @@ Os óculos simulados mostram que o aplicativo concorda com o que se sabe dos óc
 
 ## O que já foi testado
 
+### Este aplicativo, em óculos de verdade
+
+Em 25 de dezembro de 2026, com o Tinkerglass, num tablet com o Android 17, o autor o usou e tudo funcionou. Nada foi medido, e não há
+anotações de cada passo.
+
 ### Este aplicativo, no emulador
 
 No Android 17, com os óculos simulados no USB. **Com o Tinkerglass**, em 25 de dezembro de 2026, com o APK de debug do código de agora:
@@ -392,11 +400,12 @@ Os testes na JVM passam no código de agora. Um deles confere que as sete língu
   15 segundos abaixo de 57 quadros, e uns 30 ms da tela ao H.264 pronto.
 - **O touchpad**, com a captura de um aplicativo só, e o cursor.
 
-### O que falta testar, em óculos de verdade
+### O que ainda falta, em óculos de verdade
 
-- Este aplicativo inteiro: o código do USB foi refeito.
-- O Tinkerglass, nas duas funções, e se ele precisa do OTG Wired Connection ligado.
-- A gravação, o que ela custa à imagem ao vivo, e uma longa o bastante para trocar de arquivo.
+- Os números: os quadros por segundo, o atraso, os quadros perdidos e quanto tempo fica sem cair.
+- O LiveView da DJI e o VTX para o Visor, neste aplicativo: o código do USB foi refeito.
+- Se o Tinkerglass precisa do OTG Wired Connection ligado.
+- O que a gravação custa à imagem ao vivo, e uma longa o bastante para trocar de arquivo.
 - O touchpad na tela inteira: quanto o aparelho escurece, e se ele mantém os 60 quadros/s.
-- Tirar e pôr o cabo, e se o OTG Wired Connection fica ligado sem ele.
+- Se o OTG Wired Connection fica ligado com o cabo fora.
 - Os óculos no comando do USB.
