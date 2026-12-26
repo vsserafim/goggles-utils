@@ -20,4 +20,4 @@ interface CablePipe : Closeable {
 }
 
 /** The cable came out, or the goggles stopped answering over it: everything is done again from the start. */
-class CaboCaiu(texto: UiText) : Falha(texto)
+open class CaboCaiu(texto: UiText) : Falha(texto)

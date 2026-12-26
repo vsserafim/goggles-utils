@@ -4,7 +4,7 @@ import br.eti.serafim.gogglesutils.UiText
 import java.io.Closeable
 import java.util.concurrent.locks.LockSupport
 
-/** Where the video comes from. Each connection to PC Sim opens a new [Fluxo]. */
+/** Where the video comes from. Each connection to the goggles opens a new [Fluxo]. */
 interface FrameSource : Closeable {
     fun abrir(): Fluxo
 }

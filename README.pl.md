@@ -62,7 +62,7 @@
 |---|---|
 | <img src="docs/images/liveview.jpg" alt="LiveView"> | <img src="docs/images/dvr.png" alt="DVR"> |
 
-<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="PCSim VTX"></p>
+<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="VTX, Android"></p>
 
 ## Przetestowane wersje
 
@@ -138,10 +138,11 @@ jako osobnego programu. Kod źródłowy FFmpeg jest dołączony do każdego wyda
 
 ## Pierwsze kroki
 
-**Z Tinkerglassem**, w systemie Windows, podłącz gogle, poczekaj, aż całkiem się uruchomią, i kliknij **Połącz** w LiveView
-lub **Nadawaj** w VTX. Screen Cast i PC Display otwierają się same, a sieci nie trzeba konfigurować.
+**Z Tinkerglassem** podłącz gogle i poczekaj, aż całkiem się uruchomią. W systemie Windows kliknij **Połącz** w LiveView lub
+**Nadawaj** w VTX. Na Androidzie włącz w goglach **OTG Wired Connection**, w Settings > About, i otwórz **LiveView** lub
+**VTX**. Screen Cast i PC Display otwierają się same, a sieci nie trzeba konfigurować.
 
-**Bez Tinkerglassa** lub na Androidzie:
+**Bez Tinkerglassa**:
 
 1. Podłącz kabel i włącz w goglach **OTG Wired Connection**, w Settings > About.
 2. W systemie Windows kliknij za pierwszym razem **Skonfiguruj sieć** i zaakceptuj monit o uprawnienia administratora.
@@ -150,7 +151,7 @@ lub **Nadawaj** w VTX. Screen Cast i PC Display otwierają się same, a sieci ni
    **Camera View Recording**, w Settings > Camera > Advanced Camera Settings. Następnie w systemie Windows wybierz źródło
    **DJI (sieć USB)** i kliknij **Połącz**. Na Androidzie otwórz **LiveView**.
 4. Aby użyć VTX, otwórz w goglach **More > PC Sim**; VisorSim na komputerze musi być zamknięty. Następnie w systemie Windows
-   wybierz cel **Visor** i kliknij **Nadawaj**. Na Androidzie otwórz **PCSim VTX**, bo tak VTX wciąż się tam nazywa.
+   wybierz cel **Visor** i kliknij **Nadawaj**. Na Androidzie otwórz **VTX** i zmień **Cel** na **Visor (PC Sim)**.
 
 **W przypadku DVR** przeciągnij pliki z karty pamięci do okna i kliknij **Konwertuj**. Oryginały pozostają bez zmian.
 

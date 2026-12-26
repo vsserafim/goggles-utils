@@ -20,8 +20,8 @@ class ViewerSession(
         fun onSize(width: Int, height: Int)
         /** A file was closed; the recording may go on in another. */
         fun onRecorded(result: Recording.Result)
-        /** @param failed false when the session ended because it was asked to. */
-        fun onEnded(failed: Boolean)
+        /** @param failure null when the session ended because it was asked to. */
+        fun onEnded(failure: Exception?)
     }
 
     private val began = System.nanoTime()
@@ -53,6 +53,9 @@ class ViewerSession(
     /** When the recording began, by System.nanoTime, or null while there is no file. */
     @Volatile var recordingSince: Long? = null
         private set
+
+    /** The goggles answered, even if no video came. */
+    val wasAnswered get() = answered != null
 
     val imagesPerSecond get() = player?.imagesPerSecond ?: 0
 
@@ -89,22 +92,22 @@ class ViewerSession(
     fun stop() { stopped = true }
 
     private fun run() {
-        var failed = false
+        var why: Exception? = null
         try {
             source.receive(log, { if (answered == null) answered = System.nanoTime() }, ::receive) { stopped }
             log("Session ended.")
         } catch (failure: IOException) {
-            failed = !stopped
+            why = failure.takeUnless { stopped }
             log("Session ended: ${failure.message}")
         } catch (failure: RuntimeException) {
             // A defect of the app, which on a phone without adb only the log can show.
-            failed = true
+            why = failure
             log("Unexpected error: ${failure.stackTraceToString()}")
         }
         stopped = true
         finishRecording()
         player?.close()
-        listener.onEnded(failed)
+        listener.onEnded(why)
     }
 
     private fun receive(chunk: ByteArray) {

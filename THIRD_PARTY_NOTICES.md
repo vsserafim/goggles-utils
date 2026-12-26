@@ -209,7 +209,8 @@ License 1.0; and from ThreeTenBP:
 
 ## Tinkerglass
 
-`windows/tinkerglass.h`, `windows/pcdisplay.h`, `windows/screencast.h` and `testing/fake_tinkerglass.py` are independent
+`windows/tinkerglass.h`, `windows/pcdisplay.h`, `windows/screencast.h`, the `tinkerglass` package of the Android app, in
+`android/src/main/kotlin/br/eti/serafim/gogglesutils/tinkerglass/`, and `testing/fake_tinkerglass.py` are independent
 implementations of the protocols spoken by [Tinkerglass](https://github.com/tinkerglass-org) and by its PC Display and
 Screen Cast mods. Those programs are under the AGPL-3.0-or-later. None of their code or schema files is included here, and
 they are not distributed with Goggles Utils.

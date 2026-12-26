@@ -5,7 +5,7 @@
 <resources>
     <string name="app_name" translatable="false">Goggles Utils</string>
     <string name="liveview" translatable="false">LiveView</string>
-    <string name="pcsim_vtx" translatable="false">PCSim VTX</string>
+    <string name="vtx" translatable="false">VTX</string>
 
     <string name="share">Share diagnostics</string>
     <string name="share_short">Share</string>
@@ -28,12 +28,12 @@
     <string name="waiting_title">Connect the goggles</string>
     <string name="waiting_working">The video opens by itself when the goggles show up on the cable.</string>
     <string name="step_otg">On the goggles, in Settings → About, turn on OTG Wired Connection.</string>
-    <string name="step_sharing">Push the 5D button back and turn on Share Liveview to Mobile Device via Wi-Fi. The picture comes over the cable, but only with it on.</string>
+    <string name="step_sharing">With Tinkerglass, Screen Cast opens by itself. Without it, push the 5D button back and turn on Share Liveview to Mobile Device via Wi-Fi: the picture comes over the cable, but only with it on.</string>
     <string name="step_cable">Close DJI Fly and connect the goggles to this device with a USB-C data cable.</string>
     <string name="connect">Connect</string>
 
     <string name="busy_title">You are transmitting to the goggles</string>
-    <string name="busy_text">The cable serves only one function at a time. To use LiveView, the PCSim VTX transmission has to stop.</string>
+    <string name="busy_text">The cable serves only one function at a time. To use LiveView, the VTX transmission has to stop.</string>
     <string name="busy_button">Stop and open LiveView</string>
 
     <string name="permission_title">Allow access to the goggles</string>
@@ -47,6 +47,7 @@
     <string name="no_answer_working">The app keeps trying.</string>
     <string name="step_replug">Unplug the cable and plug it in again.</string>
     <string name="step_close_fly">Close DJI Fly, if it is open.</string>
+    <string name="step_close_page">Close the Tinkerglass page in this device\'s browser, if it is open.</string>
     <string name="step_restart">If nothing changes, turn the goggles off and on.</string>
 
     <string name="no_video_title">Goggles connected, but no video</string>
@@ -61,6 +62,9 @@
     <string name="failed_title">No connection to the goggles</string>
     <string name="failed_working">The app keeps trying.</string>
     <string name="accessory_failed">The video did not come. Turn on OTG Wired Connection on the goggles, and plug the cable in again.</string>
+    <string name="screencast_opening">Opening Screen Cast on the goggles</string>
+    <string name="screencast_closed">Screen Cast was closed on the goggles</string>
+    <string name="without_tinkerglass">Trying the goggles\' own LiveView, without Tinkerglass: %1$s</string>
 
     <string name="live">Live</string>
     <string name="status">Live · %1$d fps</string>
@@ -88,17 +92,20 @@
     <string name="open_recording">Watch video</string>
     <string name="no_player">No app on this device could open the video. It is in Movies → Goggles Utils.</string>
 
-    <!-- PCSim VTX, off -->
+    <!-- VTX, off -->
     <string name="pcsim_step_cable">Connect the goggles to this device with a USB-C data cable.</string>
     <string name="pcsim_step_otg">With the cable in, turn on OTG Wired Connection on the goggles, in Settings → About.</string>
     <string name="pcsim_step_menu">On the goggles, open More → PC Sim.</string>
+    <string name="pcdisplay_step">On the goggles, wait for Tinkerglass to start. PC Display opens by itself.</string>
+    <string name="destination_now">Destination: %1$s</string>
+    <string name="destination_title">What do the goggles have?</string>
     <string name="transmit_screen">Transmit the screen</string>
     <string name="transmit_touchpad">Transmit with the screen black, as a touchpad</string>
     <string name="transmit_touchpad_hint">This screen goes dark, and touching it moves a cursor in the goggles. Three fingers at once exit.</string>
     <string name="transmit_test">Transmit the test video</string>
     <string name="transmit_test_hint">A recorded video, to find out whether a problem comes from the cable or from the screen capture.</string>
 
-    <!-- PCSim VTX, on -->
+    <!-- VTX, on -->
     <string name="transmitting_title">Transmitting to the goggles</string>
     <string name="back_to_touchpad">Back to the touchpad</string>
     <string name="stop_transmitting">Stop transmitting</string>
@@ -139,12 +146,14 @@
          below. -->
     <string name="state_opening_network">Opening the goggles network over the cable</string>
     <string name="state_calling_pcsim">Calling PC Sim</string>
+    <string name="state_calling_pcdisplay">Opening PC Display on the goggles</string>
     <string name="state_usb_permission">Waiting for the USB permission</string>
-    <string name="state_usb_host">The goggles are the USB host: with the cable in, turn on OTG Wired Connection on them, in Settings > About, and then open More > PC Sim</string>
+    <string name="state_usb_host">The goggles are the USB host: with the cable in, turn on OTG Wired Connection on them, in Settings > About</string>
     <string name="state_no_goggles">No goggles on USB</string>
     <string name="state_no_goggles_others">No goggles on USB, only %1$s</string>
     <string name="cable_failed">Cable: %1$s</string>
     <string name="pcsim_failed">PC Sim: %1$s</string>
+    <string name="tinkerglass_failed" translatable="false">Tinkerglass: %1$s</string>
 
     <!-- The reasons from the cable -->
     <string name="cable_queue">the USB read could not be queued</string>
@@ -160,6 +169,8 @@
     <string name="cable_no_bulk">one of the RNDIS bulk endpoints is missing</string>
     <string name="cable_not_opened">Android did not open the goggles on USB</string>
     <string name="cable_taken">another app is using the goggles: close DJI Fly and similar apps</string>
+    <string name="link_taken">another app is using the goggles: close the Tinkerglass page in the browser</string>
+    <string name="link_no_bulk">one of the bulk endpoints of the Tinkerglass link is missing</string>
     <string name="rndis_not_started">RNDIS did not start</string>
     <string name="rndis_no_address">RNDIS did not give the address</string>
     <string name="rndis_no_reception">RNDIS did not turn on reception</string>
@@ -179,10 +190,35 @@
     <string name="opengl_drawing">OpenGL refused the drawing: %1$s</string>
     <string name="opengl_failed">%1$s failed: 0x%2$x</string>
 
+    <!-- The reasons from Tinkerglass, from PC Display and from Screen Cast: they show up alone, or inside
+         without_tinkerglass. In link_protocol, %1$s and %4$s are names of programs. -->
+    <string name="link_missing">The goggles are on USB, but Tinkerglass is not on it. Has it finished starting? For Visor, stop and change the destination.</string>
+    <string name="link_silent">Tinkerglass did not respond. Is it running on the goggles?</string>
+    <string name="link_protocol">%1$s on the goggles speaks protocol %2$d, and this app speaks %3$d. Update %4$s.</string>
+    <string name="link_no_mod">The goggles do not have %1$s. Install it from the Tinkerglass page.</string>
+    <string name="link_starting">Tinkerglass has not finished starting on the goggles yet.</string>
+    <string name="link_not_opened">%1$s did not open on the goggles: %2$s</string>
+    <string name="link_stopped">Tinkerglass stopped responding.</string>
+    <string name="link_closed">Tinkerglass closed the connection: %1$s</string>
+    <string name="goggles_stopped">The goggles stopped responding.</string>
+    <string name="mod_not_introduced">%1$s opened on the goggles, but did not respond.</string>
+    <string name="mod_outside_protocol">%1$s answered outside the protocol.</string>
+    <string name="screencast_stopped">Screen Cast stopped on the goggles: %1$s</string>
+    <string name="pcdisplay_closed">PC Display was closed on the goggles, and the transmission stopped.</string>
+    <string name="pcdisplay_size">PC Display asks for images of %1$d × %2$d, and this app only sends %3$d × %4$d.</string>
+    <string name="pcdisplay_not_confirmed">PC Display did not confirm the video.</string>
+    <string name="pcdisplay_refused">PC Display refused the video (status %1$d).</string>
+
     <!-- The transmission measurements. stats_more joins one measurement to another. -->
     <string name="stats_second">%1$d fps, %2$.1f Mb/s, longest gap %3$.0f ms, largest frame %4$d KB</string>
     <string name="stats_images">%1$.0f new frames/s, %2$.0f ms from the screen to H.264, worst %3$.0f ms</string>
     <string name="stats_still">still screen</string>
+    <string name="goggles_second">On the goggles: %1$.1f fps, decoded in %2$.1f ms, %3$.1f ms from sending to screen, worst %4$.1f ms</string>
+    <string name="goggles_nothing">On the goggles: no frame on the screen</string>
+    <plurals name="goggles_lost">
+        <item quantity="one">%1$d frame lost</item>
+        <item quantity="other">%1$d frames lost</item>
+    </plurals>
     <plurals name="stats_stretch">
         <item quantity="one">%1$s without dropping, %2$d frame, average %3$.2f, worst second %4$s; %5$s in a row at %6$d fps</item>
         <item quantity="other">%1$s without dropping, %2$d frames, average %3$.2f, worst second %4$s; %5$s in a row at %6$d fps</item>

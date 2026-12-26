@@ -62,7 +62,7 @@
 |---|---|
 | <img src="docs/images/liveview.jpg" alt="LiveView"> | <img src="docs/images/dvr.png" alt="DVR"> |
 
-<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="PCSim VTX"></p>
+<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="VTX, Android"></p>
 
 ## Versioni testate
 
@@ -137,10 +137,11 @@ ogni release.
 
 ## Primi passi
 
-**Con Tinkerglass**, su Windows, collega gli occhiali, aspetta che finiscano di avviarsi e fai clic su **Connetti** in
-LiveView o su **Trasmetti** in VTX. Screen Cast e PC Display si aprono da soli, e non c'è nessuna rete da configurare.
+**Con Tinkerglass**, collega gli occhiali e aspetta che finiscano di avviarsi. Su Windows, fai clic su **Connetti** in
+LiveView o su **Trasmetti** in VTX. Su Android, attiva **OTG Wired Connection** sugli occhiali, in Settings > About, e apri
+**LiveView** o **VTX**. Screen Cast e PC Display si aprono da soli, e non c'è nessuna rete da configurare.
 
-**Senza Tinkerglass**, o su Android:
+**Senza Tinkerglass**:
 
 1. Collega il cavo e, sugli occhiali, attiva **OTG Wired Connection**, in Settings > About.
 2. Su Windows, la prima volta, fai clic su **Configura la rete** e conferma la richiesta dei diritti di amministratore.
@@ -149,7 +150,7 @@ LiveView o su **Trasmetti** in VTX. Screen Cast e PC Display si aprono da soli, 
    Recording**, in Settings > Camera > Advanced Camera Settings. Poi, su Windows, scegli **DJI (rete USB)** come sorgente e
    fai clic su **Connetti**. Su Android, apri **LiveView**.
 4. Per VTX, apri **More > PC Sim** sugli occhiali, con VisorSim chiuso sul PC. Poi, su Windows, scegli **Visor** come
-   destinazione e fai clic su **Trasmetti**. Su Android, apri **PCSim VTX**, il nome che VTX ha ancora lì.
+   destinazione e fai clic su **Trasmetti**. Su Android, apri **VTX** e imposta **Destinazione** su **Visor (PC Sim)**.
 
 **Per il DVR**, trascina i file dalla scheda di memoria nella finestra e fai clic su **Converti**. Gli originali non vengono
 modificati.

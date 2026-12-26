@@ -21,12 +21,12 @@
     <string name="waiting_title">Podłącz gogle</string>
     <string name="waiting_working">Wideo otworzy się samo, gdy tylko gogle zostaną wykryte.</string>
     <string name="step_otg">W goglach, w Settings → About, włącz OTG Wired Connection.</string>
-    <string name="step_sharing">Przesuń przycisk 5D do tyłu i włącz Share Liveview to Mobile Device via Wi-Fi. Obraz idzie kablem, ale tylko gdy ta opcja jest włączona.</string>
+    <string name="step_sharing">Z Tinkerglassem Screen Cast otwiera się sam. Bez niego przesuń przycisk 5D do tyłu i włącz Share Liveview to Mobile Device via Wi-Fi: obraz idzie kablem, ale tylko gdy ta opcja jest włączona.</string>
     <string name="step_cable">Zamknij DJI Fly i podłącz gogle do tego urządzenia kablem USB-C do przesyłania danych.</string>
     <string name="connect">Połącz</string>
 
     <string name="busy_title">Trwa nadawanie do gogli</string>
-    <string name="busy_text">Kabel obsługuje tylko jedną funkcję naraz. Aby użyć LiveView, trzeba zatrzymać nadawanie PCSim VTX.</string>
+    <string name="busy_text">Kabel obsługuje tylko jedną funkcję naraz. Aby użyć LiveView, trzeba zatrzymać nadawanie VTX.</string>
     <string name="busy_button">Zatrzymaj i otwórz LiveView</string>
 
     <string name="permission_title">Zezwól na dostęp do gogli</string>
@@ -40,6 +40,7 @@
     <string name="no_answer_working">Aplikacja wciąż próbuje.</string>
     <string name="step_replug">Odłącz kabel i podłącz go ponownie.</string>
     <string name="step_close_fly">Zamknij aplikację DJI Fly, jeśli jest otwarta.</string>
+    <string name="step_close_page">Zamknij stronę Tinkerglassa w przeglądarce tego urządzenia, jeśli jest otwarta.</string>
     <string name="step_restart">Jeśli to nie pomoże, wyłącz i włącz gogle.</string>
 
     <string name="no_video_title">Gogle połączone, ale bez wideo</string>
@@ -54,6 +55,9 @@
     <string name="failed_title">Brak połączenia z goglami</string>
     <string name="failed_working">Aplikacja wciąż próbuje.</string>
     <string name="accessory_failed">Wideo nie dotarło. Włącz w goglach OTG Wired Connection i podłącz kabel ponownie.</string>
+    <string name="screencast_opening">Otwieranie Screen Cast w goglach</string>
+    <string name="screencast_closed">Screen Cast został zamknięty w goglach</string>
+    <string name="without_tinkerglass">Próba użycia LiveView samych gogli, bez Tinkerglassa: %1$s</string>
 
     <string name="live">Na żywo</string>
     <string name="status">Na żywo · %1$d kl./s</string>
@@ -83,17 +87,20 @@
     <string name="open_recording">Obejrzyj film</string>
     <string name="no_player">Żadna aplikacja na tym urządzeniu nie potrafi otworzyć filmu. Znajdziesz go w folderze Movies → Goggles Utils.</string>
 
-    <!-- PCSim VTX, off -->
+    <!-- VTX, off -->
     <string name="pcsim_step_cable">Podłącz gogle do tego urządzenia kablem USB-C do przesyłania danych.</string>
     <string name="pcsim_step_otg">Po podłączeniu kabla włącz w goglach OTG Wired Connection, w Settings → About.</string>
     <string name="pcsim_step_menu">W goglach otwórz More → PC Sim.</string>
+    <string name="pcdisplay_step">Poczekaj, aż w goglach uruchomi się Tinkerglass. PC Display otworzy się sam.</string>
+    <string name="destination_now">Cel: %1$s</string>
+    <string name="destination_title">Co jest w goglach?</string>
     <string name="transmit_screen">Nadawaj ekran</string>
     <string name="transmit_touchpad">Nadawaj z czarnym ekranem jako touchpadem</string>
     <string name="transmit_touchpad_hint">Ten ekran gaśnie, a dotykając go, przesuwasz kursor w goglach. Dotknięcie trzema palcami naraz kończy ten tryb.</string>
     <string name="transmit_test">Nadawaj film testowy</string>
     <string name="transmit_test_hint">Nagrany film, który pozwala sprawdzić, czy problem leży w kablu, czy w przechwytywaniu ekranu.</string>
 
-    <!-- PCSim VTX, on -->
+    <!-- VTX, on -->
     <string name="transmitting_title">Nadawanie do gogli</string>
     <string name="back_to_touchpad">Wróć do touchpada</string>
     <string name="stop_transmitting">Zatrzymaj nadawanie</string>
@@ -132,8 +139,9 @@
     <!-- What the transmission is doing -->
     <string name="state_opening_network">Otwieranie sieci gogli przez kabel</string>
     <string name="state_calling_pcsim">Łączenie z PC Sim</string>
+    <string name="state_calling_pcdisplay">Otwieranie PC Display w goglach</string>
     <string name="state_usb_permission">Oczekiwanie na zgodę na USB</string>
-    <string name="state_usb_host">Gogle są hostem USB: przy podłączonym kablu włącz w nich OTG Wired Connection, w Settings > About, a potem otwórz More > PC Sim</string>
+    <string name="state_usb_host">Gogle są hostem USB: przy podłączonym kablu włącz w nich OTG Wired Connection, w Settings > About</string>
     <string name="state_no_goggles">Brak gogli na USB</string>
     <string name="state_no_goggles_others">Brak gogli na USB, jest tylko %1$s</string>
     <string name="cable_failed">Kabel: %1$s</string>
@@ -153,6 +161,8 @@
     <string name="cable_no_bulk">brakuje jednego z punktów końcowych bulk RNDIS</string>
     <string name="cable_not_opened">Android nie otworzył połączenia USB z goglami</string>
     <string name="cable_taken">inna aplikacja używa gogli: zamknij DJI Fly i podobne aplikacje</string>
+    <string name="link_taken">inna aplikacja używa gogli: zamknij stronę Tinkerglassa w przeglądarce</string>
+    <string name="link_no_bulk">brakuje jednego z punktów końcowych bulk łącza Tinkerglassa</string>
     <string name="rndis_not_started">RNDIS się nie uruchomił</string>
     <string name="rndis_no_address">RNDIS nie podał adresu</string>
     <string name="rndis_no_reception">RNDIS nie włączył odbioru</string>
@@ -172,10 +182,37 @@
     <string name="opengl_drawing">OpenGL odrzucił rysowanie: %1$s</string>
     <string name="opengl_failed">błąd %1$s: 0x%2$x</string>
 
+    <!-- The reasons from Tinkerglass, from PC Display and from Screen Cast: they show up alone, or inside
+         without_tinkerglass. In link_protocol, %1$s and %4$s are names of programs. -->
+    <string name="link_missing">Gogle są na USB, ale Tinkerglassa nie widać. Czy już się uruchomił? Aby użyć Visora, zatrzymaj nadawanie i zmień cel.</string>
+    <string name="link_silent">Tinkerglass nie odpowiedział. Czy działa w goglach?</string>
+    <string name="link_protocol">%1$s w goglach używa protokołu %2$d, a ta aplikacja używa %3$d. Zaktualizuj %4$s.</string>
+    <string name="link_no_mod">W goglach brakuje aplikacji %1$s. Zainstaluj ją ze strony Tinkerglassa.</string>
+    <string name="link_starting">Tinkerglass jeszcze się uruchamia w goglach.</string>
+    <string name="link_not_opened">%1$s nie otworzył się w goglach: %2$s</string>
+    <string name="link_stopped">Tinkerglass przestał odpowiadać.</string>
+    <string name="link_closed">Tinkerglass zamknął połączenie: %1$s</string>
+    <string name="goggles_stopped">Gogle przestały odpowiadać.</string>
+    <string name="mod_not_introduced">%1$s otworzył się w goglach, ale nie odpowiedział.</string>
+    <string name="mod_outside_protocol">%1$s odpowiedział niezgodnie z protokołem.</string>
+    <string name="screencast_stopped">Screen Cast zatrzymał się w goglach: %1$s</string>
+    <string name="pcdisplay_closed">PC Display został zamknięty w goglach i nadawanie zostało przerwane.</string>
+    <string name="pcdisplay_size">PC Display żąda obrazów %1$d × %2$d, a ta aplikacja wysyła tylko %3$d × %4$d.</string>
+    <string name="pcdisplay_not_confirmed">PC Display nie potwierdził wideo.</string>
+    <string name="pcdisplay_refused">PC Display odrzucił wideo (stan %1$d).</string>
+
     <!-- The transmission measurements -->
     <string name="stats_second">%1$d kl./s, %2$.1f Mb/s, najdłuższy odstęp %3$.0f ms, największa klatka %4$d KB</string>
     <string name="stats_images">%1$.0f nowych klatek/s, %2$.0f ms od ekranu do H.264, najgorzej %3$.0f ms</string>
     <string name="stats_still">ekran bez zmian</string>
+    <string name="goggles_second">W goglach: %1$.1f kl./s, dekodowanie %2$.1f ms, %3$.1f ms od wysłania do ekranu, najgorzej %4$.1f ms</string>
+    <string name="goggles_nothing">W goglach: żadnej klatki na ekranie</string>
+    <plurals name="goggles_lost">
+        <item quantity="one">utracono %1$d klatkę</item>
+        <item quantity="few">utracono %1$d klatki</item>
+        <item quantity="many">utracono %1$d klatek</item>
+        <item quantity="other">utracono %1$d klatki</item>
+    </plurals>
     <plurals name="stats_stretch">
         <item quantity="one">%1$s bez przerwy, %2$d klatka, średnio %3$.2f, najgorsza sekunda %4$s; %5$s z rzędu przy %6$d kl./s</item>
         <item quantity="few">%1$s bez przerwy, %2$d klatki, średnio %3$.2f, najgorsza sekunda %4$s; %5$s z rzędu przy %6$d kl./s</item>

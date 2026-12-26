@@ -14,10 +14,10 @@ import java.util.Locale
  * centers it, upright or on its side. The capture lasts as long as the source, because each Android permission is
  * good for only one; the encoder belongs to each connection.
  *
- * Drawing, encoding and sending are on the same thread, the one that creates the source: with TCP stuck, it stops
+ * Drawing, encoding and sending are on the same thread, the one that creates the source: with the cable stuck, it stops
  * drawing, and the image that goes out afterwards is the current one, and not the one from the queue.
  */
-class LiveScreen(projecao: MediaProjection, private val fps: Int, tocavel: Boolean) : FrameSource {
+class LiveScreen(projecao: MediaProjection, private val fps: Int, tocavel: Boolean, private val destino: Destination) : FrameSource {
     private val pintor = FramePainter(PcSim.LARGURA, PcSim.ALTURA)
     private val espelho: VirtualDisplay? = projecao.createVirtualDisplay(
         "goggles-utils", PcSim.LARGURA, PcSim.ALTURA, DENSIDADE,
@@ -39,7 +39,7 @@ class LiveScreen(projecao: MediaProjection, private val fps: Int, tocavel: Boole
     }
 
     private inner class AoVivo : Fluxo {
-        private val codificador = ScreenEncoder(PcSim.LARGURA, PcSim.ALTURA, fps, BITS_POR_SEGUNDO)
+        private val codificador = ScreenEncoder(PcSim.LARGURA, PcSim.ALTURA, fps, BITS_POR_SEGUNDO, destino)
         private val compasso = Compasso(fps)
         private val noCodificador = ArrayDeque<Entrada>()
         private var ultimaSaidaNs = System.nanoTime()

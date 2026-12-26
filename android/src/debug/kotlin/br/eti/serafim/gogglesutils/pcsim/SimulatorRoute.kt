@@ -5,6 +5,8 @@ import br.eti.serafim.gogglesutils.R
 import br.eti.serafim.gogglesutils.UiText
 import br.eti.serafim.gogglesutils.cable.CablePipe
 import br.eti.serafim.gogglesutils.cable.CaboCaiu
+import br.eti.serafim.gogglesutils.tinkerglass.LinkPipe
+import br.eti.serafim.gogglesutils.tinkerglass.TcpLinkPipe
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.net.InetSocketAddress
@@ -15,13 +17,16 @@ import kotlin.concurrent.thread
 
 /**
  * Debug only: with the extra `fake_goggles` (`host:port`), the cable is a TCP connection to
- * `testing/fake_goggles.py`, which plays the part of the goggles from RNDIS down.
+ * `testing/fake_goggles.py`, which plays the part of the goggles from RNDIS down. With `fake_tinkerglass`, the
+ * Tinkerglass link is one to `testing/fake_tinkerglass.py`.
  */
 object SimulatorRoute {
     fun ler(intent: Intent?): (() -> CablePipe)? {
         val destino = intent?.getStringExtra("fake_goggles") ?: return null
         return { CaboTcp(destino.substringBefore(':'), destino.substringAfter(':').toInt()) }
     }
+
+    fun link(intent: Intent?): (() -> LinkPipe)? = intent?.getStringExtra("fake_tinkerglass")?.let { { TcpLinkPipe(it) } }
 }
 
 /** Each message goes with a type byte, 0 for control and 1 for bulk, and its size in big-endian. */

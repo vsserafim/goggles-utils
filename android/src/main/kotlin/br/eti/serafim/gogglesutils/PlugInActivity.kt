@@ -39,7 +39,7 @@ class PlugInActivity : Activity() {
         val como = if (intent.action == UsbManager.ACTION_USB_ACCESSORY_ATTACHED) "as the USB host" else "on USB"
         // TransmissionService finds the goggles by itself, and the permission request that is on the screen must not
         // vanish.
-        if (TransmissionService.rodando || PcSimActivity.pedindo) return aplicativo.log.line("The goggles showed up $como, with PCSim VTX running.")
+        if (TransmissionService.rodando || PcSimActivity.pedindo) return aplicativo.log.line("The goggles showed up $como, with VTX running.")
         val tela = Funcao.ultima(this)?.tela ?: HomeActivity::class.java
         aplicativo.log.line("The goggles showed up $como: opening ${tela.simpleName}.")
         // With LiveView already on the screen, this is how it learns that the permission came.

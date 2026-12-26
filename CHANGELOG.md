@@ -11,6 +11,9 @@ for Windows, came before this repository, and their installers are not here.
   command line and on Android. On Windows, it follows the language of the system, and the box at the top right corner or
   `--lang` changes it.
 - The commands and options of the command line, and the options of the app, have English names. The Portuguese ones still work.
+- Android: **VTX**, the new name of PCSim VTX there too, sends to **Tinkerglass**, through its PC Display mod, or to **Visor**,
+  through PC Sim, and **LiveView** comes from Tinkerglass, through its Screen Cast mod, or from DJI. Tested only with simulated
+  goggles so far.
 - **Licenses**, in Diagnostics on Windows and on the start screen on Android.
 - Documentation in English, with pictures and the versions tested, a guide for contributors and automatic builds.
 

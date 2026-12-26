@@ -28,7 +28,7 @@ class HomeActivity : Activity() {
             addView(LadoALado(
                 context,
                 cartao(R.string.liveview, R.string.start_liveview, Funcao.LIVEVIEW),
-                cartao(R.string.pcsim_vtx, R.string.start_pcsim, Funcao.PC_SIM, transmitindo),
+                cartao(R.string.vtx, R.string.start_pcsim, Funcao.PC_SIM, transmitindo),
                 acima = 14,
             ), abaixo(20))
             addView(texto(15f).apply {

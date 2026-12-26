@@ -18,6 +18,9 @@ object PcSimLog {
     @Volatile var segundo: UiText? = null
     @Volatile var trecho: UiText? = null
 
+    /** What the goggles did with the video in the last second; null for those that do not tell. */
+    @Volatile var nosOculos: UiText? = null
+
     /** Why the transmission did not start, or stopped without anyone asking; null if there is nothing to say. */
     @Volatile var aviso: UiText? = null
 
@@ -26,7 +29,7 @@ object PcSimLog {
     }
 
     /** Only in the diagnostics, and in English. */
-    fun anotar(texto: String) = diagnostico("PCSim VTX: $texto")
+    fun anotar(texto: String) = diagnostico("VTX: $texto")
 
     /** Logs and shows the reason ([motivo]) why the transmission is not on. */
     fun avisar(motivo: UiText) {

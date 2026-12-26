@@ -13,14 +13,16 @@ import java.io.Closeable
 import java.io.IOException
 
 /**
- * The H.264 encoder of the device, with the settings of the Windows transmitter: CBR, no B-frames, High profile and
- * limited-range BT.601. Every failure of it comes out as [IOException].
+ * The H.264 encoder of the device, with the settings of the Windows transmitter: CBR, no B-frames, High profile,
+ * limited range and the colors of the [destino], BT.709 for PC Display and BT.601 for PC Sim. Every failure of it comes
+ * out as [IOException].
  *
- * Only the first frame is an IDR, and here it differs from Windows: TCP loses nothing, each connection opens an
- * encoder, and one IDR per second, much larger than the other frames, would hold up the sending. Instead, a part of
- * each frame is refreshed by itself, and the whole image, every second.
+ * PC Display gets an IDR per second, as from Windows, because it may lose a frame. For PC Sim, only the first frame is
+ * an IDR, and there it differs from Windows: TCP loses nothing, each connection opens an encoder, and one IDR per
+ * second, much larger than the other frames, would hold up the sending. Instead, a part of each frame is refreshed by
+ * itself, and the whole image, every second.
  */
-class ScreenEncoder(largura: Int, altura: Int, fps: Int, bitsPorSegundo: Int) : Closeable {
+class ScreenEncoder(largura: Int, altura: Int, fps: Int, bitsPorSegundo: Int, destino: Destination) : Closeable {
     /** A finished frame and the time it went in with, in microseconds. */
     class Quadro(val bytes: ByteArray, val horaUs: Long)
 
@@ -42,12 +44,17 @@ class ScreenEncoder(largura: Int, altura: Int, fps: Int, bitsPorSegundo: Int) : 
             setInteger(MediaFormat.KEY_COLOR_FORMAT, COLOR_FormatSurface)
             setInteger(MediaFormat.KEY_BIT_RATE, bitsPorSegundo)
             setInteger(MediaFormat.KEY_FRAME_RATE, fps)
-            // One hour, and not -1, which is Android's "never": with it, the emulator's encoder puts one in every 30
-            // frames.
-            setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 3600)
-            setInteger(MediaFormat.KEY_INTRA_REFRESH_PERIOD, fps)
+            if (destino == Destination.TINKERGLASS) {
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
+                setInteger(MediaFormat.KEY_COLOR_STANDARD, MediaFormat.COLOR_STANDARD_BT709)
+            } else {
+                // One hour, and not -1, which is Android's "never": with it, the emulator's encoder puts one in every
+                // 30 frames.
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 3600)
+                setInteger(MediaFormat.KEY_INTRA_REFRESH_PERIOD, fps)
+                setInteger(MediaFormat.KEY_COLOR_STANDARD, MediaFormat.COLOR_STANDARD_BT601_PAL)
+            }
             setInteger(MediaFormat.KEY_MAX_B_FRAMES, 0)
-            setInteger(MediaFormat.KEY_COLOR_STANDARD, MediaFormat.COLOR_STANDARD_BT601_PAL)
             setInteger(MediaFormat.KEY_COLOR_RANGE, MediaFormat.COLOR_RANGE_LIMITED)
             setInteger(MediaFormat.KEY_COLOR_TRANSFER, MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
         }

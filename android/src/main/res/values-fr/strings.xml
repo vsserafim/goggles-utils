@@ -21,12 +21,12 @@
     <string name="waiting_title">Branchez le casque</string>
     <string name="waiting_working">La vidéo s\'ouvre toute seule dès que le casque apparaît sur le câble.</string>
     <string name="step_otg">Sur le casque, dans Settings → About, activez OTG Wired Connection.</string>
-    <string name="step_sharing">Tirez le bouton 5D vers l\'arrière et activez Share Liveview to Mobile Device via Wi-Fi. L\'image passe par le câble, mais seulement si cette option est activée.</string>
+    <string name="step_sharing">Avec Tinkerglass, Screen Cast s\'ouvre tout seul. Sans lui, tirez le bouton 5D vers l\'arrière et activez Share Liveview to Mobile Device via Wi-Fi : l\'image passe par le câble, mais seulement si cette option est activée.</string>
     <string name="step_cable">Fermez DJI Fly et branchez le casque à cet appareil avec un câble USB-C de données.</string>
     <string name="connect">Connecter</string>
 
     <string name="busy_title">Vous transmettez vers le casque</string>
-    <string name="busy_text">Le câble ne sert qu\'à une fonction à la fois. Pour utiliser le LiveView, il faut arrêter la transmission de PCSim VTX.</string>
+    <string name="busy_text">Le câble ne sert qu\'à une fonction à la fois. Pour utiliser le LiveView, il faut arrêter la transmission de VTX.</string>
     <string name="busy_button">Arrêter et ouvrir le LiveView</string>
 
     <string name="permission_title">Autorisez l\'accès au casque</string>
@@ -40,6 +40,7 @@
     <string name="no_answer_working">L\'application continue d\'essayer.</string>
     <string name="step_replug">Débranchez puis rebranchez le câble.</string>
     <string name="step_close_fly">Fermez DJI Fly, s\'il est ouvert.</string>
+    <string name="step_close_page">Fermez la page de Tinkerglass dans le navigateur de cet appareil, si elle est ouverte.</string>
     <string name="step_restart">Si rien ne change, éteignez puis rallumez le casque.</string>
 
     <string name="no_video_title">Casque connecté, mais pas de vidéo</string>
@@ -54,6 +55,9 @@
     <string name="failed_title">Pas de connexion au casque</string>
     <string name="failed_working">L\'application continue d\'essayer.</string>
     <string name="accessory_failed">La vidéo n\'est pas arrivée. Activez OTG Wired Connection sur le casque, puis rebranchez le câble.</string>
+    <string name="screencast_opening">Ouverture de Screen Cast sur le casque</string>
+    <string name="screencast_closed">Screen Cast a été fermé sur le casque</string>
+    <string name="without_tinkerglass">Essai du LiveView du casque lui-même, sans Tinkerglass : %1$s</string>
 
     <string name="live">En direct</string>
     <string name="status">En direct · %1$d ips</string>
@@ -79,17 +83,20 @@
     <string name="open_recording">Voir la vidéo</string>
     <string name="no_player">Aucune application de cet appareil n\'a pu ouvrir la vidéo. Elle est dans Movies → Goggles Utils.</string>
 
-    <!-- PCSim VTX, off -->
+    <!-- VTX, off -->
     <string name="pcsim_step_cable">Branchez le casque à cet appareil avec un câble USB-C de données.</string>
     <string name="pcsim_step_otg">Une fois le câble branché, activez OTG Wired Connection sur le casque, dans Settings → About.</string>
     <string name="pcsim_step_menu">Sur le casque, ouvrez More → PC Sim.</string>
+    <string name="pcdisplay_step">Sur le casque, attendez que Tinkerglass démarre. PC Display s\'ouvre tout seul.</string>
+    <string name="destination_now">Destination : %1$s</string>
+    <string name="destination_title">Qu\'y a-t-il sur le casque ?</string>
     <string name="transmit_screen">Transmettre l\'écran</string>
     <string name="transmit_touchpad">Transmettre en mode pavé tactile, écran noir</string>
     <string name="transmit_touchpad_hint">Cet écran devient noir, et le toucher déplace un curseur dans le casque. Trois doigts à la fois pour quitter.</string>
     <string name="transmit_test">Transmettre la vidéo de test</string>
     <string name="transmit_test_hint">Une vidéo enregistrée, pour savoir si un problème vient du câble ou de la capture de l\'écran.</string>
 
-    <!-- PCSim VTX, on -->
+    <!-- VTX, on -->
     <string name="transmitting_title">Transmission au casque</string>
     <string name="back_to_touchpad">Revenir au pavé tactile</string>
     <string name="stop_transmitting">Arrêter la transmission</string>
@@ -128,8 +135,9 @@
     <!-- What the transmission is doing -->
     <string name="state_opening_network">Ouverture du réseau du casque par le câble</string>
     <string name="state_calling_pcsim">Appel de PC Sim</string>
+    <string name="state_calling_pcdisplay">Ouverture de PC Display sur le casque</string>
     <string name="state_usb_permission">En attente de l\'autorisation USB</string>
-    <string name="state_usb_host">Le casque est l\'hôte USB : une fois le câble branché, activez-y OTG Wired Connection, dans Settings > About, puis ouvrez More > PC Sim</string>
+    <string name="state_usb_host">Le casque est l\'hôte USB : une fois le câble branché, activez-y OTG Wired Connection, dans Settings > About</string>
     <string name="state_no_goggles">Pas de casque en USB</string>
     <string name="state_no_goggles_others">Pas de casque en USB, seulement %1$s</string>
     <string name="cable_failed">Câble : %1$s</string>
@@ -149,6 +157,8 @@
     <string name="cable_no_bulk">il manque un des endpoints bulk de RNDIS</string>
     <string name="cable_not_opened">Android n\'a pas ouvert le casque en USB</string>
     <string name="cable_taken">une autre application utilise le casque : fermez DJI Fly et les applications du même genre</string>
+    <string name="link_taken">une autre application utilise le casque : fermez la page de Tinkerglass dans le navigateur</string>
+    <string name="link_no_bulk">il manque un des endpoints bulk de la liaison de Tinkerglass</string>
     <string name="rndis_not_started">RNDIS n\'a pas démarré</string>
     <string name="rndis_no_address">RNDIS n\'a pas donné l\'adresse</string>
     <string name="rndis_no_reception">RNDIS n\'a pas activé la réception</string>
@@ -168,10 +178,35 @@
     <string name="opengl_drawing">OpenGL a refusé le dessin : %1$s</string>
     <string name="opengl_failed">%1$s a échoué : 0x%2$x</string>
 
+    <!-- The reasons from Tinkerglass, from PC Display and from Screen Cast: they show up alone, or inside
+         without_tinkerglass. In link_protocol, %1$s and %4$s are names of programs. -->
+    <string name="link_missing">Le casque est en USB, mais pas Tinkerglass. A-t-il fini de démarrer ? Pour Visor, arrêtez et changez la destination.</string>
+    <string name="link_silent">Tinkerglass n\'a pas répondu. Est-il lancé sur le casque ?</string>
+    <string name="link_protocol">%1$s, sur le casque, utilise le protocole %2$d, et cette application le %3$d. Mettez à jour %4$s.</string>
+    <string name="link_no_mod">Le casque n\'a pas %1$s. Installez-le depuis la page de Tinkerglass.</string>
+    <string name="link_starting">Tinkerglass n\'a pas fini de démarrer sur le casque.</string>
+    <string name="link_not_opened">%1$s ne s\'est pas ouvert sur le casque : %2$s</string>
+    <string name="link_stopped">Tinkerglass ne répond plus.</string>
+    <string name="link_closed">Tinkerglass a fermé la connexion : %1$s</string>
+    <string name="goggles_stopped">Le casque ne répond plus.</string>
+    <string name="mod_not_introduced">%1$s s\'est ouvert sur le casque, mais n\'a pas répondu.</string>
+    <string name="mod_outside_protocol">%1$s a répondu hors protocole.</string>
+    <string name="screencast_stopped">Screen Cast s\'est arrêté sur le casque : %1$s</string>
+    <string name="pcdisplay_closed">PC Display a été fermé sur le casque, et la transmission s\'est arrêtée.</string>
+    <string name="pcdisplay_size">PC Display demande des images de %1$d × %2$d, et cette application n\'envoie que du %3$d × %4$d.</string>
+    <string name="pcdisplay_not_confirmed">PC Display n\'a pas confirmé la vidéo.</string>
+    <string name="pcdisplay_refused">PC Display a refusé la vidéo (état %1$d).</string>
+
     <!-- The transmission measurements -->
     <string name="stats_second">%1$d ips, %2$.1f Mb/s, intervalle max. %3$.0f ms, image max. %4$d Ko</string>
     <string name="stats_images">%1$.0f nouvelles images/s, %2$.0f ms de l\'écran au H.264, au pire %3$.0f ms</string>
     <string name="stats_still">écran fixe</string>
+    <string name="goggles_second">Sur le casque : %1$.1f ips, décodées en %2$.1f ms, %3$.1f ms de l\'envoi à l\'écran, au pire %4$.1f ms</string>
+    <string name="goggles_nothing">Sur le casque : aucune image à l\'écran</string>
+    <plurals name="goggles_lost">
+        <item quantity="one">%1$d image perdue</item>
+        <item quantity="other">%1$d images perdues</item>
+    </plurals>
     <plurals name="stats_stretch">
         <item quantity="one">%1$s sans coupure, %2$d image, moyenne %3$.2f, pire seconde %4$s ; %5$s d\'affilée à %6$d ips</item>
         <item quantity="other">%1$s sans coupure, %2$d images, moyenne %3$.2f, pire seconde %4$s ; %5$s d\'affilée à %6$d ips</item>

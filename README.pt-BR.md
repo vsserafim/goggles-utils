@@ -62,7 +62,7 @@ O **Goggles Utils** é um aplicativo gratuito e de código aberto que liga os DJ
 |---|---|
 | <img src="docs/images/liveview.jpg" alt="LiveView"> | <img src="docs/images/dvr.png" alt="DVR"> |
 
-<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="PCSim VTX"></p>
+<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="VTX, Android"></p>
 
 ## Versões testadas
 
@@ -134,10 +134,11 @@ Este programa usa código do [FFmpeg](https://ffmpeg.org), sob a licença
 
 ## Primeiros passos
 
-**Com o Tinkerglass**, no Windows, ligue os óculos no cabo, espere eles terminarem de iniciar e clique em **Conectar**, no
-LiveView, ou em **Transmitir**, no VTX. O Screen Cast e o PC Display abrem sozinhos, e não há rede para configurar.
+**Com o Tinkerglass**, ligue os óculos no cabo e espere eles terminarem de iniciar. No Windows, clique em **Conectar**, no
+LiveView, ou em **Transmitir**, no VTX. No Android, ative **OTG Wired Connection** nos óculos, em Settings > About, e abra o
+**LiveView** ou o **VTX**. O Screen Cast e o PC Display abrem sozinhos, e não há rede para configurar.
 
-**Sem o Tinkerglass**, ou no Android:
+**Sem o Tinkerglass**:
 
 1. Ligue o cabo e, nos óculos, ative **OTG Wired Connection**, em Settings > About (em português, Conexão com fio OTG ao
    computador, em Configurações > Sobre).
@@ -147,7 +148,7 @@ LiveView, ou em **Transmitir**, no VTX. O Screen Cast e o PC Display abrem sozin
    Advanced Camera Settings. Então, no Windows, escolha a fonte **DJI (rede USB)** e clique em **Conectar**. No Android, abra o
    **LiveView**.
 4. Para o VTX, abra **More > PC Sim** nos óculos, com o VisorSim fechado no PC. Então, no Windows, escolha o destino **Visor** e
-   clique em **Transmitir**. No Android, abra o **PCSim VTX**, o nome que o VTX ainda tem lá.
+   clique em **Transmitir**. No Android, abra o **VTX** e troque o **Destino** para **Visor (PC Sim)**.
 
 **Para o DVR**, arraste os arquivos do cartão de memória para a janela e clique em **Converter**. Os originais não mudam.
 

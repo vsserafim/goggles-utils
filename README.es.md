@@ -62,7 +62,7 @@
 |---|---|
 | <img src="docs/images/liveview.jpg" alt="LiveView"> | <img src="docs/images/dvr.png" alt="DVR"> |
 
-<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="PCSim VTX"></p>
+<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="VTX, Android"></p>
 
 ## Versiones probadas
 
@@ -137,10 +137,11 @@ a cada versión publicada.
 
 ## Primeros pasos
 
-**Con Tinkerglass**, en Windows, conecta las gafas, espera a que terminen de iniciarse y haz clic en **Conectar**, en
-LiveView, o en **Transmitir**, en VTX. Screen Cast y PC Display se abren solos, y no hay ninguna red que configurar.
+**Con Tinkerglass**, conecta las gafas y espera a que terminen de iniciarse. En Windows, haz clic en **Conectar**, en
+LiveView, o en **Transmitir**, en VTX. En Android, activa **OTG Wired Connection** en las gafas, en Settings > About, y abre
+**LiveView** o **VTX**. Screen Cast y PC Display se abren solos, y no hay ninguna red que configurar.
 
-**Sin Tinkerglass**, o en Android:
+**Sin Tinkerglass**:
 
 1. Conecta el cable y, en las gafas, activa **OTG Wired Connection**, en Settings > About.
 2. En Windows, la primera vez, haz clic en **Configurar red** y acepta la solicitud de permisos de administrador.
@@ -149,7 +150,7 @@ LiveView, o en **Transmitir**, en VTX. Screen Cast y PC Display se abren solos, 
    Recording**, en Settings > Camera > Advanced Camera Settings. Luego, en Windows, elige **DJI (red USB)** como fuente y haz
    clic en **Conectar**. En Android, abre **LiveView**.
 4. Para VTX, abre **More > PC Sim** en las gafas, con VisorSim cerrado en el PC. Luego, en Windows, elige **Visor** como
-   destino y haz clic en **Transmitir**. En Android, abre **PCSim VTX**, el nombre que VTX todavía tiene allí.
+   destino y haz clic en **Transmitir**. En Android, abre **VTX** y cambia **Destino** a **Visor (PC Sim)**.
 
 **Para el DVR**, arrastra los archivos de la tarjeta de memoria a la ventana y haz clic en **Convertir**. Los originales no
 se modifican.

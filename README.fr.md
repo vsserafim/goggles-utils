@@ -62,7 +62,7 @@
 |---|---|
 | <img src="docs/images/liveview.jpg" alt="LiveView"> | <img src="docs/images/dvr.png" alt="DVR"> |
 
-<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="PCSim VTX"></p>
+<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="VTX, Android"></p>
 
 ## Versions testées
 
@@ -140,11 +140,12 @@ FFmpeg accompagne chaque release.
 
 ## Premiers pas
 
-**Avec Tinkerglass**, sous Windows, branchez le casque, attendez qu'il ait fini de démarrer, puis cliquez sur **Connecter**
-dans le LiveView ou sur **Transmettre** dans le VTX. Screen Cast et PC Display s'ouvrent tout seuls, et il n'y a pas de
-réseau à configurer.
+**Avec Tinkerglass**, branchez le casque et attendez qu'il ait fini de démarrer. Sous Windows, cliquez sur **Connecter** dans
+le LiveView ou sur **Transmettre** dans le VTX. Sous Android, activez **OTG Wired Connection** sur le casque, dans Settings >
+About, et ouvrez **LiveView** ou **VTX**. Screen Cast et PC Display s'ouvrent tout seuls, et il n'y a pas de réseau à
+configurer.
 
-**Sans Tinkerglass**, ou sous Android :
+**Sans Tinkerglass** :
 
 1. Branchez le câble et, sur le casque, activez **OTG Wired Connection**, dans Settings > About.
 2. Sous Windows, la première fois, cliquez sur **Configurer le réseau** et acceptez la demande de droits d'administrateur.
@@ -153,8 +154,8 @@ réseau à configurer.
    Sans drone appairé, activez aussi **Camera View Recording**, dans Settings > Camera > Advanced Camera Settings. Ensuite,
    sous Windows, choisissez **DJI (réseau USB)** comme source et cliquez sur **Connecter**. Sous Android, ouvrez **LiveView**.
 4. Pour le VTX, fermez VisorSim sur le PC et ouvrez **More > PC Sim** sur le casque. Ensuite, sous Windows, choisissez
-   **Visor** comme destination et cliquez sur **Transmettre**. Sous Android, ouvrez **PCSim VTX**, le nom que le VTX y porte
-   encore.
+   **Visor** comme destination et cliquez sur **Transmettre**. Sous Android, ouvrez **VTX** et réglez
+   **Destination** sur **Visor (PC Sim)**.
 
 **Pour le DVR**, faites glisser les fichiers de la carte mémoire dans la fenêtre et cliquez sur **Convertir**. Les originaux
 ne sont pas modifiés.

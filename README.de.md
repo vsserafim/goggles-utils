@@ -62,7 +62,7 @@
 |---|---|
 | <img src="docs/images/liveview.jpg" alt="LiveView"> | <img src="docs/images/dvr.png" alt="DVR"> |
 
-<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="PCSim VTX"></p>
+<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="VTX, Android"></p>
 
 ## Getestete Versionen
 
@@ -141,11 +141,12 @@ liegt jedem Release bei.
 
 ## Erste Schritte
 
-**Mit Tinkerglass** unter Windows schließen Sie die Brille an, warten, bis sie fertig gestartet ist, und klicken in LiveView
-auf **Verbinden** oder in VTX auf **Übertragen**. Screen Cast und PC Display öffnen sich von selbst, und ein Netzwerk müssen
-Sie nicht einrichten.
+**Mit Tinkerglass** schließen Sie die Brille an und warten, bis sie fertig gestartet ist. Unter Windows klicken Sie in
+LiveView auf **Verbinden** oder in VTX auf **Übertragen**. Unter Android aktivieren Sie auf der Brille unter Settings > About
+die Option **OTG Wired Connection** und öffnen **LiveView** oder **VTX**. Screen Cast und PC Display öffnen sich von selbst,
+und ein Netzwerk müssen Sie nicht einrichten.
 
-**Ohne Tinkerglass** oder unter Android:
+**Ohne Tinkerglass**:
 
 1. Schließen Sie das Kabel an und aktivieren Sie auf der Brille unter Settings > About die Option **OTG Wired Connection**.
 2. Unter Windows klicken Sie beim ersten Mal auf **Netzwerk einrichten** und bestätigen die Windows-Abfrage nach
@@ -155,8 +156,8 @@ Sie nicht einrichten.
    Sie unter Settings > Camera > Advanced Camera Settings auch **Camera View Recording**. Wählen Sie dann unter Windows als
    Quelle **DJI (USB-Netzwerk)** und klicken Sie auf **Verbinden**. Unter Android öffnen Sie **LiveView**.
 4. Für VTX öffnen Sie auf der Brille **More > PC Sim**; VisorSim muss dabei auf dem PC geschlossen sein. Wählen Sie dann
-   unter Windows als Ziel **Visor** und klicken Sie auf **Übertragen**. Unter Android öffnen Sie **PCSim VTX**, wie VTX dort
-   noch heißt.
+   unter Windows als Ziel **Visor** und klicken Sie auf **Übertragen**. Unter Android öffnen Sie **VTX** und stellen
+   **Ziel** auf **Visor (PC Sim)**.
 
 **Für den DVR** ziehen Sie die Dateien von der Speicherkarte in das Fenster und klicken auf **Konvertieren**. Die Originale
 bleiben unverändert.

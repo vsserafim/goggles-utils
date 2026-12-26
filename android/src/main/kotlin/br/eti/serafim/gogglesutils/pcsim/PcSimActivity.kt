@@ -49,6 +49,8 @@ class PcSimActivity : Activity() {
 
     // With the transmission off.
     private lateinit var desligada: View
+    private lateinit var destino: Button
+    private lateinit var passos: LinearLayout
     private lateinit var cor: Button
 
     // With it on.
@@ -90,16 +92,40 @@ class PcSimActivity : Activity() {
     private fun parteDesligada() = LadoALado(this, preparo(), escolhas(), acima = 24)
 
     private fun preparo() = coluna().apply {
-        // The order matters: without the cable, the goggles do not let OTG be turned on, and without OTG PC Sim does
-        // not reach this device.
-        listOf(R.string.pcsim_step_cable, R.string.pcsim_step_otg, R.string.pcsim_step_menu)
-            .forEachIndexed { i, p -> addView(passo(i + 1, getString(p)), abaixo(10)) }
+        destino = botao(15f, Color.TRANSPARENT, Color.WHITE, contornado = true).apply { setOnClickListener { chooseDestination() } }
+        passos = coluna()
+        addView(destino, abaixo(0))
+        addView(passos, abaixo(6))
+        showDestination()
+    }
+
+    /** The steps are those of what is on the goggles. */
+    private fun showDestination() {
+        val d = PcSimSettings.destination
+        destino.text = getString(R.string.destination_now, d.label)
+        passos.removeAllViews()
+        // The order matters: without the cable, the goggles do not let OTG be turned on, and without OTG nothing on them
+        // reaches this device.
+        val last = if (d == Destination.TINKERGLASS) R.string.pcdisplay_step else R.string.pcsim_step_menu
+        listOf(R.string.pcsim_step_cable, R.string.pcsim_step_otg, last)
+            .forEachIndexed { i, p -> passos.addView(passo(i + 1, getString(p)), abaixo(10)) }
+    }
+
+    private fun chooseDestination() {
+        val all = Destination.entries
+        AlertDialog.Builder(this).setTitle(R.string.destination_title)
+            .setSingleChoiceItems(all.map { it.label }.toTypedArray<CharSequence>(), all.indexOf(PcSimSettings.destination)) { d, i ->
+                PcSimSettings.choose(this, all[i])
+                PcSimLog.aviso = null
+                showDestination()
+                d.dismiss()
+            }.show()
     }
 
     private fun escolhas() = coluna().apply {
         addView(botao(17f, Cor.DESTAQUE, Color.BLACK).apply {
             setText(R.string.transmit_screen)
-            setOnClickListener { querTela = true; querTouchpad = false; pedirVpn() }
+            setOnClickListener { querTela = true; querTouchpad = false; pedirPermissoes() }
         }, abaixo(0))
         if (Touchpad.existe) {
             addView(botao(17f, Color.TRANSPARENT, Color.WHITE, contornado = true).apply {
@@ -112,7 +138,7 @@ class PcSimActivity : Activity() {
         if ("test_video.h264" in assets.list("").orEmpty()) {
             addView(botao(17f, Color.TRANSPARENT, Color.WHITE, contornado = true).apply {
                 setText(R.string.transmit_test)
-                setOnClickListener { querTela = false; querTouchpad = false; pedirVpn() }
+                setOnClickListener { querTela = false; querTouchpad = false; pedirPermissoes() }
             }, abaixo(12))
             addView(explicacao(R.string.transmit_test_hint), abaixo(6))
         }
@@ -172,13 +198,13 @@ class PcSimActivity : Activity() {
     private fun atualizar() {
         val rodando = TransmissionService.rodando
         val transmitindo = rodando && PcSimLog.transmitindo
-        titulo.mudar(getString(if (transmitindo) R.string.transmitting_title else if (rodando) R.string.connecting_title else R.string.pcsim_vtx))
+        titulo.mudar(getString(if (transmitindo) R.string.transmitting_title else if (rodando) R.string.connecting_title else R.string.vtx))
         aviso.mudar(PcSimLog.aviso?.let { traduzir(it) }.orEmpty())
         desligada.visibility = if (rodando) View.GONE else View.VISIBLE
         ligada.visibility = if (rodando) View.VISIBLE else View.GONE
         andando.visibility = if (transmitindo) View.GONE else View.VISIBLE
         PcSimLog.estado?.let { estado.mudar(traduzir(it)) }
-        medidas.mudar(if (transmitindo) listOfNotNull(PcSimLog.segundo, PcSimLog.trecho).joinToString("\n") { traduzir(it) } else "")
+        medidas.mudar(if (transmitindo) listOfNotNull(PcSimLog.segundo, PcSimLog.nosOculos, PcSimLog.trecho).joinToString("\n") { traduzir(it) } else "")
         voltarAoTouchpad.visibility = if (Touchpad.existe && Touchpad.espelho >= 0) View.VISIBLE else View.GONE
         cor.mudar(getString(R.string.cursor_color_now, getString(PcSimSettings.CORES.first { it.rgb == PcSimSettings.corDoCursor }.nome).lowercase()))
         cor.visibility = if (Touchpad.existe) View.VISIBLE else View.GONE
@@ -190,7 +216,7 @@ class PcSimActivity : Activity() {
         if (!Touchpad.permitido(this)) return explicarAcessibilidade()
         querTela = true
         querTouchpad = true
-        pedirVpn()
+        pedirPermissoes()
     }
 
     /** With the transmission already on, goes back to the app that is in the goggles. */
@@ -210,13 +236,14 @@ class PcSimActivity : Activity() {
             .show()
     }
 
-    private fun pedirVpn() {
+    /** Those that are missing, one after the other, and then [ligar]. Only PC Sim needs the VPN. */
+    private fun pedirPermissoes() {
         PcSimLog.aviso = null
-        val pedido = VpnService.prepare(this)
-        if (pedido == null) comVpn() else pedir(pedido, PEDIDO_VPN)
+        val pedido = if (PcSimSettings.destination == Destination.VISOR) VpnService.prepare(this) else null
+        if (pedido == null) pedirTela() else pedir(pedido, PEDIDO_VPN)
     }
 
-    private fun comVpn() {
+    private fun pedirTela() {
         if (!querTela) return ligar(null)
         val m = getSystemService(MediaProjectionManager::class.java)
         // The whole screen: with a single app, leaving it would leave the goggles without an image. With the
@@ -237,7 +264,7 @@ class PcSimActivity : Activity() {
     override fun onActivityResult(pedido: Int, resultado: Int, dados: Intent?) {
         pedindo = false
         when {
-            pedido == PEDIDO_VPN && resultado == RESULT_OK -> comVpn()
+            pedido == PEDIDO_VPN && resultado == RESULT_OK -> pedirTela()
             pedido == PEDIDO_VPN -> PcSimLog.avisar(UiText(R.string.vpn_denied, ingles = "The VPN permission was denied"))
             pedido == PEDIDO_TELA && resultado == RESULT_OK -> ligar(dados)
             pedido == PEDIDO_TELA -> PcSimLog.avisar(UiText(R.string.capture_denied, ingles = "The screen capture was not allowed"))
@@ -249,7 +276,7 @@ class PcSimActivity : Activity() {
         startService(Intent(this, TransmissionService::class.java).putExtras(intent).putExtra(TransmissionService.PERMISSAO_DA_TELA, permissaoDaTela))
     }
 
-    /** For now, the only setting. It takes effect right away, also with the transmission on. */
+    /** It takes effect right away, also with the transmission on. */
     private fun escolherCor() {
         val nomes = PcSimSettings.CORES.map { c ->
             SpannableString("●   ${getString(c.nome)}").apply { setSpan(ForegroundColorSpan(Color.BLACK or c.rgb), 0, 1, 0); setSpan(RelativeSizeSpan(1.8f), 0, 1, 0) }

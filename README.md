@@ -62,7 +62,7 @@
 |---|---|
 | <img src="docs/images/liveview.jpg" alt="LiveView"> | <img src="docs/images/dvr.png" alt="DVR"> |
 
-<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="PCSim VTX"></p>
+<p align="center"><img src="docs/images/android-home.png" width="220" alt="Android"> <img src="docs/images/android-vtx.png" width="220" alt="VTX, Android"></p>
 
 ## Tested versions
 
@@ -133,10 +133,11 @@ This software uses code of [FFmpeg](https://ffmpeg.org), licensed under the
 
 ## First steps
 
-**With Tinkerglass**, on Windows, connect the goggles, wait for them to finish starting, and click **Connect** in LiveView or
-**Transmit** in VTX. Screen Cast and PC Display open by themselves, and there is no network to set up.
+**With Tinkerglass**, connect the goggles and wait for them to finish starting. On Windows, click **Connect** in LiveView or
+**Transmit** in VTX. On Android, turn on **OTG Wired Connection** on the goggles, in Settings > About, and open **LiveView**
+or **VTX**. Screen Cast and PC Display open by themselves, and there is no network to set up.
 
-**Without Tinkerglass**, or on Android:
+**Without Tinkerglass**:
 
 1. Connect the cable and, on the goggles, turn on **OTG Wired Connection**, in Settings > About.
 2. On Windows, the first time, click **Set up the network** and accept the administrator prompt.
@@ -145,7 +146,7 @@ This software uses code of [FFmpeg](https://ffmpeg.org), licensed under the
    Camera > Advanced Camera Settings. Then, on Windows, choose **DJI (USB network)** as the source and click **Connect**. On
    Android, open **LiveView**.
 4. For VTX, open **More > PC Sim** on the goggles, with VisorSim closed on the PC. Then, on Windows, choose **Visor** as the
-   target and click **Transmit**. On Android, open **PCSim VTX**, the name VTX still has there.
+   target and click **Transmit**. On Android, open **VTX** and change **Destination** to **Visor (PC Sim)**.
 
 **For the DVR**, drag the files from the memory card into the window and click **Convert**. The originals are not changed.
 

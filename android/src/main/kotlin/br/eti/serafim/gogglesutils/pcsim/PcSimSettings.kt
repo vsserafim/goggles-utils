@@ -3,6 +3,15 @@ package br.eti.serafim.gogglesutils.pcsim
 import android.content.Context
 import br.eti.serafim.gogglesutils.R
 
+/** Where the video goes: the mod that is on the goggles, with the app that receives the video there. */
+enum class Destination(val label: String) {
+    /** Over the USB link of Tinkerglass. */
+    TINKERGLASS("Tinkerglass (PC Display)"),
+
+    /** Over the network of the goggles. */
+    VISOR("Visor (PC Sim)"),
+}
+
 /** What the user chooses in the settings, kept from one time to the next and in effect right away. */
 object PcSimSettings {
     /** [nome] is the resource of its name. */
@@ -19,8 +28,18 @@ object PcSimSettings {
     @Volatile var corDoCursor = CORES.first().rgb
         private set
 
+    @Volatile var destination = Destination.TINKERGLASS
+        private set
+
     fun ler(c: Context) {
         corDoCursor = guardados(c).getInt(COR_DO_CURSOR, corDoCursor)
+        val kept = guardados(c).getString(DESTINATION, null)
+        destination = Destination.entries.firstOrNull { it.name == kept } ?: Destination.TINKERGLASS
+    }
+
+    fun choose(c: Context, d: Destination) {
+        destination = d
+        guardados(c).edit().putString(DESTINATION, d.name).apply()
     }
 
     fun escolherCorDoCursor(c: Context, rgb: Int) {
@@ -31,4 +50,5 @@ object PcSimSettings {
     private fun guardados(c: Context) = c.getSharedPreferences("ajustes", Context.MODE_PRIVATE)
 
     private const val COR_DO_CURSOR = "cor_do_cursor"
+    private const val DESTINATION = "destination"
 }

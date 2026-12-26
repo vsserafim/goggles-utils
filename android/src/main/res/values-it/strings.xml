@@ -21,12 +21,12 @@
     <string name="waiting_title">Collega gli occhiali</string>
     <string name="waiting_working">Il video si apre da solo quando gli occhiali vengono rilevati sul cavo.</string>
     <string name="step_otg">Sugli occhiali, in Settings → About, attiva OTG Wired Connection.</string>
-    <string name="step_sharing">Spingi indietro il pulsante 5D e attiva Share Liveview to Mobile Device via Wi-Fi. L\'immagine arriva via cavo, ma solo con questa opzione attiva.</string>
+    <string name="step_sharing">Con Tinkerglass, Screen Cast si apre da solo. Senza, spingi indietro il pulsante 5D e attiva Share Liveview to Mobile Device via Wi-Fi: l\'immagine arriva via cavo, ma solo con questa opzione attiva.</string>
     <string name="step_cable">Chiudi DJI Fly e collega gli occhiali a questo dispositivo con un cavo dati USB-C.</string>
     <string name="connect">Connetti</string>
 
     <string name="busy_title">Stai trasmettendo agli occhiali</string>
-    <string name="busy_text">Il cavo serve a una sola funzione alla volta. Per usare LiveView, devi fermare la trasmissione di PCSim VTX.</string>
+    <string name="busy_text">Il cavo serve a una sola funzione alla volta. Per usare LiveView, devi fermare la trasmissione di VTX.</string>
     <string name="busy_button">Ferma e apri LiveView</string>
 
     <string name="permission_title">Consenti l\'accesso agli occhiali</string>
@@ -40,6 +40,7 @@
     <string name="no_answer_working">L\'app continua a provare.</string>
     <string name="step_replug">Scollega e ricollega il cavo.</string>
     <string name="step_close_fly">Chiudi DJI Fly, se è aperto.</string>
+    <string name="step_close_page">Chiudi la pagina di Tinkerglass nel browser di questo dispositivo, se è aperta.</string>
     <string name="step_restart">Se non cambia nulla, spegni e riaccendi gli occhiali.</string>
 
     <string name="no_video_title">Occhiali connessi, ma senza video</string>
@@ -54,6 +55,9 @@
     <string name="failed_title">Nessuna connessione agli occhiali</string>
     <string name="failed_working">L\'app continua a provare.</string>
     <string name="accessory_failed">Il video non è arrivato. Attiva OTG Wired Connection sugli occhiali, e ricollega il cavo.</string>
+    <string name="screencast_opening">Apertura di Screen Cast sugli occhiali</string>
+    <string name="screencast_closed">Screen Cast è stato chiuso sugli occhiali</string>
+    <string name="without_tinkerglass">Provo il LiveView degli occhiali stessi, senza Tinkerglass: %1$s</string>
 
     <string name="live">In diretta</string>
     <string name="status">In diretta · %1$d fps</string>
@@ -79,17 +83,20 @@
     <string name="open_recording">Guarda il video</string>
     <string name="no_player">Nessuna app su questo dispositivo è riuscita ad aprire il video. È in Movies → Goggles Utils.</string>
 
-    <!-- PCSim VTX, off -->
+    <!-- VTX, off -->
     <string name="pcsim_step_cable">Collega gli occhiali a questo dispositivo con un cavo dati USB-C.</string>
     <string name="pcsim_step_otg">Con il cavo collegato, attiva OTG Wired Connection sugli occhiali, in Settings → About.</string>
     <string name="pcsim_step_menu">Sugli occhiali, apri More → PC Sim.</string>
+    <string name="pcdisplay_step">Sugli occhiali, aspetta che Tinkerglass si avvii. PC Display si apre da solo.</string>
+    <string name="destination_now">Destinazione: %1$s</string>
+    <string name="destination_title">Che cosa c\'è sugli occhiali?</string>
     <string name="transmit_screen">Trasmetti lo schermo</string>
     <string name="transmit_touchpad">Trasmetti a schermo nero, come touchpad</string>
     <string name="transmit_touchpad_hint">Questo schermo si oscura, e toccandolo muovi un cursore negli occhiali. Con tre dita insieme si esce.</string>
     <string name="transmit_test">Trasmetti il video di prova</string>
     <string name="transmit_test_hint">Un video registrato, per capire se un problema viene dal cavo o dalla cattura dello schermo.</string>
 
-    <!-- PCSim VTX, on -->
+    <!-- VTX, on -->
     <string name="transmitting_title">Trasmissione agli occhiali in corso</string>
     <string name="back_to_touchpad">Torna al touchpad</string>
     <string name="stop_transmitting">Ferma la trasmissione</string>
@@ -128,8 +135,9 @@
     <!-- What the transmission is doing -->
     <string name="state_opening_network">Apertura della rete degli occhiali via cavo</string>
     <string name="state_calling_pcsim">Chiamata a PC Sim</string>
+    <string name="state_calling_pcdisplay">Apertura di PC Display sugli occhiali</string>
     <string name="state_usb_permission">In attesa dell\'autorizzazione USB</string>
-    <string name="state_usb_host">Gli occhiali sono l\'host USB: con il cavo collegato, attiva OTG Wired Connection sugli occhiali, in Settings > About, poi apri More > PC Sim</string>
+    <string name="state_usb_host">Gli occhiali sono l\'host USB: con il cavo collegato, attiva OTG Wired Connection sugli occhiali, in Settings > About</string>
     <string name="state_no_goggles">Occhiali non trovati via USB</string>
     <string name="state_no_goggles_others">Occhiali non trovati via USB, solo %1$s</string>
     <string name="cable_failed">Cavo: %1$s</string>
@@ -149,6 +157,8 @@
     <string name="cable_no_bulk">manca uno degli endpoint bulk di RNDIS</string>
     <string name="cable_not_opened">Android non ha aperto la connessione USB con gli occhiali</string>
     <string name="cable_taken">un\'altra app sta usando gli occhiali: chiudi DJI Fly e le app simili</string>
+    <string name="link_taken">un\'altra app sta usando gli occhiali: chiudi la pagina di Tinkerglass nel browser</string>
+    <string name="link_no_bulk">manca uno degli endpoint bulk del collegamento di Tinkerglass</string>
     <string name="rndis_not_started">RNDIS non si è avviato</string>
     <string name="rndis_no_address">RNDIS non ha dato l\'indirizzo</string>
     <string name="rndis_no_reception">RNDIS non ha attivato la ricezione</string>
@@ -168,10 +178,35 @@
     <string name="opengl_drawing">OpenGL ha rifiutato il disegno: %1$s</string>
     <string name="opengl_failed">errore in %1$s: 0x%2$x</string>
 
+    <!-- The reasons from Tinkerglass, from PC Display and from Screen Cast: they show up alone, or inside
+         without_tinkerglass. In link_protocol, %1$s and %4$s are names of programs. -->
+    <string name="link_missing">Gli occhiali sono sull\'USB, ma Tinkerglass no. Ha finito di avviarsi? Per Visor, ferma la trasmissione e cambia la destinazione.</string>
+    <string name="link_silent">Tinkerglass non ha risposto. È in esecuzione sugli occhiali?</string>
+    <string name="link_protocol">%1$s sugli occhiali usa il protocollo %2$d, e questa app il %3$d. Aggiorna %4$s.</string>
+    <string name="link_no_mod">Sugli occhiali manca %1$s. Installalo dalla pagina di Tinkerglass.</string>
+    <string name="link_starting">Tinkerglass non ha ancora finito di avviarsi sugli occhiali.</string>
+    <string name="link_not_opened">%1$s non si è aperto sugli occhiali: %2$s</string>
+    <string name="link_stopped">Tinkerglass non risponde più.</string>
+    <string name="link_closed">Tinkerglass ha chiuso la connessione: %1$s</string>
+    <string name="goggles_stopped">Gli occhiali non rispondono più.</string>
+    <string name="mod_not_introduced">%1$s si è aperto sugli occhiali, ma non ha risposto.</string>
+    <string name="mod_outside_protocol">%1$s ha dato una risposta fuori protocollo.</string>
+    <string name="screencast_stopped">Screen Cast si è fermato sugli occhiali: %1$s</string>
+    <string name="pcdisplay_closed">PC Display è stato chiuso sugli occhiali, e la trasmissione si è fermata.</string>
+    <string name="pcdisplay_size">PC Display chiede immagini %1$d × %2$d, e questa app invia solo %3$d × %4$d.</string>
+    <string name="pcdisplay_not_confirmed">PC Display non ha confermato il video.</string>
+    <string name="pcdisplay_refused">PC Display ha rifiutato il video (stato %1$d).</string>
+
     <!-- The transmission measurements -->
     <string name="stats_second">%1$d fps, %2$.1f Mb/s, intervallo massimo %3$.0f ms, frame più grande %4$d KB</string>
     <string name="stats_images">%1$.0f frame nuovi/s, %2$.0f ms dallo schermo all\'H.264, peggiore %3$.0f ms</string>
     <string name="stats_still">schermo fermo</string>
+    <string name="goggles_second">Sugli occhiali: %1$.1f fps, decodificati in %2$.1f ms, %3$.1f ms dall\'invio allo schermo, peggiore %4$.1f ms</string>
+    <string name="goggles_nothing">Sugli occhiali: nessun frame a schermo</string>
+    <plurals name="goggles_lost">
+        <item quantity="one">%1$d frame perso</item>
+        <item quantity="other">%1$d frame persi</item>
+    </plurals>
     <plurals name="stats_stretch">
         <item quantity="one">%1$s senza cadute, %2$d frame, media %3$.2f, secondo peggiore %4$s; %5$s di fila a %6$d fps</item>
         <item quantity="other">%1$s senza cadute, %2$d frame, media %3$.2f, secondo peggiore %4$s; %5$s di fila a %6$d fps</item>

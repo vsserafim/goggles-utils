@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.content.res.Configuration
 import android.graphics.drawable.Icon
+import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
@@ -28,17 +29,29 @@ import br.eti.serafim.gogglesutils.R
 import br.eti.serafim.gogglesutils.UiText
 import br.eti.serafim.gogglesutils.cable.CablePipe
 import br.eti.serafim.gogglesutils.cable.CaboCaiu
-import br.eti.serafim.gogglesutils.cable.UsbCablePipe
 import br.eti.serafim.gogglesutils.cable.NetworkLink
+import br.eti.serafim.gogglesutils.cable.UsbCablePipe
+import br.eti.serafim.gogglesutils.cable.UsbGoggles
+import br.eti.serafim.gogglesutils.cable.UsbLinkPipe
 import br.eti.serafim.gogglesutils.motivo
+import br.eti.serafim.gogglesutils.semInterrupcao
+import br.eti.serafim.gogglesutils.tinkerglass.ClosedOnGoggles
+import br.eti.serafim.gogglesutils.tinkerglass.Link
+import br.eti.serafim.gogglesutils.tinkerglass.LinkDropped
+import br.eti.serafim.gogglesutils.tinkerglass.LinkPipe
+import br.eti.serafim.gogglesutils.tinkerglass.PcDisplay
+import br.eti.serafim.gogglesutils.tinkerglass.Refused
 import java.io.IOException
 import java.util.Locale
 import kotlin.concurrent.thread
 
 /**
- * Connects this device to the goggles and sends the video. The VPN is only the way to put `192.168.60.1` here without
- * root: it carries only `192.168.60.2`, only from this app, and the packets go out through [NetworkLink], over the
- * cable, and not to the internet. The VPN stays up between a drop of the cable and its return.
+ * Connects this device to the goggles and sends the video, to one of the two [Destination]s.
+ *
+ * Tinkerglass has a link of its own on USB, and nothing else is needed. PC Sim, on Visor, is only on the network of the
+ * goggles, and the VPN is only the way to put `192.168.60.1` here without root: it carries only `192.168.60.2`, only
+ * from this app, and the packets go out through [NetworkLink], over the cable, and not to the internet. The VPN stays
+ * up between a drop of the cable and its return.
  */
 class TransmissionService : VpnService() {
     @Volatile private var ativo = false
@@ -46,7 +59,9 @@ class TransmissionService : VpnService() {
     @Volatile private var caboCaiu = false
     @Volatile private var vpnDePe = false
     private var trabalho: Thread? = null
+    private var destino = Destination.TINKERGLASS
     private var abrirDesvio: (() -> CablePipe)? = null
+    private var abrirDesvioDoLink: (() -> LinkPipe)? = null
     private var projecao: MediaProjection? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -69,9 +84,11 @@ class TransmissionService : VpnService() {
 
     private fun iniciar(intent: Intent?) {
         abrirDesvio = SimulatorRoute.ler(intent)
-        PcSimLog.anotar("transmission on" + if (Touchpad.querido) ", with the touchpad" else "")
-        PcSimLog.aviso = null
+        abrirDesvioDoLink = SimulatorRoute.link(intent)
         PcSimSettings.ler(this)
+        destino = PcSimSettings.destination
+        PcSimLog.anotar("transmission on, to ${destino.label}" + if (Touchpad.querido) ", with the touchpad" else "")
+        PcSimLog.aviso = null
         Touchpad.comecar()
         projecao = intent?.let(::abrirProjecao)
         ativo = true
@@ -133,7 +150,7 @@ class TransmissionService : VpnService() {
     private fun abrirFonte(): FrameSource {
         projecao?.let {
             PcSimLog.anotar("the live screen of the device, $FPS frames per second")
-            return LiveScreen(it, FPS, Touchpad.querido)
+            return LiveScreen(it, FPS, Touchpad.querido, destino)
         }
         val quadros = assets.open("test_video.h264").use { PcSim.cortarQuadros(it.readBytes()) }
         PcSimLog.anotar("test video: ${quadros.size} frames, $FPS per second")
@@ -147,10 +164,62 @@ class TransmissionService : VpnService() {
         val tela = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK, "goggles-utils:screen")
         tela.acquire()
         try {
-            comVpn(fonte)
+            if (destino == Destination.TINKERGLASS) comTinkerglass(fonte) else comVpn(fonte)
         } finally {
             tela.release()
         }
+    }
+
+    private fun comTinkerglass(fonte: FrameSource) {
+        try {
+            while (ativo) ligacaoAoTinkerglass(fonte)
+        } catch (_: InterruptedException) {
+        } catch (e: Refused) {
+            PcSimLog.avisar(e.texto)
+        } catch (e: ClosedOnGoggles) {
+            // Opening it again would be against whoever wears the goggles.
+            PcSimLog.avisar(e.texto)
+        }
+    }
+
+    /** One connection to PC Display, from opening it to its end. It returns to be called again. */
+    private fun ligacaoAoTinkerglass(fonte: FrameSource) {
+        val cano = try {
+            abrirCaboDoLink() ?: return Thread.sleep(ESPERA_CABO_MS)
+        } catch (e: IOException) {
+            return falhouNoCabo(e)
+        }
+        var medidas: TransmissionStats? = null
+        var fluxo: Fluxo? = null
+        try {
+            Link(cano, versao()).use { link ->
+                PcSimLog.estado = UiText(R.string.state_calling_pcdisplay)
+                PcDisplay(link, PcSimLog::anotar).transmit(fonte, FPS, { !ativo }, { m, f -> medidas = m; fluxo = f; aoConectar() }) { s, nosOculos ->
+                    aoSegundo(medidas!!, fluxo!!, s, nosOculos)
+                }
+            }
+        } catch (e: IOException) {
+            desconectou(medidas, fluxo, e)
+            if (e is Refused || e is ClosedOnGoggles) throw e
+            when {
+                !ativo -> Unit
+                e is LinkDropped -> falhou(e.texto)
+                e is CaboCaiu -> falhouNoCabo(e)
+                else -> falhou(UiText(R.string.tinkerglass_failed, motivo(e), ingles = "Tinkerglass: ${e.message}"))
+            }
+        }
+    }
+
+    private fun versao() = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+
+    /** What was going on is over, because of [e]. */
+    private fun desconectou(medidas: TransmissionStats?, fluxo: Fluxo?, e: IOException) {
+        if (medidas != null) {
+            caiuNs = System.nanoTime()
+            PcSimLog.anotar("dropped (${e.message}); " + resumo(medidas, fluxo!!))
+        }
+        PcSimLog.transmitindo = false
+        Touchpad.transmitir(false)
     }
 
     private fun comVpn(fonte: FrameSource) {
@@ -214,13 +283,7 @@ class TransmissionService : VpnService() {
                 aoSegundo(medidas!!, fluxo!!, s)
             }
         } catch (e: IOException) {
-            val m = medidas
-            if (m != null) {
-                caiuNs = System.nanoTime()
-                PcSimLog.anotar("dropped (${e.message}); " + resumo(m, fluxo!!))
-            }
-            PcSimLog.transmitindo = false
-            Touchpad.transmitir(false)
+            desconectou(medidas, fluxo, e)
             if (ativo && !caboCaiu) falhou(UiText(R.string.pcsim_failed, motivo(e), ingles = "PC Sim: ${e.message}"))
         }
     }
@@ -236,13 +299,15 @@ class TransmissionService : VpnService() {
         PcSimLog.estado = null
         PcSimLog.segundo = null
         PcSimLog.trecho = null
+        PcSimLog.nosOculos = null
         PcSimLog.transmitindo = true
-        PcSimLog.anotar("R received, transmitting$volta")
+        PcSimLog.anotar("the goggles are ready, transmitting$volta")
         Touchpad.transmitir(true)
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_DISPLAY)
     }
 
-    private fun aoSegundo(m: TransmissionStats, f: Fluxo, s: TransmissionStats.Segundo) {
+    /** [nosOculos] is what the goggles did with the video, for those that tell. */
+    private fun aoSegundo(m: TransmissionStats, f: Fluxo, s: TransmissionStats.Segundo, nosOculos: UiText? = null) {
         val medidas = arrayOf<Any>(s.quadros, s.mbps, s.maiorIntervaloMs, s.maiorQuadro / 1024)
         val segundo = UiText(
             R.string.stats_second, *medidas,
@@ -250,11 +315,13 @@ class TransmissionService : VpnService() {
         ).mais(f.segundo())
         PcSimLog.segundo = segundo
         PcSimLog.trecho = resumo(m)
-        if (!m.bom(s)) PcSimLog.anotar("bad second at %.0f s: %s".format(Locale.ROOT, m.duracaoS, segundo.ingles))
+        PcSimLog.nosOculos = nosOculos
+        val completo = segundo.ingles + nosOculos?.let { "; ${it.ingles}" }.orEmpty()
+        if (!m.bom(s)) PcSimLog.anotar("bad second at %.0f s: %s".format(Locale.ROOT, m.duracaoS, completo))
         val minuto = m.duracaoS.toInt() / 60
         if (minuto > minutoAnotado) {
             minutoAnotado = minuto
-            PcSimLog.anotar(resumo(m, f))
+            PcSimLog.anotar(resumo(m, f) + nosOculos?.let { "; ${it.ingles}" }.orEmpty())
         }
     }
 
@@ -301,15 +368,29 @@ class TransmissionService : VpnService() {
 
     private fun abrirCabo(): CablePipe? {
         abrirDesvio?.let { return it() }
+        return noUsb { usb, aparelho -> UsbCablePipe.abrir(usb, aparelho, ::anotarDoCabo) }
+    }
+
+    private fun abrirCaboDoLink(): LinkPipe? {
+        abrirDesvioDoLink?.let { return it() }
+        return noUsb { usb, aparelho ->
+            if (UsbLinkPipe.tem(aparelho)) return@noUsb UsbLinkPipe.abrir(usb, aparelho, ::anotarDoCabo)
+            mostrar(UiText(R.string.link_missing, ingles = "The goggles are on USB, without Tinkerglass"))
+            null
+        }
+    }
+
+    /** Hands the goggles to [abrir], if they are on USB and Android has already allowed it; if not, says what is missing. */
+    private fun <T> noUsb(abrir: (UsbManager, UsbDevice) -> T?): T? {
         val usb = getSystemService(UsbManager::class.java)
-        val aparelho = UsbCablePipe.achar(usb)
+        val aparelho = UsbGoggles.achar(usb)
         if (aparelho == null) {
             vistoNs = 0
             doCabo.clear()
-            mostrar(UsbCablePipe.porQueNaoAchou(usb))
+            mostrar(UsbGoggles.porQueNaoAchou(usb))
             return null
         }
-        if (usb.hasPermission(aparelho)) return UsbCablePipe.abrir(usb, aparelho, ::anotarDoCabo)
+        if (usb.hasPermission(aparelho)) return abrir(usb, aparelho)
         PcSimLog.estado = UiText(R.string.state_usb_permission)
         pedirPermissao(usb, aparelho)
         return null
@@ -319,7 +400,7 @@ class TransmissionService : VpnService() {
     private var pedidoA = ""
 
     /** Asks once per plug-in, and only if Android's own request, which opens the app, does not come first. */
-    private fun pedirPermissao(usb: UsbManager, aparelho: android.hardware.usb.UsbDevice) {
+    private fun pedirPermissao(usb: UsbManager, aparelho: UsbDevice) {
         if (vistoNs == 0L) vistoNs = System.nanoTime()
         if (pedidoA == aparelho.deviceName || System.nanoTime() - vistoNs < ESPERA_PERMISSAO_NS) return
         pedidoA = aparelho.deviceName
@@ -399,20 +480,6 @@ class TransmissionService : VpnService() {
 
         fun parar(c: Context) {
             if (rodando) c.startService(Intent(c, TransmissionService::class.java).setAction(PARAR))
-        }
-
-        /** Runs [acao] to the end, keeping for later the interruption that comes in the middle. */
-        private fun semInterrupcao(acao: () -> Unit) {
-            var interrompida = Thread.interrupted()
-            while (true) {
-                try {
-                    acao()
-                    break
-                } catch (_: InterruptedException) {
-                    interrompida = true
-                }
-            }
-            if (interrompida) Thread.currentThread().interrupt()
         }
     }
 }

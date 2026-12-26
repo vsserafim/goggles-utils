@@ -1,4 +1,4 @@
-// The simulated goggles on the USB of the Android emulator, to test the whole app, from UsbCablePipe up.
+// The simulated goggles on the USB of the Android emulator, to test the whole app, from UsbCablePipe and UsbLinkPipe up.
 //
 // Runs inside the emulator, as root, and uses FunctionFS to make the USB device that the goggles show: an RNDIS
 // card. Behind it, it answers ARP, and is the LiveView of port 9003, which sends an H.264, and the PC Sim of 9153,
@@ -8,7 +8,8 @@
 //	usb_goggles [video.h264]     the video, with one AUD per picture, like that of fake_liveview.py generate
 //
 // In the environment: FPS, pictures per second (30), and MIDSTREAM=1, which starts the session where the previous one
-// stopped, and not at the IDR. With "off" in the file share, confirms the session and sends no video.
+// stopped, and not at the IDR. With "off" in the file share, confirms the session and sends no video. With TINKERGLASS,
+// they also have the link of Tinkerglass, which is in link.go.
 package main
 
 import (
@@ -73,8 +74,13 @@ func abrir(nome string) int {
 
 // --- The USB device ------------------------------------------------------------------------
 
-// The two interfaces of the goggles, control and data, at the full and high speeds.
-func descritores() []byte {
+// The two interfaces of the goggles, control and data, at the full and high speeds. With Tinkerglass, there are also
+// the two of its link, which are the same.
+func descritores(comLink bool) []byte {
+	pecas := uint32(5)
+	if comLink {
+		pecas += 6
+	}
 	uma := func(pacote uint16, intervalo byte) []byte {
 		var b bytes.Buffer
 		b.Write([]byte{9, 4, 0, 0, 1, 0xe0, 1, 3, 1})
@@ -82,6 +88,11 @@ func descritores() []byte {
 		b.Write([]byte{9, 4, 1, 0, 2, 0x0a, 0, 0, 1})
 		b.Write([]byte{7, 5, 0x82, 2, byte(pacote), byte(pacote >> 8), 0})
 		b.Write([]byte{7, 5, 0x01, 2, byte(pacote), byte(pacote >> 8), 0})
+		for i := byte(2); comLink && i < 4; i++ {
+			b.Write([]byte{9, 4, i, 0, 2, 0xff, 0x54, 1, 1})
+			b.Write([]byte{7, 5, 0x81 + i, 2, byte(pacote), byte(pacote >> 8), 0})
+			b.Write([]byte{7, 5, i, 2, byte(pacote), byte(pacote >> 8), 0})
+		}
 		return b.Bytes()
 	}
 	full, high := uma(64, 32), uma(512, 9)
@@ -89,8 +100,8 @@ func descritores() []byte {
 	le.PutUint32(c[0:], 3) // FUNCTIONFS_DESCRIPTORS_MAGIC_V2
 	le.PutUint32(c[4:], uint32(len(c)+len(full)+len(high)))
 	le.PutUint32(c[8:], 3) // there are those of full and those of high
-	le.PutUint32(c[12:], 5)
-	le.PutUint32(c[16:], 5)
+	le.PutUint32(c[12:], pecas)
+	le.PutUint32(c[16:], pecas)
 	return append(append(c, full...), high...)
 }
 
@@ -416,6 +427,10 @@ func pcSim(c net.Conn) {
 }
 
 func main() {
+	if len(os.Args) == 3 && os.Args[1] == "carry" {
+		carregar(os.Args[2])
+	}
+	comLink := os.Getenv("TINKERGLASS") != ""
 	tun.Store(-1)
 	sessao.Store(semSessao)
 	if n, err := strconv.Atoi(os.Getenv("FPS")); err == nil && n > 0 {
@@ -425,11 +440,15 @@ func main() {
 		lerVideo(os.Args[1])
 	}
 	ep0 := abrir("ep0")
-	_, err := syscall.Write(ep0, descritores())
+	_, err := syscall.Write(ep0, descritores(comLink))
 	exigir(err)
 	_, err = syscall.Write(ep0, textos())
 	exigir(err)
 	entrada, saida := abrir("ep2"), abrir("ep3")
+	if comLink {
+		go link(1, abrir("ep5"), abrir("ep4"))
+		go link(2, abrir("ep7"), abrir("ep6"))
+	}
 	go rede()
 	go controle(ep0)
 	go aoAparelho(entrada)

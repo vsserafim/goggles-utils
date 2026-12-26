@@ -21,12 +21,12 @@
     <string name="waiting_title">Schließen Sie die Brille an</string>
     <string name="waiting_working">Das Video öffnet sich von selbst, sobald die Brille am Kabel erkannt wird.</string>
     <string name="step_otg">Aktivieren Sie auf der Brille unter Settings → About die Option OTG Wired Connection.</string>
-    <string name="step_sharing">Drücken Sie die 5D-Taste nach hinten und aktivieren Sie Share Liveview to Mobile Device via Wi-Fi. Das Bild kommt über das Kabel, aber nur, wenn diese Option aktiv ist.</string>
+    <string name="step_sharing">Mit Tinkerglass öffnet sich Screen Cast von selbst. Ohne Tinkerglass drücken Sie die 5D-Taste nach hinten und aktivieren Sie Share Liveview to Mobile Device via Wi-Fi: Das Bild kommt über das Kabel, aber nur, wenn diese Option aktiv ist.</string>
     <string name="step_cable">Schließen Sie DJI Fly und verbinden Sie die Brille über ein USB-C-Datenkabel mit diesem Gerät.</string>
     <string name="connect">Verbinden</string>
 
     <string name="busy_title">Die Übertragung an die Brille läuft</string>
-    <string name="busy_text">Das Kabel kann immer nur eine Funktion bedienen. Für LiveView muss die Übertragung mit PCSim VTX gestoppt werden.</string>
+    <string name="busy_text">Das Kabel kann immer nur eine Funktion bedienen. Für LiveView muss die Übertragung mit VTX gestoppt werden.</string>
     <string name="busy_button">Stoppen und LiveView öffnen</string>
 
     <string name="permission_title">Erlauben Sie den Zugriff auf die Brille</string>
@@ -40,6 +40,7 @@
     <string name="no_answer_working">Die App versucht es weiter.</string>
     <string name="step_replug">Ziehen Sie das Kabel ab und stecken Sie es wieder ein.</string>
     <string name="step_close_fly">Schließen Sie DJI Fly, falls es geöffnet ist.</string>
+    <string name="step_close_page">Schließen Sie die Tinkerglass-Seite im Browser dieses Geräts, falls sie geöffnet ist.</string>
     <string name="step_restart">Wenn das nicht hilft, schalten Sie die Brille aus und wieder ein.</string>
 
     <string name="no_video_title">Brille verbunden, aber kein Video</string>
@@ -54,6 +55,9 @@
     <string name="failed_title">Keine Verbindung zur Brille</string>
     <string name="failed_working">Die App versucht es weiter.</string>
     <string name="accessory_failed">Es kam kein Video. Aktivieren Sie OTG Wired Connection auf der Brille und stecken Sie das Kabel neu ein.</string>
+    <string name="screencast_opening">Screen Cast wird auf der Brille geöffnet</string>
+    <string name="screencast_closed">Screen Cast wurde auf der Brille geschlossen</string>
+    <string name="without_tinkerglass">Versuch mit dem eigenen LiveView der Brille, ohne Tinkerglass: %1$s</string>
 
     <string name="live">Live</string>
     <string name="status">Live · %1$d fps</string>
@@ -79,17 +83,20 @@
     <string name="open_recording">Video ansehen</string>
     <string name="no_player">Keine App auf diesem Gerät konnte das Video öffnen. Es liegt in Movies → Goggles Utils.</string>
 
-    <!-- PCSim VTX, off -->
+    <!-- VTX, off -->
     <string name="pcsim_step_cable">Verbinden Sie die Brille über ein USB-C-Datenkabel mit diesem Gerät.</string>
     <string name="pcsim_step_otg">Aktivieren Sie bei eingestecktem Kabel auf der Brille unter Settings → About die Option OTG Wired Connection.</string>
     <string name="pcsim_step_menu">Öffnen Sie auf der Brille More → PC Sim.</string>
+    <string name="pcdisplay_step">Warten Sie, bis Tinkerglass auf der Brille gestartet ist. PC Display öffnet sich von selbst.</string>
+    <string name="destination_now">Ziel: %1$s</string>
+    <string name="destination_title">Was ist auf der Brille installiert?</string>
     <string name="transmit_screen">Bildschirm übertragen</string>
     <string name="transmit_touchpad">Mit schwarzem Bildschirm als Touchpad übertragen</string>
     <string name="transmit_touchpad_hint">Dieser Bildschirm wird dunkel, und Berührungen bewegen einen Cursor in der Brille. Drei Finger gleichzeitig beenden den Modus.</string>
     <string name="transmit_test">Testvideo übertragen</string>
     <string name="transmit_test_hint">Ein fertiges Video, um herauszufinden, ob ein Problem am Kabel oder an der Bildschirmerfassung liegt.</string>
 
-    <!-- PCSim VTX, on -->
+    <!-- VTX, on -->
     <string name="transmitting_title">Übertragung an die Brille läuft</string>
     <string name="back_to_touchpad">Zurück zum Touchpad</string>
     <string name="stop_transmitting">Übertragung stoppen</string>
@@ -128,8 +135,9 @@
     <!-- What the transmission is doing -->
     <string name="state_opening_network">Netzwerk der Brille wird über das Kabel geöffnet</string>
     <string name="state_calling_pcsim">PC Sim wird aufgerufen</string>
+    <string name="state_calling_pcdisplay">PC Display wird auf der Brille geöffnet</string>
     <string name="state_usb_permission">Warten auf die USB-Berechtigung</string>
-    <string name="state_usb_host">Die Brille ist der USB-Host: Aktivieren Sie dort bei eingestecktem Kabel unter Settings > About die Option OTG Wired Connection und öffnen Sie dann More > PC Sim</string>
+    <string name="state_usb_host">Die Brille ist der USB-Host: Aktivieren Sie dort bei eingestecktem Kabel unter Settings > About die Option OTG Wired Connection</string>
     <string name="state_no_goggles">Keine Brille am USB-Anschluss</string>
     <string name="state_no_goggles_others">Keine Brille am USB-Anschluss, nur %1$s</string>
     <string name="cable_failed">Kabel: %1$s</string>
@@ -149,6 +157,8 @@
     <string name="cable_no_bulk">einer der Bulk-Endpunkte von RNDIS fehlt</string>
     <string name="cable_not_opened">Android hat die Brille über USB nicht geöffnet</string>
     <string name="cable_taken">eine andere App verwendet die Brille: Schließen Sie DJI Fly und ähnliche Apps</string>
+    <string name="link_taken">eine andere App verwendet die Brille: Schließen Sie die Tinkerglass-Seite im Browser</string>
+    <string name="link_no_bulk">einer der Bulk-Endpunkte der Tinkerglass-Verbindung fehlt</string>
     <string name="rndis_not_started">RNDIS ist nicht gestartet</string>
     <string name="rndis_no_address">RNDIS hat die Adresse nicht geliefert</string>
     <string name="rndis_no_reception">RNDIS hat den Empfang nicht eingeschaltet</string>
@@ -168,10 +178,35 @@
     <string name="opengl_drawing">OpenGL hat das Zeichnen abgelehnt: %1$s</string>
     <string name="opengl_failed">%1$s ist fehlgeschlagen: 0x%2$x</string>
 
+    <!-- The reasons from Tinkerglass, from PC Display and from Screen Cast: they show up alone, or inside
+         without_tinkerglass. In link_protocol, %1$s and %4$s are names of programs. -->
+    <string name="link_missing">Die Brille ist am USB, Tinkerglass aber nicht. Ist es schon fertig gestartet? Für Visor stoppen Sie die Übertragung und ändern Sie das Ziel.</string>
+    <string name="link_silent">Tinkerglass hat nicht geantwortet. Läuft es auf der Brille?</string>
+    <string name="link_protocol">%1$s auf der Brille spricht Protokoll %2$d, diese App aber %3$d. Aktualisieren Sie %4$s.</string>
+    <string name="link_no_mod">%1$s fehlt auf der Brille. Installieren Sie es über die Tinkerglass-Seite.</string>
+    <string name="link_starting">Tinkerglass ist auf der Brille noch nicht fertig gestartet.</string>
+    <string name="link_not_opened">%1$s hat sich auf der Brille nicht geöffnet: %2$s</string>
+    <string name="link_stopped">Tinkerglass antwortet nicht mehr.</string>
+    <string name="link_closed">Tinkerglass hat die Verbindung geschlossen: %1$s</string>
+    <string name="goggles_stopped">Die Brille antwortet nicht mehr.</string>
+    <string name="mod_not_introduced">%1$s hat sich auf der Brille geöffnet, aber nicht geantwortet.</string>
+    <string name="mod_outside_protocol">Die Antwort von %1$s passt nicht zum Protokoll.</string>
+    <string name="screencast_stopped">Screen Cast wurde auf der Brille gestoppt: %1$s</string>
+    <string name="pcdisplay_closed">PC Display wurde auf der Brille geschlossen, und die Übertragung ist beendet.</string>
+    <string name="pcdisplay_size">PC Display verlangt Bilder mit %1$d × %2$d, diese App sendet aber nur %3$d × %4$d.</string>
+    <string name="pcdisplay_not_confirmed">PC Display hat das Video nicht bestätigt.</string>
+    <string name="pcdisplay_refused">PC Display hat das Video abgelehnt (Status %1$d).</string>
+
     <!-- The transmission measurements -->
     <string name="stats_second">%1$d fps, %2$.1f Mbit/s, längster Abstand %3$.0f ms, größter Frame %4$d KB</string>
     <string name="stats_images">%1$.0f neue Bilder/s, %2$.0f ms vom Bildschirm bis H.264, maximal %3$.0f ms</string>
     <string name="stats_still">Bildschirm unverändert</string>
+    <string name="goggles_second">Auf der Brille: %1$.1f fps, in %2$.1f ms decodiert, %3$.1f ms vom Senden bis zur Anzeige, maximal %4$.1f ms</string>
+    <string name="goggles_nothing">Auf der Brille: kein Frame angezeigt</string>
+    <plurals name="goggles_lost">
+        <item quantity="one">%1$d Frame verloren</item>
+        <item quantity="other">%1$d Frames verloren</item>
+    </plurals>
     <plurals name="stats_stretch">
         <item quantity="one">%1$s ohne Abbruch, %2$d Frame, Durchschnitt %3$.2f, schlechteste Sekunde %4$s; %5$s am Stück mit %6$d fps</item>
         <item quantity="other">%1$s ohne Abbruch, %2$d Frames, Durchschnitt %3$.2f, schlechteste Sekunde %4$s; %5$s am Stück mit %6$d fps</item>
