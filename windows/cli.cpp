@@ -323,6 +323,69 @@ static void autoteste_consumo_do_dvr() {
             "DVR: the pace has a minimum and a maximum, and a reading of zero does not make it run away");
 }
 
+// The H.264 of other encoders, put in the shape of the one that the goggles are known to take.
+static void h264_selftest() {
+    using namespace h264;
+    // What NVENC gives at 100 fps in BT.709, which real goggles displayed.
+    const Bytes sps = em_hex("67640033ac2b403c0113f2e02d40808050000003001000000c88f1c2aa"), pps = em_hex("68ee3cb0");
+    confere(with_our_vui(sps.data(), sps.size(), 100, true) == sps, "H.264: the SPS of NVENC comes out the same, byte by byte");
+    {
+        // From x264: no VUI but the timing, and one with the HRD of a constant bitrate.
+        const Bytes plain = em_hex("6764002aacb403c0113f2e0220000003002000000f01e30654"),
+                    hrd = em_hex("6764002aacb403c0113f2e0220000003002000000f0d0c001e848003d09bd4501f1832a0"),
+                    ours = em_hex("6764002aacb403c0113f2e02d4080815000003000100000300788f1c2aa0");
+        confere(with_our_vui(plain.data(), plain.size(), 60, false) == ours && with_our_vui(hrd.data(), hrd.size(), 60, false) == ours,
+                "H.264: the SPS of another encoder keeps what describes the video, and gets the VUI of the goggles");
+    }
+    {
+        // With scaling matrices: a default one, an absent one and a whole one of 64.
+        BitWriter w;
+        w.bits(0x67640033, 32);
+        for (const uint32_t v : {0u, 1u, 0u, 0u}) w.ue(v);
+        w.bits(1, 2);
+        for (int i = 0; i < 8; i++) {
+            w.bits(i == 0 || i == 6, 1);
+            if (i == 0) w.ue(16);  // -8: the next one would be zero
+            for (int j = 0; i == 6 && j < 64; j++) w.ue(j % 2 ? 1 : 2);
+        }
+        for (const uint32_t v : {4u, 2u, 3u}) w.ue(v);
+        w.bits(0, 1);
+        for (const uint32_t v : {119u, 67u}) w.ue(v);
+        w.bits(7, 3);
+        for (const uint32_t v : {0u, 0u, 0u, 4u}) w.ue(v);
+        w.bits(0, 1);
+        const Bytes scaled = w.nal();
+        SpsInfo s;
+        const Bytes ours = with_our_vui(scaled.data(), scaled.size(), 100, true, &s);
+        const Bytes cut(scaled.begin(), scaled.begin() + 12);
+        confere(!ours.empty() && s.references == 3 && s.level == 51 && with_our_vui(ours.data(), ours.size(), 100, true) == ours &&
+                    with_our_vui(cut.data(), cut.size(), 100, true).empty(),
+                "H.264: an SPS with scaling matrices is understood, and one that ends midway is refused");
+    }
+    const Bytes start = {0, 0, 0, 1}, short_start = {0, 0, 1}, i_slice = {0x65, 0x88, 0x84, 0x21}, p_slice = {0x61, 0xe0, 0x22, 0x11},
+                b_slice = {0x01, 0xa8, 0x22, 0x11}, sei = {6, 5, 1, 7, 0x80}, filler = {12, 0xff, 0x80}, zeros = {0, 0, 0};
+    const Bytes whole = juntar({start, {9, 0x10}, start, sps, start, pps, start, i_slice});
+    Bytes out;
+    bool idr = false;
+    {
+        GogglesStream s(100, true);
+        s.rewrite(juntar({short_start, sei, short_start, sps, short_start, pps, short_start, i_slice, zeros, short_start, filler, zeros}), out, idr);
+        const bool first = out == whole && idr && s.has_parameters();
+        s.rewrite(juntar({short_start, p_slice}), out, idr);
+        confere(first && !idr && out == juntar({start, {9, 0x30}, start, p_slice}) && s.slices() == 1 && !s.reorders(),
+                "H.264: a unit is left with the delimiter, the parameters before an IDR and the slices, and nothing else");
+        s.rewrite(juntar({start, b_slice}), out, idr);
+        confere(s.reorders(), "H.264: a B slice is noticed");
+    }
+    {
+        GogglesStream s(100, true);
+        s.rewrite(juntar({start, sps, start, pps}), out, idr);
+        const bool nothing = out.empty() && !idr && s.has_parameters();
+        s.rewrite(juntar({start, i_slice}), out, idr);
+        confere(nothing && out == whole && idr, "H.264: parameters that come apart from the video go before each IDR");
+    }
+}
+
 // The cases of the --selftest of dvr_deinterlace.py, from Visor-Mods/dvr-decoder.
 static void autoteste_plano_do_dvr() {
     using namespace dvr;
@@ -821,6 +884,7 @@ static int autoteste() {
                 "USB network: goggles on USB that Windows did not start, with the code, or whose network has not shown up yet");
     }
 
+    h264_selftest();
     autoteste_do_tinkerglass();
     autoteste_liveview();
     autoteste_plano_do_dvr();
@@ -877,6 +941,7 @@ static constexpr Opcao DO_SEND[] = {
     {"--fps", "N", N_("frames per second (100, or 120 with tinkerglass-n3)")},
     {"--mbps", "X", N_("H.264 bitrate, in Mb/s (the recommended one for --fps: 12 at 50, 16 at 60, 24 at 100, 30 at 120)")},
     {"--target", "D", N_("tinkerglass (the default), tinkerglass-n3 (the Goggles N3) or visor; add @H:P for a test receiver")},
+    {"--encoder", "C", N_("nvidia or windows, the experimental one, for any card (nvidia, if graphics card 0 is one)")},
     {"--seconds", "S", N_("stops after S seconds")},
     {"--clock", "R", N_("auto, vblank or timer (auto: vblank if the monitor is a multiple of --fps)")},
     {"--output", N_("FILE"), N_("saves the H.264 that was sent")},
@@ -1210,6 +1275,12 @@ int main(int argc, char** argv) {
         else if (a == "--output") o.arquivo = valor();
         else if (a == "--log") o.registro = valor();
         else if (a == "--no-diagnostics") o.diagnostico = false;
+        else if (a == "--encoder") {
+            if (!read_encoder(valor(), o.encoder)) {
+                escrever("%s\n", formatar(tr("the encoder is nvidia or windows, not %s"), argv[i]).c_str());
+                return 2;
+            }
+        }
         else if (a == "--target") {
             if (!o.destino.ler(valor())) {
                 escrever("%s\n", formatar(tr("the target is tinkerglass, tinkerglass-n3 or visor, with @H:P added for a test receiver, not %s"), argv[i]).c_str());

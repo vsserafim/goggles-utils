@@ -30,12 +30,12 @@ O que cada função pede:
 |---|---|---|
 | LiveView do Tinkerglass | Mais nada | O [Tinkerglass](https://tinkerglass.org) com o mod **Screen Cast** |
 | LiveView da DJI | A [rede USB dos óculos](#a-rede-usb-dos-óculos) configurada | Nada a instalar, mas [três ajustes](#liveview) a ativar |
-| VTX para o Tinkerglass, Goggles 3 | Uma placa da NVIDIA, com driver 570 ou mais novo, que seja a primeira placa de vídeo do PC: veja os [Limites](#limites) | O Tinkerglass com o mod **PC Display** |
+| VTX para o Tinkerglass, Goggles 3 | Uma placa da NVIDIA, com driver 570 ou mais novo, que seja a primeira placa de vídeo do PC: veja os [Limites](#limites). As placas da AMD e da Intel são [experimentais](#placas-da-amd-e-da-intel) | O Tinkerglass com o mod **PC Display** |
 | VTX para o Tinkerglass, Goggles N3 | A mesma placa, e a rede USB dos óculos configurada | O Tinkerglass com o mod **[PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3)** aberto |
 | VTX para o Visor, Goggles 3 | A mesma placa, e a rede USB dos óculos configurada | O mod Visor, com **More > PC Sim** aberto |
 | DVR | Para as imagens melhoradas, uma placa de vídeo, de qualquer marca | Nada: bastam os arquivos `VISR_…_UNPROCESSED.mp4` |
 
-Só o VTX precisa de uma placa da NVIDIA.
+Dessas funções, só o VTX depende da marca da placa.
 
 O LiveView da DJI não funciona no Goggles N3, porque o menu desses óculos não tem a opção de que ele precisa. O LiveView do
 Tinkerglass não foi testado neles. O PC Sim N3 foi testado na versão 0.1.2.
@@ -135,6 +135,22 @@ fazem o mesmo. Durante a transmissão, escolher outra linha troca o que vai aos 
 | **Placa de vídeo no desempenho máximo** | Como estiver no driver | Grava no driver da NVIDIA um perfil de energia, só para o Goggles Utils, que evita [trancos](#vtx-1) |
 
 O destino, os quadros por segundo, a taxa e o perfil de energia só mudam com a transmissão parada. O resto pode mudar durante ela.
+
+#### Placas da AMD e da Intel
+
+**Isto é experimental**: ainda não rodou numa placa da AMD ou da Intel, nem em óculos de verdade. Se você experimentar, [conte como
+foi](https://github.com/vsserafim/goggles-utils/issues), mesmo que tenha funcionado, com o registro de **Diagnóstico > Copiar o
+registro**.
+
+Não há nada para escolher. Se a placa de vídeo 0 for da NVIDIA, o VTX usa o NVENC, como sempre. Se não for, ou se o NVENC não abrir,
+ele usa o codificador H.264 que o driver da placa oferece ao Windows, e o rodapé diz que é experimental. O driver tem de ser o do
+fabricante: o básico do Windows não traz codificador. Nas edições N do Windows, é preciso instalar o Media Feature Pack, nos
+recursos opcionais.
+
+O VTX recusa um codificador que mostraria a imagem com atraso, por reter mais de quatro quadros ou por mudar a ordem deles, e diz
+isso.
+
+Para experimentar este caminho numa placa da NVIDIA, abra o aplicativo com `--encoder windows`.
 
 **O encaixe.** A fonte vai sempre inteira, e nunca esticada. Se couber em 1920 × 1080, vai pixel a pixel, no centro, com preto em
 volta. Se for maior, é reduzida até caber. Nunca é ampliada.
@@ -246,13 +262,14 @@ do nome:
 | `--source window:TEXTO` | Escolhe a janela que tem o texto no título |
 | `--source program:NOME.exe` | Escolhe a janela do programa |
 | `--target tinkerglass`, `tinkerglass-n3` ou `visor` | Para onde o VTX manda: Goggles 3 com o Tinkerglass, Goggles N3 com o Tinkerglass, ou Goggles 3 com o Visor |
+| `--encoder nvidia` ou `windows` | Faz o VTX usar o NVENC ou o [codificador do Windows](#placas-da-amd-e-da-intel), até o aplicativo ser fechado. Sem ele, o aplicativo escolhe pela placa |
 | `--transmit`, `--stop` | Começa e encerra o VTX |
 | `--liveview-source tinkerglass` ou `dji` | De onde vem o LiveView |
 | `--connect` | Conecta o LiveView |
 | `--lang XX` | A língua desta vez: `en`, `pt-BR`, `es`, `fr`, `it`, `pl` ou `de` |
 
 Se o aplicativo já estiver aberto, uma segunda chamada repassa as opções a ele, menos o `--lang`. A fonte muda até durante a
-transmissão. O destino e a fonte do LiveView só mudam parados.
+transmissão. O destino, o codificador e a fonte do LiveView só mudam parados.
 
 ### goggles-utils-cli
 
@@ -298,7 +315,7 @@ o aplicativo em outro.
 botão direito e escolha **Sair**. Se houver um aberto, as opções vão para ele, e ele ignora um novo destino enquanto
 transmite, e uma nova fonte do LiveView enquanto está conectado.
 
-O VTX precisa da placa da NVIDIA aqui também. Ele manda a tela principal, ou a última fonte que você escolheu.
+O VTX usa a placa de vídeo aqui também. Ele manda a tela principal, ou a última fonte que você escolheu.
 
     # Um vídeo para o LiveView, do primeiro e do último teste
     python testing/fake_liveview.py generate video.h264 --seconds 12 --fps 30
@@ -379,6 +396,7 @@ Os comentários do código são em inglês, e muitos nomes ainda são em portugu
 | `cli.cpp` | A linha de comando e o autoteste |
 | `liveview.h`, `video_view.h` | O LiveView: o protocolo da DJI, a gravação, e a imagem na janela |
 | `vtx.h`, `nvenc/` | O VTX: captura, encaixe, ponteiro, NVENC, relógio e perfil de energia |
+| `encoder.h`, `encoder_mf.h`, `h264.h` | O que os codificadores do VTX têm em comum, o do Windows, e os cabeçalhos do H.264 |
 | `tinkerglass.h`, `screencast.h`, `pcdisplay.h` | A conexão USB com o Tinkerglass, e os dois mods dele |
 | `output.h`, `visor.h` | O que os destinos do VTX têm em comum, e o PC Sim, no Visor e no Goggles N3 |
 | `usb_network.h` | A rede USB dos óculos |
@@ -416,6 +434,11 @@ Os comentários do código são em inglês, e muitos nomes ainda são em portugu
   uma imagem inteira por segundo e nenhum quadro B. É compatível com o VisorSim, e as taxas indicadas, 0,24 Mb por quadro,
   arredondadas para a opção seguinte, seguem a proporção que o VisorSim usa a 100 quadros/s. As cores vão em BT.601 ao PC Sim e em
   BT.709 ao PC Display.
+- **Sem o NVENC**, a codificação passa pelo Media Foundation, até o codificador que o driver da placa oferece, com os mesmos ajustes
+  onde ele os aceita. Antes, o processador de vídeo da placa converte o quadro para NV12. Cada quadro é então posto no formato dos
+  que o NVENC faz, que se sabe que funciona nos óculos: os parâmetros antes de cada imagem inteira, com a mesma descrição das cores
+  e do tempo, e nada além das fatias. Antes de conectar, alguns quadros mostram quantos o codificador retém, e os ajustes que ele
+  recusou vão para o registro.
 - **O relógio** segue o monitor quando a taxa de atualização dele é múltipla dos quadros por segundo, e um temporizador de alta
   resolução quando não é, ou quando a fonte é uma janela. Cada quadro sai no começo do período seguinte, para que o tempo de
   codificar não vire tranco nos óculos. Isso custa um período de latência, 10 ms a 100 quadros/s.
@@ -501,6 +524,9 @@ quadros/s, com o ponteiro e as medidas.
 ### Só com óculos simulados
 
 - O VTX para o Visor neste aplicativo.
+- O VTX pelo codificador do Windows, e só com o do driver da NVIDIA. Com um padrão de teste, a 100 quadros/s para o Tinkerglass e a
+  120 quadros/s para o PC Sim, nenhum quadro se perdeu, e codificar levou de 1,5 a 1,6 ms em média, como direto no NVENC. Com o
+  mesmo vídeo, a qualidade também foi a mesma, com até 0,3 dB de diferença. Placas da AMD e da Intel não foram testadas.
 - Gravar o que vem do Screen Cast.
 - Tirar o cabo no meio de uma transmissão para o Tinkerglass.
 - O LiveView a 60 imagens por segundo, gravando, junto com o VTX a 100 quadros/s.
@@ -543,8 +569,9 @@ segundo, perto da velocidade do próprio vídeo. A Original do Visor quase não 
 
 ## Limites
 
-- **O VTX** só funciona com uma placa da NVIDIA, e só se ela for a placa de vídeo 0 do PC, a que o `goggles-utils-cli list` mostra.
-  As telas ligadas a outra placa não aparecem na lista.
+- **O VTX** só usa a placa de vídeo 0 do PC, a que o `goggles-utils-cli list` mostra. As telas ligadas a outra placa não aparecem na
+  lista. Num notebook com duas placas, a 0 costuma ser a do processador, da Intel ou da AMD, e o VTX usa o [codificador
+  experimental](#placas-da-amd-e-da-intel) mesmo que a outra seja da NVIDIA.
 - **O VTX de uma janela** precisa dela inteira na tela. O Windows não desenha a parte que passa da borda da tela, e ali os óculos
   podem mostrar restos de outras janelas.
 - **O VTX para o Tinkerglass** só manda H.264 em 2D: sem H.265, 3D nem movimento da cabeça.

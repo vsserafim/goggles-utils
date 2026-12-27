@@ -15,6 +15,7 @@
 #pragma once
 
 #include "ffmpeg_process.h"
+#include "h264.h"
 #include "usb_network.h"
 #include "screencast.h"
 
@@ -146,23 +147,8 @@ private:
 
 // --- H.264 ----------------------------------------------------------------------------------
 
-struct Nal {
-    size_t inicio;     // where the start code begins, 00 00 01 or 00 00 00 01
-    size_t cabecalho;  // the byte right after it
-};
-
-inline std::vector<Nal> achar_nals(const Bytes& b) {
-    std::vector<Nal> r;
-    for (size_t i = 0; i + 3 < b.size();) {
-        if (b[i] || b[i + 1] || b[i + 2] != 1) {
-            i++;
-            continue;
-        }
-        r.push_back({i > 0 && b[i - 1] == 0 ? i - 1 : i, i + 3});
-        i += 3;
-    }
-    return r;
-}
+using h264::achar_nals;
+using h264::Nal;
 
 // Where a copy of the live video can start so as to be decodable: at the parameters (SPS), at a full picture
 // (IDR) or, with goggles that refresh the picture in strips and do not send IDR, at any unit, after a

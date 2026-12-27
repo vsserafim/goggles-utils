@@ -234,7 +234,7 @@ No code, firmware, key or image from DJI or Visor is included here.
 ## Codec patents
 
 Goggles Utils is distributed free of charge. It includes FFmpeg's H.264 and HEVC decoders, and can use the H.264
-encoders of the NVIDIA driver, of Windows or of Android. H.264 and HEVC may be covered by patents in some countries. The
+encoders of the driver of the graphics card, of Windows or of Android. H.264 and HEVC may be covered by patents in some countries. The
 software licenses in this repository grant no rights under third-party codec patents. If you redistribute this software or
 use it commercially, checking whether you need a patent license is up to you.
 

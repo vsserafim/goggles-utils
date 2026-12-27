@@ -63,7 +63,8 @@ try {
         & rc.exe /nologo /i $saida @($alvo.Rc) /fo $alvo.Res (Join-Path $aqui 'goggles-utils.rc')
         if ($LASTEXITCODE) { throw "rc failed on $($alvo.Exe) ($LASTEXITCODE)" }
         $fontes = @($alvo.Fontes | ForEach-Object { Join-Path $aqui $_ })
-        & cl.exe @cl @fontes $alvo.Res /Fe:$($alvo.Exe) /link "/SUBSYSTEM:$($alvo.Sub)" /MANIFEST:NO /Brepro
+        # Media Foundation, which the N editions of Windows do not have, is only loaded if VTX needs it.
+        & cl.exe @cl @fontes $alvo.Res /Fe:$($alvo.Exe) /link "/SUBSYSTEM:$($alvo.Sub)" /MANIFEST:NO /Brepro /DELAYLOAD:mfplat.dll delayimp.lib
         if ($LASTEXITCODE) { throw "$($alvo.Exe) did not compile ($LASTEXITCODE)" }
     }
 } finally {

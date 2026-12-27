@@ -30,12 +30,12 @@ What each function needs:
 |---|---|---|
 | LiveView from Tinkerglass | Nothing else | [Tinkerglass](https://tinkerglass.org) with its **Screen Cast** mod |
 | LiveView from DJI | The [goggles USB network](#the-goggles-usb-network) set up | Nothing to install, but [three settings](#liveview) to turn on |
-| VTX to Tinkerglass, Goggles 3 | An NVIDIA card, with driver 570 or newer, as the first graphics card of the PC: see [Limits](#limits) | Tinkerglass with its **PC Display** mod |
+| VTX to Tinkerglass, Goggles 3 | An NVIDIA card, with driver 570 or newer, as the first graphics card of the PC: see [Limits](#limits). AMD and Intel cards are [experimental](#amd-and-intel-cards) | Tinkerglass with its **PC Display** mod |
 | VTX to Tinkerglass, Goggles N3 | The same card, and the goggles USB network set up | Tinkerglass with the **[PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3)** mod open |
 | VTX to Visor, Goggles 3 | The same card, and the goggles USB network set up | The Visor mod, with **More > PC Sim** open |
 | DVR | For the enhanced images, a graphics card, of any brand | Nothing: the `VISR_…_UNPROCESSED.mp4` files are enough |
 
-Only VTX needs an NVIDIA card.
+Of these, only VTX depends on the brand of the card.
 
 LiveView from DJI does not work on the Goggles N3, because their menu does not have the option that it needs. LiveView from
 Tinkerglass was not tested on them. PC Sim N3 was tested in version 0.1.2.
@@ -138,6 +138,20 @@ connection.
 
 The target, the frames per second, the bitrate and the power profile can only be changed while stopped. The rest can be changed
 during the transmission.
+
+#### AMD and Intel cards
+
+**This is experimental**: it has not run on an AMD or Intel card yet, nor on real goggles. If you try it, [tell us how it
+went](https://github.com/vsserafim/goggles-utils/issues), even if it worked, with the log of **Diagnostics > Copy the log**.
+
+There is nothing to choose. If graphics card 0 is from NVIDIA, VTX uses NVENC, as always. If it is not, or if NVENC does not open,
+VTX uses the H.264 encoder that the driver of the card offers to Windows, and the footer says that it is experimental. The driver
+has to be the one from the manufacturer: the basic one of Windows has no encoder. On the N editions of Windows, the Media Feature
+Pack has to be installed, in the optional features.
+
+VTX refuses an encoder that would show the picture late, by holding more than four frames or by changing their order, and says so.
+
+To try this path on an NVIDIA card, open the app with `--encoder windows`.
 
 **The fit.** The source is always sent whole and never stretched. If it fits in 1920 × 1080, it goes pixel by pixel, in the
 center, with black around it. If it is bigger, it is scaled down until it fits. It is never enlarged.
@@ -252,13 +266,14 @@ put `.\` before the name:
 | `--source window:TEXT` | Chooses the window that has the text in its title |
 | `--source program:NAME.exe` | Chooses the window of the program |
 | `--target tinkerglass`, `tinkerglass-n3` or `visor` | Where VTX sends: Goggles 3 with Tinkerglass, Goggles N3 with Tinkerglass, or Goggles 3 with Visor |
+| `--encoder nvidia` or `windows` | Makes VTX use NVENC or the [encoder of Windows](#amd-and-intel-cards), until the app is closed. Without it, the app chooses by the card |
 | `--transmit`, `--stop` | Starts and stops VTX |
 | `--liveview-source tinkerglass` or `dji` | Where LiveView comes from |
 | `--connect` | Connects LiveView |
 | `--lang XX` | The language of this run: `en`, `pt-BR`, `es`, `fr`, `it`, `pl` or `de` |
 
 If the app is already open, a second call passes the options on to it, except `--lang`. The source changes even during the
-transmission. The target and the LiveView source only change while stopped.
+transmission. The target, the encoder and the LiveView source only change while stopped.
 
 ### goggles-utils-cli
 
@@ -281,6 +296,7 @@ Some examples:
     goggles-utils-cli send --window Liftoff --fps 60
     goggles-utils-cli send --target tinkerglass-n3             # to the Goggles N3, 120 fps, 30 Mb/s
     goggles-utils-cli send --target visor --pattern            # a moving bar, to see the pacing on the goggles
+    goggles-utils-cli send --encoder windows                   # with the encoder of AMD and Intel cards
     goggles-utils-cli send --monitor 0 --seconds 30 --log times.csv --output sent.h264
     goggles-utils-cli dvr VISR_0001_UNPROCESSED.mp4
     goggles-utils-cli dvr VISR_0001_UNPROCESSED.mp4 flight.mp4 --image ai --max-size 10
@@ -304,7 +320,7 @@ terminal and the app in another.
 choose **Exit**. If a copy is open, the options go to it, and it ignores a new target while it transmits, and a new LiveView source
 while it is connected.
 
-VTX needs the NVIDIA card here too. It sends the main screen, or the last source that you chose.
+VTX uses the graphics card here too. It sends the main screen, or the last source that you chose.
 
     # A video for LiveView, for the first and the last test
     python testing/fake_liveview.py generate video.h264 --seconds 12 --fps 30
@@ -385,6 +401,7 @@ The comments in the code are in English, and many names are still in Portuguese.
 | `cli.cpp` | The command line and the self-test |
 | `liveview.h`, `video_view.h` | LiveView: the DJI protocol, the recording, and the picture in the window |
 | `vtx.h`, `nvenc/` | VTX: capture, fit, pointer, NVENC, clock and power profile |
+| `encoder.h`, `encoder_mf.h`, `h264.h` | What the encoders of VTX have in common, the one of Windows, and the H.264 headers |
 | `tinkerglass.h`, `screencast.h`, `pcdisplay.h` | The USB connection with Tinkerglass, and its two mods |
 | `output.h`, `visor.h` | What the VTX targets have in common, and PC Sim, on Visor and on the Goggles N3 |
 | `usb_network.h` | The goggles USB network |
@@ -422,6 +439,11 @@ The comments in the code are in English, and many names are still in Portuguese.
   picture every second and no B-frames. It is compatible with VisorSim, and the recommended bitrates, 0.24 Mb per frame, rounded up
   to the next option, follow the ratio that VisorSim uses at 100 fps. The colors go in BT.601 to PC Sim and in BT.709 to
   PC Display.
+- **Without NVENC**, encoding goes through Media Foundation, to the hardware encoder that the driver of the card offers, with the
+  same settings where it takes them. The video processor of the card converts the frame to NV12 first. Each frame is then put in the
+  shape of the ones of NVENC, which is known to work on the goggles: the parameters before each full picture, with the same
+  description of the colors and of the timing, and nothing but the slices. Before connecting, a few frames show how many the encoder
+  holds inside, and which settings it refused goes to the log.
 - **The clock** follows the monitor when its refresh rate is a multiple of the frames per second, and a high-resolution timer when
   it is not, or when the source is a window. Each frame leaves at the start of the next period, so that the encoding time does not
   become stutter on the goggles. This costs one period of latency, 10 ms at 100 fps.
@@ -507,6 +529,9 @@ the pointer and the numbers.
 ### Only with simulated goggles
 
 - VTX to Visor in this app.
+- VTX through the encoder of Windows, and only with the one of the NVIDIA driver. With a test pattern, at 100 fps to Tinkerglass and
+  at 120 fps to PC Sim, no frame was lost, and encoding took 1.5 to 1.6 ms on average, as with NVENC directly. With the same video,
+  the quality was the same too, within 0.3 dB. AMD and Intel cards were not tested.
 - Recording what comes from Screen Cast.
 - Unplugging the cable during a transmission to Tinkerglass.
 - LiveView at 60 pictures per second, recording, together with VTX at 100 fps.
@@ -550,8 +575,9 @@ limit of the processor applies.
 
 ## Limits
 
-- **VTX** only works with an NVIDIA card, and only if it is graphics card 0 of the PC, the one that `goggles-utils-cli list` shows.
-  Screens connected to another card are not in the list.
+- **VTX** only uses graphics card 0 of the PC, the one that `goggles-utils-cli list` shows. Screens connected to another card are not
+  in the list. On a laptop with two cards, card 0 is normally the one of the processor, from Intel or AMD, and VTX uses the
+  [experimental encoder](#amd-and-intel-cards) even if the other one is from NVIDIA.
 - **VTX of a window** needs the whole window on the screen. Windows does not draw the part that is past the edge of the screen, and
   the goggles may show leftovers of other windows there.
 - **VTX to Tinkerglass** only sends 2D H.264: no H.265, 3D or head tracking.

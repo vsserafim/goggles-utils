@@ -3,6 +3,21 @@
 One version for Windows and Android, the one in the `VERSION` file. Versions 0.1.0 and 0.2.0, only
 for Windows, came before this repository, and their installers are not here.
 
+## Unreleased
+
+**New**
+
+- Windows, **experimental**: **VTX** on AMD and Intel graphics cards, through the H.264 encoder that the driver of the card offers to
+  Windows. It was only tested with the one of the NVIDIA driver and with simulated goggles: if you have one of these cards,
+  [tell us how it went](https://github.com/vsserafim/goggles-utils/issues). On NVIDIA cards, VTX goes on using NVENC, and only tries the other encoder if
+  NVENC does not open.
+- Windows: `--encoder nvidia` or `windows`, in the app and in `goggles-utils-cli send`, to choose the encoder of VTX.
+
+**Changed**
+
+- Windows: in the CSV of `goggles-utils-cli send --log`, the columns with the encoding times are now `prepare_ms`, `encoder_ms` and
+  `fetch_ms`.
+
 ## 0.4.0 - 2026-12-26
 
 VTX to the Goggles N3. The Android app is the same as in 0.3.0, with the new number.

@@ -116,13 +116,14 @@ void configurar_rede();  // through the Windows permission; the result goes to t
 struct Pedido {
     std::string destino;  // of VTX; empty: the previous one
     std::wstring fonte;
+    std::string encoder;  // of VTX, nvidia or windows; empty: the one that goes with the card
     bool transmitir = false, parar = false;
     std::string fonte_liveview;  // empty: the one chosen in the window
     bool conectar = false;
     std::wstring lingua;  // only for this run, and only when opening
 
     // Is there anything to pass on to the app already open? If not, its window just comes to the front.
-    bool pede() const { return !destino.empty() || !fonte.empty() || transmitir || parar || !fonte_liveview.empty() || conectar; }
+    bool pede() const { return !destino.empty() || !encoder.empty() || !fonte.empty() || transmitir || parar || !fonte_liveview.empty() || conectar; }
 };
 
 }  // namespace janela

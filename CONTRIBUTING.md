@@ -23,6 +23,18 @@ or on Android, and the DVR conversion with the new versions of Visor. If you use
   describes the protocol of PC Sim, and `python testing/pcsimtx.py receiver` is a simulated PC Sim, to test without the
   goggles.
 
+## Trying VTX on AMD and Intel cards
+
+VTX on these cards is experimental, and the author has none of them. If you do, try it and open an issue, even if it worked, with:
+
+- the card, the version of its driver, and whether it is a laptop with two cards;
+- the goggles, the target, the frames per second and the bitrate;
+- what you saw: whether the picture was smooth, with the right colors and without delay;
+- the log, from **Diagnostics > Copy the log**. It has the encoder, how many frames it holds and its times.
+
+Without the goggles, `python testing/fake_tinkerglass.py --port 9170` and, in another terminal,
+`goggles-utils-cli send --target tinkerglass@127.0.0.1:9170 --pattern --seconds 20` already show if the encoder works.
+
 ## Translations
 
 You do not need to know how to program.

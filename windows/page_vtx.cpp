@@ -79,6 +79,8 @@ struct App {
     Destino prova;  // --target with a test receiver, while it is the chosen one
     std::wstring fonte_pedida;  // --source, on opening
     Par par;                    // the chosen frame rate and bitrate
+    EncoderChoice encoder = EncoderChoice::AUTO;
+    bool experimental = false;  // whether the encoder that goes with the card, or the last one used, is the experimental one
     double registrado = 0;      // when the stats last went to the log
 } g;
 
@@ -443,6 +445,11 @@ void mostrar_instrucao() {
     if (g.situacao == Situacao::PARADO) escrever(g.faixa.medidas, instruction(destino().tipo));
 }
 
+// Also with the transmission stopped: whoever uses the experimental encoder can say how it went.
+void show_experimental_notice() {
+    if (g.experimental && g.situacao == Situacao::PARADO) escrever(g.faixa.detalhe, larga(experimental_notice()));
+}
+
 int indice_de(const int* lista, size_t n, int valor, int padrao) {
     for (size_t i = 0; i < n; i++)
         if (lista[i] == valor) return (int)i;
@@ -557,6 +564,7 @@ void iniciar() {
     e->o.fps = chosen_fps();
     e->o.mbps = MBPS[std::max(0, ComboBox_GetCurSel(g.mbps))];
     e->o.destino = destino();
+    e->o.encoder = g.encoder;
     e->o.periodo_medidas = 1;
     e->mostrar_cursor = com_cursor();
     e->mostrar_medidas = com_medidas_oculos();
@@ -790,6 +798,8 @@ LRESULT CALLBACK procedimento(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             atualizar_controles();
             g.faixa.mostrar(Tom::NORMAL, tr(L"Stopped"));
             show_target();
+            g.experimental = !card_is_nvidia();
+            show_experimental_notice();
             SetTimer(h, TIMER_PREVIA, 500, nullptr);
             return 0;
         case WM_SIZE: dispor(LOWORD(lp), HIWORD(lp)); return 0;
@@ -901,6 +911,7 @@ LRESULT CALLBACK procedimento(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         }
         case WM_APP_PAROU:
             if (g.motor.joinable()) g.motor.join();
+            if (g.envio) g.experimental = g.envio->experimental || !card_is_nvidia();
             g.envio.reset();
             if (g.situacao == Situacao::TRANSMITINDO) avisar_na_bandeja(tr(L"The transmission stopped"), texto_de(g.faixa.estado));
             g.situacao = Situacao::PARADO;
@@ -909,6 +920,7 @@ LRESULT CALLBACK procedimento(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             atividade(Area::VTX, L"", Tom::SUAVE);
             if (g.faixa.tom != Tom::RUIM) g.faixa.mostrar(Tom::NORMAL, tr(L"Stopped"));
             mostrar_instrucao();
+            show_experimental_notice();
             atualizar_previa();
             return 0;
         case WM_DESTROY:
@@ -946,6 +958,10 @@ void atender(const Pedido& p) {
         }
         ComboBox_SetCurSel(g.destino, g.prova.tipo);
         show_target();
+    }
+    if (!p.encoder.empty() && g.situacao == Situacao::PARADO && !read_encoder(p.encoder, g.encoder)) {
+        g.faixa.mostrar(Tom::RUIM, larga(formatar(tr("The encoder is nvidia or windows, not %s"), p.encoder.c_str())));
+        return;
     }
     if (!p.fonte.empty()) {
         atualizar_lista();

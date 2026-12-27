@@ -30,8 +30,8 @@ body:
     id: card
     attributes:
       label: Graphics card and driver
-      description: For VTX and the DVR.
-      placeholder: RTX 3060, driver 576.02
+      description: For VTX and the DVR. VTX on AMD and Intel cards is experimental, and a report that it works is welcome here too.
+      placeholder: RTX 3060, driver 576.02 / Radeon RX 7600, driver 25.9.1
   - type: textarea
     id: what
     attributes:

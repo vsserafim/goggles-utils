@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: cli.cpp vtx.h
+#: cli.cpp encoder_mf.h vtx.h
 msgid "no graphics card found through DXGI"
 msgstr "no se encontró ninguna tarjeta gráfica mediante DXGI"
 
@@ -200,6 +200,10 @@ msgid "tinkerglass (the default), tinkerglass-n3 (the Goggles N3) or visor; add 
 msgstr "tinkerglass (el predeterminado), tinkerglass-n3 (las Goggles N3) o visor; añade @H:P para un receptor de prueba"
 
 #: cli.cpp
+msgid "nvidia or windows, the experimental one, for any card (nvidia, if graphics card 0 is one)"
+msgstr "nvidia o windows, el experimental, para cualquier tarjeta (nvidia, si la tarjeta gráfica 0 lo es)"
+
+#: cli.cpp
 msgid "auto, vblank or timer (auto: vblank if the monitor is a multiple of --fps)"
 msgstr "auto, vblank o timer (auto: vblank si la frecuencia del monitor es múltiplo de --fps)"
 
@@ -360,6 +364,11 @@ msgstr "Winsock no se inició"
 #, c-format
 msgid "the stats color must be RRGGBB, in hexadecimal, not %s"
 msgstr "el color de las estadísticas debe ser RRGGBB, en hexadecimal, no %s"
+
+#: cli.cpp
+#, c-format
+msgid "the encoder is nvidia or windows, not %s"
+msgstr "el codificador es nvidia o windows, no %s"
 
 #: cli.cpp
 #, c-format
@@ -698,6 +707,83 @@ msgstr "no se pudo escribir el vídeo"
 #, c-format
 msgid "the video could not be written: %s"
 msgstr "no se pudo escribir el vídeo: %s"
+
+#: encoder_mf.h
+msgid "Windows has no Media Foundation, which VTX needs without NVENC: install the Media Feature Pack, in the optional features"
+msgstr "Windows no tiene Media Foundation, que VTX necesita sin NVENC: instala el Media Feature Pack, en las características opcionales"
+
+#: encoder_mf.h
+#, c-format
+msgid "Media Foundation did not start (%s)"
+msgstr "Media Foundation no se inició (%s)"
+
+#: encoder_mf.h
+#, c-format
+msgid "the driver of the %s offers Windows no H.264 encoder"
+msgstr "el controlador de la tarjeta %s no ofrece a Windows ningún codificador H.264"
+
+#. the name of the encoder, the graphics card and the version of its driver
+#: encoder_mf.h
+#, c-format
+msgid "encoder: %s, through Windows, on the %s, driver %s"
+msgstr "codificador: %s, a través de Windows, en la tarjeta %s, controlador %s"
+
+#. technical details of the H.264, for the log
+#: encoder_mf.h
+#, c-format
+msgid "; H.264 profile %d, level %.1f, %u reference frames, %d slices, %d frames held"
+msgstr "; H.264 con perfil %d, nivel %.1f, fotogramas de referencia: %u, segmentos: %d, fotogramas retenidos: %d"
+
+#: encoder_mf.h
+#, c-format
+msgid "; settings that it refused: %s"
+msgstr "; ajustes que rechazó: %s"
+
+#. %s is the name of an encoder; then, the step that failed, in English, and the error code
+#: encoder_mf.h
+#, c-format
+msgid "the %s failed to open: %s (%s)"
+msgstr "el codificador %s no se abrió: %s (%s)"
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s took %d frames and delivered none"
+msgstr "el codificador %s recibió %d fotogramas y no entregó ninguno"
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s delivered no SPS and PPS"
+msgstr "el codificador %s no entregó el SPS y el PPS"
+
+#: encoder_mf.h
+#, c-format
+msgid "the video processor of the %s does not convert the frame to NV12 (%s)"
+msgstr "el procesador de vídeo de la tarjeta %s no convierte el fotograma a NV12 (%s)"
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s did not take the frame (%s)"
+msgstr "el codificador %s no aceptó el fotograma (%s)"
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s did not deliver the frame (%s)"
+msgstr "el codificador %s no entregó el fotograma (%s)"
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s reorders the frames, and the goggles would show them late"
+msgstr "el codificador %s cambia el orden de los fotogramas, y las gafas los mostrarían con retraso"
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s stopped (%s)"
+msgstr "el codificador %s se detuvo (%s)"
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s stopped answering"
+msgstr "el codificador %s dejó de responder"
 
 #: ffmpeg_process.h
 #, c-format
@@ -1628,6 +1714,11 @@ msgstr "El destino es tinkerglass, tinkerglass-n3 o visor, no %s"
 
 #: page_vtx.cpp
 #, c-format
+msgid "The encoder is nvidia or windows, not %s"
+msgstr "El codificador es nvidia o windows, no %s"
+
+#: page_vtx.cpp
+#, c-format
 msgid "Could not find the source %s"
 msgstr "No se encontró la fuente %s"
 
@@ -2083,8 +2174,8 @@ msgid "the window capture failed (%s: %s)"
 msgstr "la captura de la ventana falló (%s: %s)"
 
 #: vtx.h
-msgid "cannot find nvEncodeAPI64.dll: VTX only encodes on an NVIDIA card, with its driver"
-msgstr "no se encuentra nvEncodeAPI64.dll: VTX solo codifica en una tarjeta NVIDIA, con su controlador"
+msgid "cannot find nvEncodeAPI64.dll, from the NVIDIA driver"
+msgstr "no se encuentra nvEncodeAPI64.dll, del controlador de NVIDIA"
 
 #: vtx.h
 msgid "the entry functions are missing from nvEncodeAPI64.dll"
@@ -2217,6 +2308,12 @@ msgstr "las gafas rechazaron la conexión: abre en ellas More > PC Sim"
 msgid "the goggles refused the connection: open Mods > PC Sim N3 > Open on them"
 msgstr "las gafas rechazaron la conexión: abre en ellas Mods > PC Sim N3 > Open"
 
+#. a single line, best under 105 characters; %s is the address of a web page
+#: vtx.h
+#, c-format
+msgid "VTX on this graphics card is experimental: tell us how it goes at %s"
+msgstr "VTX experimental en esta tarjeta gráfica: cuéntanos cómo va en %s"
+
 #: vtx.h
 #, c-format
 msgid "Windows error: %s"
@@ -2226,6 +2323,12 @@ msgstr "error de Windows: %s"
 #, c-format
 msgid "error: %s"
 msgstr "error: %s"
+
+#. %s is why NVENC did not open
+#: vtx.h
+#, c-format
+msgid "%s; trying the encoder that the driver offers through Windows"
+msgstr "%s; probando el codificador que el controlador ofrece a través de Windows"
 
 #. "maximum performance", "adaptive"…
 #: vtx.h

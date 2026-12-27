@@ -7,7 +7,8 @@
 //
 // On the command line: --source screen:N (N as goggles-utils-cli list numbers it, from 0),
 // --source window:TEXT (part of the title) or --source program:NAME.exe, --transmit, --stop and
-// --target tinkerglass, tinkerglass-n3 or visor (and @H:P after it, for a test receiver), for VTX; --connect and
+// --target tinkerglass, tinkerglass-n3 or visor (and @H:P after it, for a test receiver), for VTX, and
+// --encoder nvidia or windows, to try one that is not the one that goes with the card; --connect and
 // --liveview-source tinkerglass or dji (and @H:P after it), for LiveView; and --lang, with the language for this run.
 // The Portuguese names, the former ones, work too. With the app already open, the second call passes its
 // arguments on to it, and the source changes with the transmission on.
@@ -580,6 +581,7 @@ Pedido ler_pedido(const wchar_t* linha) {
         const std::wstring s = a[i];
         auto e = [&](const wchar_t* nome, const wchar_t* em_portugues) { return s == nome || s == em_portugues; };
         if (e(L"--target", L"--destino") && i + 1 < n) p.destino = utf8(a[++i]);
+        else if (e(L"--encoder", L"--codificador") && i + 1 < n) p.encoder = utf8(a[++i]);
         else if (e(L"--liveview-source", L"--fonte-liveview") && i + 1 < n) p.fonte_liveview = utf8(a[++i]);
         else if (e(L"--source", L"--fonte") && i + 1 < n) p.fonte = a[++i];
         else if (e(L"--transmit", L"--transmitir")) p.transmitir = true;

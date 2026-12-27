@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: cli.cpp vtx.h
+#: cli.cpp encoder_mf.h vtx.h
 msgid "no graphics card found through DXGI"
 msgstr ""
 
@@ -200,6 +200,10 @@ msgid "tinkerglass (the default), tinkerglass-n3 (the Goggles N3) or visor; add 
 msgstr ""
 
 #: cli.cpp
+msgid "nvidia or windows, the experimental one, for any card (nvidia, if graphics card 0 is one)"
+msgstr ""
+
+#: cli.cpp
 msgid "auto, vblank or timer (auto: vblank if the monitor is a multiple of --fps)"
 msgstr ""
 
@@ -359,6 +363,11 @@ msgstr ""
 #: cli.cpp
 #, c-format
 msgid "the stats color must be RRGGBB, in hexadecimal, not %s"
+msgstr ""
+
+#: cli.cpp
+#, c-format
+msgid "the encoder is nvidia or windows, not %s"
 msgstr ""
 
 #: cli.cpp
@@ -697,6 +706,83 @@ msgstr ""
 #: dvr.h
 #, c-format
 msgid "the video could not be written: %s"
+msgstr ""
+
+#: encoder_mf.h
+msgid "Windows has no Media Foundation, which VTX needs without NVENC: install the Media Feature Pack, in the optional features"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "Media Foundation did not start (%s)"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the driver of the %s offers Windows no H.264 encoder"
+msgstr ""
+
+#. the name of the encoder, the graphics card and the version of its driver
+#: encoder_mf.h
+#, c-format
+msgid "encoder: %s, through Windows, on the %s, driver %s"
+msgstr ""
+
+#. technical details of the H.264, for the log
+#: encoder_mf.h
+#, c-format
+msgid "; H.264 profile %d, level %.1f, %u reference frames, %d slices, %d frames held"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "; settings that it refused: %s"
+msgstr ""
+
+#. %s is the name of an encoder; then, the step that failed, in English, and the error code
+#: encoder_mf.h
+#, c-format
+msgid "the %s failed to open: %s (%s)"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s took %d frames and delivered none"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s delivered no SPS and PPS"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the video processor of the %s does not convert the frame to NV12 (%s)"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s did not take the frame (%s)"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s did not deliver the frame (%s)"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s reorders the frames, and the goggles would show them late"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s stopped (%s)"
+msgstr ""
+
+#: encoder_mf.h
+#, c-format
+msgid "the %s stopped answering"
 msgstr ""
 
 #: ffmpeg_process.h
@@ -1628,6 +1714,11 @@ msgstr ""
 
 #: page_vtx.cpp
 #, c-format
+msgid "The encoder is nvidia or windows, not %s"
+msgstr ""
+
+#: page_vtx.cpp
+#, c-format
 msgid "Could not find the source %s"
 msgstr ""
 
@@ -2083,7 +2174,7 @@ msgid "the window capture failed (%s: %s)"
 msgstr ""
 
 #: vtx.h
-msgid "cannot find nvEncodeAPI64.dll: VTX only encodes on an NVIDIA card, with its driver"
+msgid "cannot find nvEncodeAPI64.dll, from the NVIDIA driver"
 msgstr ""
 
 #: vtx.h
@@ -2217,6 +2308,12 @@ msgstr ""
 msgid "the goggles refused the connection: open Mods > PC Sim N3 > Open on them"
 msgstr ""
 
+#. a single line, best under 105 characters; %s is the address of a web page
+#: vtx.h
+#, c-format
+msgid "VTX on this graphics card is experimental: tell us how it goes at %s"
+msgstr ""
+
 #: vtx.h
 #, c-format
 msgid "Windows error: %s"
@@ -2225,6 +2322,12 @@ msgstr ""
 #: vtx.h
 #, c-format
 msgid "error: %s"
+msgstr ""
+
+#. %s is why NVENC did not open
+#: vtx.h
+#, c-format
+msgid "%s; trying the encoder that the driver offers through Windows"
 msgstr ""
 
 #. "maximum performance", "adaptive"…

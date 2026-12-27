@@ -86,6 +86,14 @@ Goggles Utils powstał najpierw dla moda Visor, bo to z niego korzystał autor. 
 
 **Jeśli używasz Visora i chcesz pomóc w utrzymaniu zgodności Goggles Utils z jego kolejnymi wersjami, zapraszamy do współpracy.** Już samo wypróbowanie nowej wersji i opisanie, co się stało, bardzo pomaga. Na początek [otwórz zgłoszenie](https://github.com/vsserafim/goggles-utils/issues) albo przeczytaj [CONTRIBUTING.md](CONTRIBUTING.md), po angielsku.
 
+## Masz kartę AMD lub Intel?
+
+VTX może teraz używać także ich, ale to funkcja **eksperymentalna i potrzebuje testerów**. Autor nie ma karty AMD ani Intel. Tę samą ścieżkę dało się sprawdzić tylko z koderem, który sterownik NVIDIA udostępnia systemowi Windows, z symulowanymi goglami, i tam działała równie dobrze jak zwykła. Na karcie AMD lub Intel i na prawdziwych goglach nikt jej jeszcze nie wypróbował.
+
+**Jeśli masz taką kartę, wypróbuj VTX i [otwórz zgłoszenie](https://github.com/vsserafim/goggles-utils/issues) z opisem, jak poszło**, nawet jeśli wszystko zadziałało. Podaj kartę, sterownik i gogle, liczbę klatek na sekundę oraz to, czy obraz był płynny, miał właściwe kolory i nie był opóźniony. W **Diagnostyce** przycisk **Kopiuj dziennik** daje koder i jego czasy: przeczytaj dziennik przed publikacją, bo zgłoszenia są publiczne. Testuj na ziemi, nigdy podczas lotu.
+
+Nie trzeba niczego wybierać: aplikacja sama rozpoznaje kartę. LiveView działa z każdą kartą, a DVR też, oprócz jakości bezstratnej.
+
 ## Zanim zaczniesz
 
 Goggles Utils to niezależny, nieoficjalny projekt. Nie został stworzony ani zatwierdzony przez DJI i nie jest przez tę firmę
@@ -109,7 +117,7 @@ Kabla USB-C, który przesyła dane, oraz:
 | Funkcja | W goglach | Na komputerze |
 |---|---|---|
 | LiveView | [Tinkerglass](https://tinkerglass.org) i jego mod **Screen Cast** albo nic poza oryginalnym firmware'em DJI | Windows 10 2004 lub nowszy, 64-bitowy |
-| VTX | Tinkerglass i jego mod **PC Display** albo Visor z **PC Sim**. Na Goggles N3 Tinkerglass z modem **[PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3)** | Windows 10 2004 lub nowszy, 64-bitowy, oraz karta NVIDIA jako główna karta graficzna, ze sterownikiem 570 lub nowszym |
+| VTX | Tinkerglass i jego mod **PC Display** albo Visor z **PC Sim**. Na Goggles N3 Tinkerglass z modem **[PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3)** | Windows 10 2004 lub nowszy, 64-bitowy, oraz karta NVIDIA jako główna karta graficzna, ze sterownikiem 570 lub nowszym. Karty AMD i Intel są [eksperymentalne](#masz-kartę-amd-lub-intel) |
 | DVR | Nic: ta funkcja pracuje na plikach z karty pamięci | Windows 10 2004 lub nowszy, 64-bitowy. Ulepszone obrazy korzystają z karty graficznej |
 
 Potrzebny jest Tinkerglass **0.5.0 lub nowszy**, z modami Screen Cast 0.5.0 i PC Display 0.6.0 lub nowszymi. Na dzień 25 grudnia

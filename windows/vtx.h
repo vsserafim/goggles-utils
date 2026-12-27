@@ -7,13 +7,16 @@
 // gets it even behind others. The whole image goes into the 1920 x 1080 frame, centered, scaled down only when
 // it does not fit and never scaled up, with black around it. The mouse pointer goes on top, if requested: on a
 // screen, drawn by Direct2D where Desktop Duplication says it is; on a window, by Windows.Graphics.Capture
-// itself. The H.264 comes out of NVENC with the settings that VisorSim uses, and goes out on a clock of its
-// own: one frame per period, repeating the image when it has not changed, like VisorSim's "repeat frames". The
-// clock is the monitor's vblank when its refresh rate is a multiple of the sending rate, and a high-resolution
-// timer when it is not.
+// itself. The H.264 comes out of NVENC with the settings that VisorSim uses or, on a card without it, out of the
+// encoder that its driver offers through Windows (encoder_mf.h, experimental). It goes out on a clock of its own:
+// one frame per period, repeating the image when it has not changed, like VisorSim's "repeat frames". The clock is
+// the monitor's vblank when its refresh rate is a multiple of the sending rate, and a high-resolution timer when it
+// is not.
 
 #pragma once
 
+#include "encoder.h"
+#include "encoder_mf.h"
 #include "pcdisplay.h"
 #include "visor.h"
 
@@ -411,7 +414,7 @@ inline std::string descrever_fonte(const Fonte& f) {
 // --- What is drawn over the final frame, by Direct2D -----------------------------------------
 //
 // The mouse pointer of the screen and the stats, in the top left corner, on the same D3D11 device and in the
-// same queue, before NVENC. Direct2D only opens on the first drawing; if it does not open, the sending goes on
+// same queue, before the encoder. Direct2D only opens on the first drawing; if it does not open, the sending goes on
 // with nothing on top.
 
 // The text of the stats: the size, in frame pixels, and the color, as 0xRRGGBB.
@@ -557,7 +560,7 @@ struct Placa {
     ComPtr<ID3D11DeviceContext1> ctx1;
     ComPtr<ID3D11Texture2D> quadro;       // 1920 x 1080 BGRA: the image of the source, repeated when it does not change
     ComPtr<ID3D11RenderTargetView> alvo;  // to clear it, and for the test pattern
-    // The frame that goes to NVENC: the copy of quadro at each tick, with what is drawn on top only in it, so
+    // The frame that goes to the encoder: the copy of quadro at each tick, with what is drawn on top only in it, so
     // that nothing leaves a trail in the frame that is repeated.
     ComPtr<ID3D11Texture2D> quadro_final;
     Sobreposicao sobre;
@@ -615,7 +618,7 @@ struct Placa {
         return true;
     }
 
-    // The frame of each tick, in quadro_final, which goes to NVENC, with the pointer of the screen and the text
+    // The frame of each tick, in quadro_final, which goes to the encoder, with the pointer of the screen and the text
     // of the stats on top, when there are any.
     void finalizar(const Cursor* cursor, const std::wstring& texto, EstiloTexto estilo) {
         ctx->CopyResource(quadro_final.Get(), quadro.Get());
@@ -1029,17 +1032,16 @@ struct Captura {
 
 // --- NVENC ----------------------------------------------------------------------------------
 
-struct Codificador {
+struct NvencEncoder : FrameEncoder {
     HMODULE dll = nullptr;
     NV_ENCODE_API_FUNCTION_LIST f = {};
     void* enc = nullptr;
     NV_ENC_REGISTERED_PTR registrado = nullptr;
     NV_ENC_OUTPUT_PTR saida = nullptr;
-    uint64_t n = 0;
-    bool inteiro = false;  // whether the last frame is an IDR
-    double ms_mapear = 0, ms_codificar = 0, ms_buscar = 0;  // of the last frame
 
-    ~Codificador() { fechar(); }
+    ~NvencEncoder() override { fechar(); }
+
+    std::string describe() const override { return ""; }
 
     void fechar() {
         if (enc) {
@@ -1068,10 +1070,10 @@ struct Codificador {
     // The ultra-low latency settings, compatible with VisorSim's, and the H.264 VUI that the Python prototype
     // sent and the goggles displayed on 2026-12-07. PC Display on Tinkerglass asks for the color in BT.709, and
     // not in BT.601.
-    bool iniciar(ID3D11Device* dev, ID3D11Texture2D* entrada, int fps, double mbps, bool bt709, std::string& erro) {
+    bool start(ID3D11Device* dev, ID3D11Texture2D* entrada, int fps, double mbps, bool bt709, std::string& erro) override {
         dll = LoadLibraryW(L"nvEncodeAPI64.dll");
         if (!dll) {
-            erro = tr("cannot find nvEncodeAPI64.dll: VTX only encodes on an NVIDIA card, with its driver");
+            erro = tr("cannot find nvEncodeAPI64.dll, from the NVIDIA driver");
             return false;
         }
         auto versao_max = (NVENCSTATUS(NVENCAPI*)(uint32_t*))GetProcAddress(dll, "NvEncodeAPIGetMaxSupportedVersion");
@@ -1194,7 +1196,8 @@ struct Codificador {
         return true;
     }
 
-    bool codificar(bool idr, std::vector<uint8_t>& au, std::string& erro) {
+    bool encode(bool idr, std::vector<EncodedFrame>& ready, std::string& erro) override {
+        ready.resize(1);  // NVENC always delivers the frame that it was given
         NV_ENC_MAP_INPUT_RESOURCE m = {};
         m.version = NV_ENC_MAP_INPUT_RESOURCE_VER;
         m.registeredResource = registrado;
@@ -1227,8 +1230,8 @@ struct Codificador {
             st = f.nvEncLockBitstream(enc, &l);
             if (st == NV_ENC_SUCCESS) {
                 const uint8_t* d = (const uint8_t*)l.bitstreamBufferPtr;
-                au.assign(d, d + l.bitstreamSizeInBytes);
-                inteiro = l.pictureType == NV_ENC_PIC_TYPE_IDR;
+                ready[0].bytes.assign(d, d + l.bitstreamSizeInBytes);
+                ready[0].idr = l.pictureType == NV_ENC_PIC_TYPE_IDR;
                 f.nvEncUnlockBitstream(enc, saida);
             } else {
                 ok = false;
@@ -1568,10 +1571,34 @@ struct Destino {
     }
 };
 
+// Which encoder makes the H.264. AUTO is NVENC on an NVIDIA card, and the one that the driver offers through Windows on
+// the others, or if NVENC does not open.
+enum class EncoderChoice { AUTO, NVENC, WINDOWS };
+
+// The value of --encoder. false if there is no such encoder.
+inline bool read_encoder(const std::string& s, EncoderChoice& e) {
+    if (s != "nvidia" && s != "windows") return false;
+    e = s == "nvidia" ? EncoderChoice::NVENC : EncoderChoice::WINDOWS;
+    return true;
+}
+
+inline constexpr UINT NVIDIA_VENDOR = 0x10DE;
+
+// Whether graphics card 0, the only one that VTX uses, is an NVIDIA card. Without one that answers, true: the error is
+// then the one about the card.
+inline bool card_is_nvidia(IDXGIAdapter1* card = nullptr) {
+    ComPtr<IDXGIFactory1> f;
+    ComPtr<IDXGIAdapter1> first = card;
+    DXGI_ADAPTER_DESC1 d = {};
+    if (!first && (FAILED(CreateDXGIFactory1(IID_PPV_ARGS(&f))) || FAILED(f->EnumAdapters1(0, &first)))) return true;
+    return FAILED(first->GetDesc1(&d)) || d.VendorId == NVIDIA_VENDOR;
+}
+
 struct Ajustes {
     int fps = 100;
     double mbps = 24;  // the one recommended for 100
     Destino destino;
+    EncoderChoice encoder = EncoderChoice::AUTO;
     double segundos = 0;           // 0: until asked to stop
     std::string relogio = "auto";  // auto, vblank or timer
     std::string arquivo;           // writes the H.264 that was sent
@@ -1604,9 +1631,16 @@ inline bool ler_cor(const std::string& texto, uint32_t& cor) {
     return true;
 }
 
+// Where to say how the experimental encoder went.
+inline const char* ISSUES = "github.com/vsserafim/goggles-utils/issues";
+
+// i18n: a single line, best under 105 characters; %s is the address of a web page
+inline std::string experimental_notice() { return formatar(tr("VTX on this graphics card is experimental: tell us how it goes at %s"), ISSUES); }
+
 struct Envio {
     Ajustes o;
     std::atomic<bool> parar{false};
+    std::atomic<bool> experimental{false};  // whether it uses the experimental encoder, or tried to
     // The mouse pointer and the stats on the goggles, with their size and color; they take effect from the next
     // tick, also with the sending running.
     std::atomic<bool> mostrar_cursor{true}, mostrar_medidas{false};
@@ -1652,6 +1686,26 @@ private:
     Fonte proxima;
     bool tem_proxima = false;
 
+    std::unique_ptr<FrameEncoder> open_encoder(Placa& p, bool bt709, std::string& error) {
+        auto start = [&](std::unique_ptr<FrameEncoder> e, std::string& why) {
+            if (!e->start(p.dev.Get(), p.quadro_final.Get(), o.fps, o.mbps, bt709, why)) e.reset();
+            return e;
+        };
+        const bool nvenc = o.encoder == EncoderChoice::NVENC || (o.encoder == EncoderChoice::AUTO && card_is_nvidia(p.adaptador.Get()));
+        if (nvenc) {
+            auto e = start(std::make_unique<NvencEncoder>(), error);
+            if (e || o.encoder == EncoderChoice::NVENC) return e;
+            avisar(Evento::INFO, formatar(tr("%s; trying the encoder that the driver offers through Windows"), error.c_str()));  // i18n: %s is why NVENC did not open
+        }
+        std::string why;
+        auto e = start(std::make_unique<media_foundation::Encoder>(), why);
+        experimental = e || !nvenc;  // also if it did not open, which is when a report helps the most
+        if (experimental) avisar(Evento::INFO, experimental_notice());
+        // With both refused on an NVIDIA card, the reason that helps is NVENC's, such as an old driver.
+        if (!e) error = nvenc ? formatar("%s; %s", error.c_str(), why.c_str()) : why;
+        return e;
+    }
+
     int laco(const Fonte& inicial) {
         std::string erro;
         {
@@ -1668,11 +1722,12 @@ private:
             return 1;
         }
         const std::unique_ptr<Saida> oculos = o.destino.abrir(o.diagnostico);
-        Codificador cod;
-        if (!cod.iniciar(placa.dev.Get(), placa.quadro_final.Get(), o.fps, o.mbps, oculos->bt709(), erro)) {
+        const std::unique_ptr<FrameEncoder> cod = open_encoder(placa, oculos->bt709(), erro);
+        if (!cod) {
             avisar(Evento::ERRO, erro);
             return 1;
         }
+        if (const std::string which = cod->describe(); !which.empty()) avisar(Evento::INFO, which);
         Captura cap;
         if (!cap.abrir(placa, inicial, erro)) {
             avisar(Evento::ERRO, erro);
@@ -1711,11 +1766,10 @@ private:
                 if (arq) fclose(arq);
                 return 1;
             }
-            fprintf(reg, "frame,tick_s,delay_ms,capture_ms,encode_ms,send_ms,bytes,new_image,skipped,map_ms,nvenc_ms,fetch_ms\n");
+            fprintf(reg, "frame,tick_s,delay_ms,capture_ms,encode_ms,send_ms,bytes,new_image,skipped,prepare_ms,encoder_ms,fetch_ms\n");
         }
 
         bool conectado = false;
-        std::vector<uint8_t> au;
         const double inicio = agora();
         uint64_t total_quadros = 0, total_bytes = 0;
         std::string ultimo_aviso;
@@ -1763,9 +1817,9 @@ private:
             const std::wstring nada;
             double j_ini = agora(), ultimo_envio = 0, cod_soma = 0, envio_max = 0;
             uint64_t j_quadros = 0, j_bytes = 0, j_imagens = 0;
-            bool idr = true, tem_pronto = false, pronto_inteiro = false;
+            bool idr = true;
             int vblanks = 0;
-            std::vector<uint8_t> pronto;  // the frame encoded on the previous tick, which goes out at the start of this one
+            std::vector<EncodedFrame> prontos;  // what came out of the encoder on the previous tick, which goes out at the start of this one
             while (!acabou() && !oculos->caiu) {
                 int64_t pulados = 0;
                 double atraso = 0;
@@ -1782,15 +1836,18 @@ private:
                 // does not reach the goggles. It costs one period of latency.
                 const double t_tique = agora();
                 double t_env = t_tique;
-                if (tem_pronto) {
-                    if (!oculos->mandar(pronto.data(), (uint32_t)pronto.size(), pronto_inteiro)) break;
+                if (!prontos.empty()) {
+                    for (const EncodedFrame& f : prontos) {
+                        if (!oculos->mandar(f.bytes.data(), (uint32_t)f.bytes.size(), f.idr)) break;
+                        if (arq) fwrite(f.bytes.data(), 1, f.bytes.size(), arq);
+                        j_quadros++;
+                        j_bytes += f.bytes.size();
+                        total_quadros++;
+                        total_bytes += f.bytes.size();
+                    }
+                    if (oculos->caiu) break;
                     if (oculos->quer_inteiro()) idr = true;
                     t_env = agora();
-                    if (arq) fwrite(pronto.data(), 1, pronto.size(), arq);
-                    j_quadros++;
-                    j_bytes += pronto.size();
-                    total_quadros++;
-                    total_bytes += pronto.size();
                     envio_max = std::max(envio_max, t_env - t_tique);
                     if (ultimo_envio > 0) {
                         m.tique_max_ms = std::max(m.tique_max_ms, (t_tique - ultimo_envio) * 1e3);
@@ -1852,22 +1909,21 @@ private:
                     avisar(Evento::IMAGEM, descrever_encaixe(placa.largura, placa.altura));
                 }
                 const double t_cap = agora();
-                if (!cod.codificar(idr, au, erro)) {
+                if (!cod->encode(idr, prontos, erro)) {
                     avisar(Evento::ERRO, erro);
                     codigo = 1;
                     parar = true;
                     break;
                 }
                 idr = false;
-                pronto.swap(au);
-                tem_pronto = true;
-                pronto_inteiro = cod.inteiro;
                 const double t_cod = agora();
+                size_t bytes = 0;
+                for (const EncodedFrame& f : prontos) bytes += f.bytes.size();
                 if (reg)
-                    fprintf(reg, "%llu,%.6f,%.3f,%.3f,%.3f,%.3f,%zu,%d,%lld,%.3f,%.3f,%.3f\n", (unsigned long long)cod.n - 1,
+                    fprintf(reg, "%llu,%.6f,%.3f,%.3f,%.3f,%.3f,%zu,%d,%lld,%.3f,%.3f,%.3f\n", (unsigned long long)cod->n - 1,
                             t_tique - inicio, atraso * 1e3, (t_cap - t_env) * 1e3, (t_cod - t_cap) * 1e3, (t_env - t_tique) * 1e3,
-                            pronto.size(), (int)(j_imagens != imagens_antes), (long long)pulados, cod.ms_mapear, cod.ms_codificar,
-                            cod.ms_buscar);
+                            bytes, (int)(j_imagens != imagens_antes), (long long)pulados, cod->ms_mapear, cod->ms_codificar,
+                            cod->ms_buscar);
                 m.pulados += (uint64_t)pulados;
                 cod_soma += t_cod - t_cap;
                 m.cod_max_ms = std::max(m.cod_max_ms, (t_cod - t_cap) * 1e3);
