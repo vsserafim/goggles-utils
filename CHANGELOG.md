@@ -3,7 +3,9 @@
 One version for Windows and Android, the one in the `VERSION` file. Versions 0.1.0 and 0.2.0, only
 for Windows, came before this repository, and their installers are not here.
 
-## Unreleased
+## 0.5.0 - 2026-12-27
+
+VTX on AMD and Intel graphics cards, still experimental. The Android app is the same as in 0.3.0, with the new number.
 
 **New**
 
