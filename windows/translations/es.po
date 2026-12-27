@@ -188,16 +188,16 @@ msgid "their color, in hexadecimal (ffffff, white)"
 msgstr "su color, en hexadecimal (ffffff, blanco)"
 
 #: cli.cpp
-msgid "frames per second (100)"
-msgstr "fotogramas por segundo (100)"
+msgid "frames per second (100, or 120 with tinkerglass-n3)"
+msgstr "fotogramas por segundo (100, o 120 con tinkerglass-n3)"
 
 #: cli.cpp
 msgid "H.264 bitrate, in Mb/s (the recommended one for --fps: 12 at 50, 16 at 60, 24 at 100, 30 at 120)"
 msgstr "tasa de bits del H.264, en Mb/s (la recomendada según --fps: 12 para 50, 16 para 60, 24 para 100, 30 para 120)"
 
 #: cli.cpp
-msgid "tinkerglass (the default) or visor; add @H:P for a test receiver"
-msgstr "tinkerglass (el predeterminado) o visor; añade @H:P para un receptor de prueba"
+msgid "tinkerglass (the default), tinkerglass-n3 (the Goggles N3) or visor; add @H:P for a test receiver"
+msgstr "tinkerglass (el predeterminado), tinkerglass-n3 (las Goggles N3) o visor; añade @H:P para un receptor de prueba"
 
 #: cli.cpp
 msgid "auto, vblank or timer (auto: vblank if the monitor is a multiple of --fps)"
@@ -245,8 +245,8 @@ msgstr "solo muestra lo que el archivo dice de sus imágenes"
 
 #: cli.cpp
 #, c-format
-msgid "goggles-utils-cli %s: receives LiveView from the Goggles 3, and sends them a screen or a window from the PC, through the Tinkerglass PC Display or the Visor PC Sim"
-msgstr "goggles-utils-cli %s: recibe el LiveView de las Goggles 3 y les envía una pantalla o una ventana del PC, mediante PC Display de Tinkerglass o PC Sim de Visor"
+msgid "goggles-utils-cli %s: receives LiveView from the Goggles 3, and sends a screen or a window from the PC to them or to the Goggles N3"
+msgstr "goggles-utils-cli %s: recibe el LiveView de las Goggles 3 y envía una pantalla o una ventana del PC a esas gafas o a las Goggles N3"
 
 #: cli.cpp
 msgid "with any command:"
@@ -278,8 +278,8 @@ msgid "Before liveview: with Tinkerglass, just connect the goggles over USB, and
 msgstr "Antes de liveview: con Tinkerglass, basta con conectar las gafas por USB y Screen Cast se abre solo; con DJI, configura la red y, en las gafas, mueve el botón 5D hacia atrás y activa Share Liveview to Mobile Device via Wi-Fi."
 
 #: cli.cpp
-msgid "Before send: with Tinkerglass, just connect the goggles over USB, and PC Display opens by itself; with Visor, open More > PC Sim on them, set up the network, and stop VisorSim."
-msgstr "Antes de send: con Tinkerglass, basta con conectar las gafas por USB y PC Display se abre solo; con Visor, abre en ellas More > PC Sim, configura la red y detén VisorSim."
+msgid "Before send: with Tinkerglass, just connect the goggles over USB, and PC Display opens by itself; with tinkerglass-n3, open Mods > PC Sim N3 > Open on them and set up the network; with Visor, open More > PC Sim on them, set up the network, and stop VisorSim."
+msgstr "Antes de send: con Tinkerglass, basta con conectar las gafas por USB y PC Display se abre solo; con tinkerglass-n3, abre en ellas Mods > PC Sim N3 > Open y configura la red; con Visor, abre en ellas More > PC Sim, configura la red y detén VisorSim."
 
 #: cli.cpp
 msgid "The former Portuguese names of the commands and options still work."
@@ -363,8 +363,8 @@ msgstr "el color de las estadísticas debe ser RRGGBB, en hexadecimal, no %s"
 
 #: cli.cpp
 #, c-format
-msgid "the target is tinkerglass or visor, with @H:P added for a test receiver, not %s"
-msgstr "el destino es tinkerglass o visor, con @H:P detrás para un receptor de prueba, no %s"
+msgid "the target is tinkerglass, tinkerglass-n3 or visor, with @H:P added for a test receiver, not %s"
+msgstr "el destino es tinkerglass, tinkerglass-n3 o visor, con @H:P detrás para un receptor de prueba, no %s"
 
 #: cli.cpp
 #, c-format
@@ -1479,6 +1479,11 @@ msgstr "Transmitir"
 msgid "On the goggles, open More > PC Sim. Here, choose what to send and click Transmit."
 msgstr "En las gafas, abre More > PC Sim. Aquí, elige qué enviar y haz clic en Transmitir."
 
+#. a single line, best under 105 characters; Transmit is the button; tinkerglass is a row of the goggles menu
+#: page_vtx.cpp
+msgid "On the goggles, in the tinkerglass row, open Mods > PC Sim N3 > Open. Here, click Transmit."
+msgstr "En las gafas, en la fila tinkerglass, abre Mods > PC Sim N3 > Open. Aquí, haz clic en Transmitir."
+
 #. a single line, best under 105 characters; Transmit is the button
 #: page_vtx.cpp
 msgid "Connect the goggles over USB and click Transmit: PC Display opens on them by itself, no network needed."
@@ -1618,8 +1623,8 @@ msgstr "La transmisión se detuvo"
 
 #: page_vtx.cpp
 #, c-format
-msgid "The target is tinkerglass or visor, not %s"
-msgstr "El destino es tinkerglass o visor, no %s"
+msgid "The target is tinkerglass, tinkerglass-n3 or visor, not %s"
+msgstr "El destino es tinkerglass, tinkerglass-n3 o visor, no %s"
 
 #: page_vtx.cpp
 #, c-format
@@ -1923,10 +1928,6 @@ msgid "no response from %s: are the goggles on USB, with their network set up on
 msgstr "sin respuesta de %s: ¿están las gafas conectadas por USB, con su red configurada en el PC?"
 
 #: visor.h
-msgid "the goggles refused the connection: open More > PC Sim on them"
-msgstr "las gafas rechazaron la conexión: abre en ellas More > PC Sim"
-
-#: visor.h
 #, c-format
 msgid "the handshake was not sent (Winsock %d)"
 msgstr "no se envió el handshake (Winsock %d)"
@@ -2200,8 +2201,21 @@ msgstr "PC Sim de Visor"
 
 #. goes inside a sentence, as in "transmitting to %s"; without an article
 #: vtx.h
+msgid "Tinkerglass PC Sim"
+msgstr "PC Sim de Tinkerglass"
+
+#. goes inside a sentence, as in "transmitting to %s"; without an article
+#: vtx.h
 msgid "Tinkerglass PC Display"
 msgstr "PC Display de Tinkerglass"
+
+#: vtx.h
+msgid "the goggles refused the connection: open More > PC Sim on them"
+msgstr "las gafas rechazaron la conexión: abre en ellas More > PC Sim"
+
+#: vtx.h
+msgid "the goggles refused the connection: open Mods > PC Sim N3 > Open on them"
+msgstr "las gafas rechazaron la conexión: abre en ellas Mods > PC Sim N3 > Open"
 
 #: vtx.h
 #, c-format

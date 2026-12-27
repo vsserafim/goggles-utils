@@ -10,7 +10,7 @@
 
 </div>
 
-**Goggles Utils** to darmowa aplikacja open source, która łączy DJI Goggles 3 z komputerem samym kablem USB-C. Wyświetla ekran komputera w goglach, pokazuje i nagrywa na komputerze to, co pokazują gogle, i zamienia nagrania z analogowego DVR w dobrze wyglądające filmy. Działa z **Tinkerglassem** i z **Visorem**, a LiveView działa też z oryginalnym oprogramowaniem DJI.
+**Goggles Utils** to darmowa aplikacja open source, która łączy DJI Goggles 3 z komputerem samym kablem USB-C. Wyświetla ekran komputera w goglach, pokazuje i nagrywa na komputerze to, co pokazują gogle, i zamienia nagrania z analogowego DVR w dobrze wyglądające filmy. Działa z **Tinkerglassem** i z **Visorem**, a LiveView działa też z oryginalnym oprogramowaniem DJI. Na **Goggles N3** działa też VTX, z Tinkerglassem.
 
 <p align="center"><img src="docs/images/vtx.png" width="820" alt="VTX"><br><sub>VTX w systemie Windows. Ilustracje na tej stronie pokazują symulowane gogle i narysowany lot, z aplikacją po angielsku.</sub></p>
 
@@ -20,7 +20,7 @@
 
 - **Co wysłać:** cały ekran lub okno programu, z podglądem tego, jak wygląda w goglach.
 - **Zmiana w locie:** wybierz inny ekran lub okno bez przerywania transmisji.
-- **Klatki na sekundę:** 50, 60, 100 lub 120 kl./s, w 1080p.
+- **Klatki na sekundę:** 50, 60, 100 lub 120 kl./s, w 1080p. Na Goggles N3 – 60 lub 120.
 - **Bitrate:** od 10 do 50 Mb/s. Aplikacja podpowiada właściwy dla danej liczby klatek.
 - **Wskaźnik myszy:** widoczny w goglach albo nie.
 - **Pasek zadań:** jeśli chcesz, sam się ukrywa podczas nadawania całego ekranu.
@@ -29,7 +29,7 @@
 - **Bez zniekształceń:** ekran dowolnej wielkości mieści się w goglach bez rozciągania.
 - **Dane na żywo:** z Tinkerglassem widać klatki, które dotarły do gogli, klatki utracone i opóźnienie.
 - **Maksymalna wydajność:** profil zasilania karty NVIDIA, tylko dla tej aplikacji, który zapobiega zacięciom.
-- **Cel:** Tinkerglass (PC Display) lub Visor (PC Sim).
+- **Cel:** na Goggles 3 Tinkerglass (PC Display) lub Visor (PC Sim). Na Goggles N3 Tinkerglass (PC Sim N3).
 
 ### LiveView: gogle na komputerze
 
@@ -68,7 +68,7 @@
 
 | W goglach | Wersja | Co przetestowano |
 |---|---|---|
-| Oprogramowanie DJI | 01.00.1600 | To, które obsługuje Tinkerglass |
+| Oprogramowanie DJI, Goggles 3 | 01.00.1600 | To, które obsługuje Tinkerglass |
 | **Tinkerglass** | 0.5.0-dev-965db8e0 | Wszystko z trzech kolejnych wierszy, 25 grudnia 2026 r., w systemie Windows 10 |
 | Screen Cast | 0.6.1 | LiveView w 1080p przy 30 kl./s przez prawie 7 minut, bez utraty klatek |
 | PC Display | 0.7.0 | VTX w 1080p przy 100 kl./s: 7744 klatki, żadna nie przepadła, 3,6 ms od wysłania do ekranu |
@@ -76,6 +76,7 @@
 | Źródło DJI, bez udziału żadnego moda | – | LiveView w 1080p przy 30 kl./s |
 | **Visor**, PC Sim | Numeru nie zapisano, test z 7 grudnia 2026 r. | VTX przy 100 kl./s, ale z pcsim-vtx, wcześniejszą aplikacją. Sam Goggles Utils nadawał tylko do symulowanego PC Sim |
 | **Visor**, analogowy DVR | – | Przekonwertowano dwa całe nagrania NTSC |
+| **Goggles N3**, PC Sim N3 | 0.1.2, z oprogramowaniem DJI 01.00.0900 | VTX w 1080p przy 120 kl./s przez prawie 4 minuty, 26 grudnia 2026 r.: 27 819 klatek, a gogle nie zgłosiły żadnych strat. Nadawała wersja 0.2.0, jako Visor, który używa tego samego protokołu |
 
 To gogle autora. W systemie Windows 11 wszystko zadziałało z symulowanymi goglami. Aplikacja na Androida zadziałała z Tinkerglass na tych goglach, na tablecie z Androidem 17, ale niczego nie mierzono. Jeśli wypróbujesz coś, czego tu nie ma, [napisz, jak poszło](https://github.com/vsserafim/goggles-utils/issues). Wszystkie liczby są w [przewodniku po Windows](windows/README.md#measured-results), po angielsku.
 
@@ -108,7 +109,7 @@ Kabla USB-C, który przesyła dane, oraz:
 | Funkcja | W goglach | Na komputerze |
 |---|---|---|
 | LiveView | [Tinkerglass](https://tinkerglass.org) i jego mod **Screen Cast** albo nic poza oryginalnym firmware'em DJI | Windows 10 2004 lub nowszy, 64-bitowy |
-| VTX | Tinkerglass i jego mod **PC Display** albo Visor z **PC Sim** | Windows 10 2004 lub nowszy, 64-bitowy, oraz karta NVIDIA jako główna karta graficzna, ze sterownikiem 570 lub nowszym |
+| VTX | Tinkerglass i jego mod **PC Display** albo Visor z **PC Sim**. Na Goggles N3 Tinkerglass z modem **[PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3)** | Windows 10 2004 lub nowszy, 64-bitowy, oraz karta NVIDIA jako główna karta graficzna, ze sterownikiem 570 lub nowszym |
 | DVR | Nic: ta funkcja pracuje na plikach z karty pamięci | Windows 10 2004 lub nowszy, 64-bitowy. Ulepszone obrazy korzystają z karty graficznej |
 
 Potrzebny jest Tinkerglass **0.5.0 lub nowszy**, z modami Screen Cast 0.5.0 i PC Display 0.6.0 lub nowszymi. Na dzień 25 grudnia
@@ -116,6 +117,9 @@ Potrzebny jest Tinkerglass **0.5.0 lub nowszy**, z modami Screen Cast 0.5.0 i PC
 rozwojowych, takich jak ta na [dev.tinkerglass.org](https://dev.tinkerglass.org) i ta w jego
 [wierszu poleceń](https://github.com/tinkerglass-org/tinkerglass#quick-start). LiveView z DJI i VTX do Visora nie wymagają
 Tinkerglassa.
+
+Na **Goggles N3** przetestowano tylko VTX, z systemu Windows, z PC Sim N3 0.1.2. LiveView z DJI na nich nie działa: w ich menu nie
+ma potrzebnej opcji.
 
 Aplikacja na Androida wymaga Androida 10 lub nowszego i nie wymaga roota.
 
@@ -139,11 +143,19 @@ jako osobnego programu. Kod źródłowy FFmpeg jest dołączony do każdego wyda
 
 ## Pierwsze kroki
 
-**Z Tinkerglassem** podłącz gogle i poczekaj, aż całkiem się uruchomią. W systemie Windows kliknij **Połącz** w LiveView lub
+**Z Tinkerglassem na Goggles 3** podłącz gogle i poczekaj, aż całkiem się uruchomią. W systemie Windows kliknij **Połącz** w LiveView lub
 **Nadawaj** w VTX. Na Androidzie włącz w goglach **OTG Wired Connection**, w Settings > About, i otwórz **LiveView** lub
 **VTX**. Screen Cast i PC Display otwierają się same, a sieci nie trzeba konfigurować.
 
-**Bez Tinkerglassa**:
+**Z Goggles N3**, aby użyć VTX w systemie Windows:
+
+1. Zainstaluj mod [PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3), podłącz kabel i poczekaj, aż gogle całkiem się
+   uruchomią.
+2. W goglach, w wierszu **tinkerglass** w menu, otwórz **Mods > PC Sim N3 > Open**.
+3. W VTX wybierz cel **Goggles N3: Tinkerglass (PC Sim)**. Za pierwszym razem kliknij **Skonfiguruj sieć** i zaakceptuj monit o
+   uprawnienia administratora. Następnie kliknij **Nadawaj**. Przycisk Wstecz w goglach zamyka PC Sim N3.
+
+**Bez Tinkerglassa**, na Goggles 3:
 
 1. Podłącz kabel i włącz w goglach **OTG Wired Connection**, w Settings > About.
 2. W systemie Windows kliknij za pierwszym razem **Skonfiguruj sieć** i zaakceptuj monit o uprawnienia administratora.
@@ -152,7 +164,8 @@ jako osobnego programu. Kod źródłowy FFmpeg jest dołączony do każdego wyda
    **Camera View Recording**, w Settings > Camera > Advanced Camera Settings. Następnie w systemie Windows wybierz źródło
    **DJI (sieć USB)** i kliknij **Połącz**. Na Androidzie otwórz **LiveView**.
 4. Aby użyć VTX, otwórz w goglach **More > PC Sim**; VisorSim na komputerze musi być zamknięty. Następnie w systemie Windows
-   wybierz cel **Visor** i kliknij **Nadawaj**. Na Androidzie otwórz **VTX** i zmień **Cel** na **Visor (PC Sim)**.
+   wybierz cel **Goggles 3: Visor (PC Sim)** i kliknij **Nadawaj**. Na Androidzie otwórz **VTX** i zmień **Cel** na
+   **Visor (PC Sim)**.
 
 **W przypadku DVR** przeciągnij pliki z karty pamięci do okna i kliknij **Konwertuj**. Oryginały pozostają bez zmian.
 

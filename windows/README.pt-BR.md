@@ -2,7 +2,7 @@
 
 [English](README.md) · **Português**
 
-Uma janela para os DJI Goggles 3 e o seu PC:
+Uma janela para os DJI Goggles 3 e o seu PC. O VTX também transmite ao Goggles N3:
 
 | | O que faz |
 |---|---|
@@ -13,15 +13,16 @@ Uma janela para os DJI Goggles 3 e o seu PC:
 O LiveView e o VTX usam o cabo USB e podem funcionar ao mesmo tempo. O instalador traz dois programas: o `goggles-utils.exe`, o
 aplicativo, e o `goggles-utils-cli.exe`, a linha de comando, para scripts e medições.
 
-**Testado em óculos de verdade:** o LiveView do Tinkerglass e o da DJI, o VTX para o Tinkerglass, e o LiveView e o VTX juntos pelo
-Tinkerglass. **Ainda não:** o VTX para o Visor funcionou em óculos de verdade num aplicativo anterior, separado, mas neste só rodou
-contra óculos simulados. O DVR converteu duas gravações de um Visor de verdade. Os números e as condições de cada um estão em
-[Resultados medidos](#resultados-medidos).
+**Testado em óculos de verdade:** o LiveView do Tinkerglass e o da DJI, o VTX para o Tinkerglass, no Goggles 3 e no Goggles N3, e
+o LiveView e o VTX juntos pelo Tinkerglass. **Ainda não:** o VTX para o Visor funcionou em óculos de verdade num aplicativo
+anterior, separado, mas neste só rodou contra óculos simulados. O DVR converteu duas gravações de um Visor de verdade. Os números
+e as condições de cada um estão em [Resultados medidos](#resultados-medidos).
 
 ## Requisitos
 
 - Windows 10 versão 2004 (build 19041) ou mais novo, de 64 bits (x64).
-- Para o LiveView e o VTX, os DJI Goggles 3 e um cabo USB-C que leve dados. Nenhum outro modelo de óculos foi testado.
+- Para o LiveView, os DJI Goggles 3. Para o VTX, o Goggles 3 ou o Goggles N3. Nenhum outro modelo de óculos foi testado.
+- Um cabo USB-C que leve dados.
 
 O que cada função pede:
 
@@ -29,16 +30,20 @@ O que cada função pede:
 |---|---|---|
 | LiveView do Tinkerglass | Mais nada | O [Tinkerglass](https://tinkerglass.org) com o mod **Screen Cast** |
 | LiveView da DJI | A [rede USB dos óculos](#a-rede-usb-dos-óculos) configurada | Nada a instalar, mas [três ajustes](#liveview) a ativar |
-| VTX para o Tinkerglass | Uma placa da NVIDIA, com driver 570 ou mais novo, que seja a primeira placa de vídeo do PC: veja os [Limites](#limites) | O Tinkerglass com o mod **PC Display** |
-| VTX para o Visor | A mesma placa, e a rede USB dos óculos configurada | O mod Visor, com **More > PC Sim** aberto |
+| VTX para o Tinkerglass, Goggles 3 | Uma placa da NVIDIA, com driver 570 ou mais novo, que seja a primeira placa de vídeo do PC: veja os [Limites](#limites) | O Tinkerglass com o mod **PC Display** |
+| VTX para o Tinkerglass, Goggles N3 | A mesma placa, e a rede USB dos óculos configurada | O Tinkerglass com o mod **[PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3)** aberto |
+| VTX para o Visor, Goggles 3 | A mesma placa, e a rede USB dos óculos configurada | O mod Visor, com **More > PC Sim** aberto |
 | DVR | Para as imagens melhoradas, uma placa de vídeo, de qualquer marca | Nada: bastam os arquivos `VISR_…_UNPROCESSED.mp4` |
 
 Só o VTX precisa de uma placa da NVIDIA.
 
-O Tinkerglass tem de ser o 0.5.0 ou mais novo, com o Screen Cast 0.5.0 e o PC Display 0.6.0 ou mais novos: o 0.4.0 fala um protocolo
-mais antigo, e o aplicativo diz isso ao conectar. Em 25 de dezembro de 2026, o site do Tinkerglass ainda instala o 0.4.0, e o 0.5.0
-só existe em versões de desenvolvimento, como a do
-[dev.tinkerglass.org](https://dev.tinkerglass.org) e a da [linha de comando](https://github.com/tinkerglass-org/tinkerglass#quick-start) dele.
+O LiveView da DJI não funciona no Goggles N3, porque o menu desses óculos não tem a opção de que ele precisa. O LiveView do
+Tinkerglass não foi testado neles. O PC Sim N3 foi testado na versão 0.1.2.
+
+No Goggles 3, o Tinkerglass tem de ser o 0.5.0 ou mais novo, com o Screen Cast 0.5.0 e o PC Display 0.6.0 ou mais novos: o 0.4.0
+fala um protocolo mais antigo, e o aplicativo diz isso ao conectar. Em 25 de dezembro de 2026, o site do Tinkerglass ainda instala
+o 0.4.0, e o 0.5.0 só existe em versões de desenvolvimento, como a do [dev.tinkerglass.org](https://dev.tinkerglass.org) e a da
+[linha de comando](https://github.com/tinkerglass-org/tinkerglass#quick-start) dele.
 
 ## Instalar
 
@@ -64,7 +69,8 @@ Para instalar por um script, sem as telas do instalador: `goggles-utils-<versão
 As quatro áreas ficam em cima: **LiveView**, **VTX**, **DVR** e **Diagnóstico**, também com Ctrl+1 a Ctrl+4. A aba de cada uma
 diz o que está em andamento nela, como "LiveView · gravando" ou "VTX · transmitindo". Trocar de área não interrompe nada.
 
-No rodapé de todas fica o estado da rede USB dos óculos, que só o LiveView da DJI e o VTX para o Visor usam:
+No rodapé de todas fica o estado da rede USB dos óculos, que só o LiveView da DJI e o VTX para o PC Sim, no
+Visor ou no Goggles N3, usam:
 
 | Cor | O que quer dizer |
 |---|---|
@@ -74,7 +80,7 @@ No rodapé de todas fica o estado da rede USB dos óculos, que só o LiveView da
 | Cinza | Os óculos não estão no USB |
 
 O botão ao lado é o **Configurar a rede** ou o **Desfazer a rede**. Os dois pedem permissão pelo Windows (UAC). Dá para configurar
-com o LiveView ou o VTX já esperando os óculos. Para desfazer, antes desconecte o LiveView da DJI e pare o VTX para o Visor.
+com o LiveView ou o VTX já esperando os óculos. Para desfazer, antes desconecte o LiveView da DJI e pare o VTX para o PC Sim.
 
 **Fechar a janela** na área do VTX, ou em qualquer uma enquanto o VTX transmite ou o DVR converte, leva o aplicativo para a bandeja
 do Windows, ao lado do relógio, e tudo continua. Clique no ícone para abrir a janela de novo, ou com o botão direito para **Abrir o
@@ -119,9 +125,9 @@ fazem o mesmo. Durante a transmissão, escolher outra linha troca o que vai aos 
 
 | Opção | De fábrica | O que faz |
 |---|---|---|
-| **Destino** | Tinkerglass (PC Display) | Para onde mandar. Com o Tinkerglass, o PC Display abre sozinho nos óculos, e sair dele por lá encerra a transmissão. Com o **Visor (PC Sim)**, abra More > PC Sim nos óculos, configure a rede e pare o VisorSim, o programa do próprio Visor para o PC, se ele estiver rodando |
-| **Quadros por segundo** | 100 | 50, 60, 100 ou 120 |
-| **Taxa de vídeo (Mb/s)** | 24 | De 10 a 50 |
+| **Destino** | Goggles 3: Tinkerglass (PC Display) | A quais óculos mandar, e a qual mod. Com o **Goggles 3: Tinkerglass (PC Display)**, o PC Display abre sozinho nos óculos, e sair dele por lá encerra a transmissão. Com o **Goggles N3: Tinkerglass (PC Sim)**, abra Mods > PC Sim N3 > Open nos óculos, na linha tinkerglass do menu, e configure a rede. Com o **Goggles 3: Visor (PC Sim)**, abra More > PC Sim nos óculos, configure a rede e pare o VisorSim, o programa do próprio Visor para o PC, se ele estiver rodando |
+| **Quadros por segundo** | 100, ou 120 no Goggles N3 | 50, 60, 100 ou 120. No Goggles N3, 60 ou 120 |
+| **Taxa de vídeo (Mb/s)** | 24, ou 30 no Goggles N3 | De 10 a 50 |
 | **Só o conteúdo da janela, sem a moldura** | Ligado | Manda o interior da janela, sem a barra de título e as bordas |
 | **Mostrar o ponteiro do mouse nos óculos** | Ligado | Por cima da tela ou da janela, no lugar e no tamanho dele |
 | **Mostrar os quadros/s e a taxa nos óculos** | Desligado | "100 fps" e "24 Mbps" no canto de cima à esquerda, com o **Tamanho** e a **Cor** que você escolher |
@@ -145,11 +151,14 @@ volta. Se for maior, é reduzida até caber. Nunca é ampliada.
   menor sem perder quadros por segundo, escolha primeiro os quadros, e depois a taxa.
 - **Os 120** só são usados se você escolher, porque a taxa de atualização da tela dos óculos não foi medida. Eles continuam enquanto
   a taxa basta para eles.
+- **No Goggles N3** é o contrário: 120 é o padrão, e uma taxa de 30 Mb/s ou mais leva aos 120. O aplicativo guarda os quadros por
+  segundo e a taxa desses óculos à parte dos do Goggles 3.
 
 **O estado**, embaixo, fica verde transmitindo, amarelo procurando os óculos e vermelho com erro. Abaixo dele vão as medidas,
 atualizadas a cada segundo. A "imagem nova" é quantas imagens novas por segundo a tela ou a janela deu. Com o Tinkerglass, aparece
-também o que os óculos dizem: os quadros que chegaram à tela, quanto demoraram e quantos se perderam. Se os óculos saírem do USB, o
-aplicativo espera a volta deles.
+também o que os óculos dizem: os quadros que chegaram à tela, quanto demoraram e quantos se perderam. O PC Sim N3 também diz
+quantos quadros recebeu e entregou à tela, e o "Scanout" fica em "--", porque esse ele não manda. Se os óculos saírem do USB, o aplicativo
+espera a volta deles.
 
 ### DVR
 
@@ -236,7 +245,7 @@ do nome:
 | `--source screen:N` | Escolhe uma tela. O N começa em 0, como o `goggles-utils-cli list` as numera. A janela a mostra como "Tela N+1" |
 | `--source window:TEXTO` | Escolhe a janela que tem o texto no título |
 | `--source program:NOME.exe` | Escolhe a janela do programa |
-| `--target tinkerglass` ou `visor` | Para onde o VTX manda |
+| `--target tinkerglass`, `tinkerglass-n3` ou `visor` | Para onde o VTX manda: Goggles 3 com o Tinkerglass, Goggles N3 com o Tinkerglass, ou Goggles 3 com o Visor |
 | `--transmit`, `--stop` | Começa e encerra o VTX |
 | `--liveview-source tinkerglass` ou `dji` | De onde vem o LiveView |
 | `--connect` | Conecta o LiveView |
@@ -264,6 +273,7 @@ Alguns exemplos:
     goggles-utils-cli liveview --source dji --seconds 60 --output voo.h264
     goggles-utils-cli send                                     # monitor 0, 100 quadros/s, 24 Mb/s, ao Tinkerglass
     goggles-utils-cli send --window Liftoff --fps 60
+    goggles-utils-cli send --target tinkerglass-n3             # ao Goggles N3, 120 quadros/s, 30 Mb/s
     goggles-utils-cli send --target visor --pattern            # uma barra que anda, para ver a fluidez nos óculos
     goggles-utils-cli send --monitor 0 --seconds 30 --log tempos.csv --output enviado.h264
     goggles-utils-cli dvr VISR_0001_UNPROCESSED.mp4
@@ -297,7 +307,7 @@ O VTX precisa da placa da NVIDIA aqui também. Ele manda a tela principal, ou a 
     python testing/fake_tinkerglass.py --port 9170 --output chegou.h264 --liveview video.h264 --fps 30 --seconds 30
     windows/build/goggles-utils.exe --target tinkerglass@127.0.0.1:9170 --transmit --liveview-source tinkerglass@127.0.0.1:9170 --connect
 
-    # O PC Sim do Visor. O script termina quando o aplicativo para de transmitir
+    # O PC Sim, como Visor. Para o do Goggles N3, use tinkerglass-n3. O script termina quando o aplicativo para de transmitir
     python testing/pcsimtx.py receiver --port 19153 --output chegou.h264
     windows/build/goggles-utils.exe --target visor@127.0.0.1:19153 --transmit
 
@@ -305,8 +315,8 @@ O VTX precisa da placa da NVIDIA aqui também. Ele manda a tela principal, ou a 
     python testing/fake_liveview.py send video.h264 --port 19003 --fps 30
     windows/build/goggles-utils.exe --liveview-source dji@127.0.0.1:19003 --connect
 
-Quando terminar, apague os arquivos `.h264`: o `chegou.h264` tem a sua tela. O aplicativo fica com o Visor
-como destino, então escolha de novo o seu.
+Quando terminar, apague os arquivos `.h264`: o `chegou.h264` tem a sua tela. O aplicativo fica com o último
+destino, então escolha de novo o seu.
 
 A linha de comando aceita os mesmos endereços, no `send --target` e no `liveview --source`. O `fake_tinkerglass.py` atende um
 programa de cada vez: só o aplicativo faz as duas coisas juntas, na mesma conexão. Os scripts também falham de propósito: o
@@ -370,7 +380,7 @@ Os comentários do código são em inglês, e muitos nomes ainda são em portugu
 | `liveview.h`, `video_view.h` | O LiveView: o protocolo da DJI, a gravação, e a imagem na janela |
 | `vtx.h`, `nvenc/` | O VTX: captura, encaixe, ponteiro, NVENC, relógio e perfil de energia |
 | `tinkerglass.h`, `screencast.h`, `pcdisplay.h` | A conexão USB com o Tinkerglass, e os dois mods dele |
-| `output.h`, `visor.h` | O que os dois destinos do VTX têm em comum, e o PC Sim do Visor |
+| `output.h`, `visor.h` | O que os destinos do VTX têm em comum, e o PC Sim, no Visor e no Goggles N3 |
 | `usb_network.h` | A rede USB dos óculos |
 | `dvr_recording.h`, `dvr.h` | O DVR: a leitura da gravação e das marcas, e a conversão |
 | `dvr_gpu.h`, `dvr_ai.h`, os `.hlsl` deles e `ai/` | A imagem melhorada, a rede neural e os pesos dela |
@@ -404,27 +414,31 @@ Os comentários do código são em inglês, e muitos nomes ainda são em portugu
   inversão.
 - **A codificação** vai direto ao NVENC, ajustado para latência ultrabaixa: preset P1, taxa constante com um buffer de um quadro,
   uma imagem inteira por segundo e nenhum quadro B. É compatível com o VisorSim, e as taxas indicadas, 0,24 Mb por quadro,
-  arredondadas para a opção seguinte, seguem a proporção que o VisorSim usa a 100 quadros/s. As cores vão em BT.601 ao Visor e em
-  BT.709 ao Tinkerglass.
+  arredondadas para a opção seguinte, seguem a proporção que o VisorSim usa a 100 quadros/s. As cores vão em BT.601 ao PC Sim e em
+  BT.709 ao PC Display.
 - **O relógio** segue o monitor quando a taxa de atualização dele é múltipla dos quadros por segundo, e um temporizador de alta
   resolução quando não é, ou quando a fonte é uma janela. Cada quadro sai no começo do período seguinte, para que o tempo de
   codificar não vire tranco nos óculos. Isso custa um período de latência, 10 ms a 100 quadros/s.
 - **O perfil de energia** existe porque, com pouco a fazer, o driver desacelera a placa, e codificar passa de cerca de 1,3 ms para
   entre 4 e 20 ms por quadro, o que aparece como tranco. O perfil põe o "Power management mode" em "Prefer maximum performance", a
   mesma opção do painel de controle da NVIDIA, só para os dois programas do Goggles Utils.
-- **Para o Tinkerglass**, o vídeo vai pelo USB, sem a rede. Os óculos com o Tinkerglass têm duas interfaces USB iguais, e cada uma
-  atende um programa só. O aplicativo pega a última que estiver livre e deixa a primeira para a página do Tinkerglass no navegador,
-  que pode ficar aberta. O VTX e o LiveView dividem a conexão do aplicativo. Se o USB não dá conta, no máximo quatro quadros
-  esperam, e os seguintes são descartados até uma imagem inteira.
-- **Para o Visor**, o vídeo vai por TCP, à porta 9153 dos óculos. O cabeçalho do [`testing/pcsimtx.py`](../testing/pcsimtx.py) descreve o
-  protocolo. O aplicativo também pede o diagnóstico que o VisorSim mostra, e o exibe se os óculos o mandarem. Nos testes, eles não
-  mandaram.
+- **Para o Tinkerglass, no Goggles 3**, o vídeo vai pelo USB, sem a rede. Os óculos com o Tinkerglass têm duas interfaces USB
+  iguais, e cada uma atende um programa só. O aplicativo pega a última que estiver livre e deixa a primeira para a página do
+  Tinkerglass no navegador, que pode ficar aberta. O VTX e o LiveView dividem a conexão do aplicativo. Se o USB não dá conta, no
+  máximo quatro quadros esperam, e os seguintes são descartados até uma imagem inteira.
+- **Para o Visor**, o vídeo vai por TCP, à porta 9153 dos óculos. O cabeçalho do [`testing/pcsimtx.py`](../testing/pcsimtx.py)
+  descreve o protocolo. O aplicativo também pede o diagnóstico que o VisorSim mostra, e o exibe se os óculos o mandarem. Nos
+  testes, o Visor não mandou.
+- **Para o Goggles N3**, o protocolo é o mesmo, e quem responde é o mod PC Sim N3 do Tinkerglass. Ele manda o diagnóstico. A
+  especificação da DJI diz que a tela desses óculos é de 60 Hz, e 50 e 100 não casam com 60, por isso o aplicativo não os oferece.
+  Os 120 servem para baixar o atraso, porque cada imagem é mais nova quando a tela a pega.
 
 ### A rede USB dos óculos
 
-O LiveView da DJI e o VTX para o Visor usam uma rede que os óculos criam no cabo USB. Eles ficam em `192.168.60.2` e não distribuem
-endereços, então o PC precisa de um fixo: `192.168.60.1/30`, sem gateway. O `/30` manda só quatro endereços pelo cabo. O VisorSim usa
-`/24`, que também alcança os óculos, mas toma a faixa `192.168.60.x` inteira. O aplicativo mostra essa como uma rede a configurar.
+O LiveView da DJI e o VTX para o PC Sim, no Visor ou no Goggles N3, usam uma rede que os óculos criam no cabo USB. Eles ficam em
+`192.168.60.2` e não distribuem endereços, então o PC precisa de um fixo: `192.168.60.1/30`, sem gateway. O `/30` manda só quatro
+endereços pelo cabo. O VisorSim usa `/24`, que também alcança os óculos, mas toma a faixa `192.168.60.x` inteira. O aplicativo
+mostra essa como uma rede a configurar.
 
 O aplicativo acha o adaptador pelo dispositivo USB (`USB\VID_2CA3&PID_0020`), e não pelo nome. O único programa que roda como
 administrador é o `netsh`, do Windows, com o comando que a janela de permissão mostra:
@@ -470,9 +484,16 @@ firmware 01.00.1600.
 | VTX para o Tinkerglass, uma tela Full HD a 100 quadros/s, até 50 Mb/s | 7.744 quadros em duas transmissões, nenhum perdido. Decodificar levou 2,7 ms, e do envio à tela dos óculos passaram 3,6 ms, com 95 % em até 5 ms |
 | LiveView e VTX juntos, pelo Tinkerglass | O LiveView seguiu em 30 imagens por segundo, sem perdas, e o VTX em 100 quadros/s, com 4 a 6 ms do envio à tela |
 | Parar o VTX no PC, e sair do PC Display nos óculos | Os dois funcionam |
+| VTX para o Goggles N3, um simulador a 120 quadros/s, até 50 Mb/s, por quase 4 minutos | 27.819 quadros. Os óculos informaram cerca de 120 recebidos e entregues à tela por segundo, e nenhuma perda |
+| VTX para o Goggles N3 a 60 quadros/s, até 50 Mb/s, por 11 minutos | 39.443 quadros, e os óculos não informaram nenhuma perda |
 
 Os tempos do VTX começam quando o quadro sai do PC. Não incluem a captura, a codificação e o período do relógio. A documentação do
 Screen Cast fala em cerca de 45 imagens por segundo sem o drone e 50 com ele, o que não foi visto aqui.
+
+O Goggles N3 estava com o firmware 01.00.0900 e com o PC Sim N3, o 0.1.2 no teste a 120 quadros/s. Os dois testes foram feitos com
+a versão 0.2.0 do aplicativo, que não tinha um destino para esses óculos: ela transmitia como se fosse ao Visor, com o mesmo
+protocolo. Os números são os que os óculos contam, e não provam que cada quadro foi visto. O atraso não foi medido neles. Para o
+autor, 120 ficou melhor do que 60 para voar num simulador.
 
 A versão do VTX que veio antes deste aplicativo, o pcsim-vtx 0.5.0, mandou uma tela inteira ao PC Sim de óculos de verdade a 100
 quadros/s, com o ponteiro e as medidas.
@@ -480,6 +501,7 @@ quadros/s, com o ponteiro e as medidas.
 ### Só com óculos simulados
 
 - O VTX para o Visor neste aplicativo.
+- O Goggles N3 como um destino próprio, novo na 0.4.0.
 - Gravar o que vem do Screen Cast.
 - Tirar o cabo no meio de uma transmissão para o Tinkerglass.
 - O LiveView a 60 imagens por segundo, gravando, junto com o VTX a 100 quadros/s.

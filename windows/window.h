@@ -143,7 +143,7 @@ void encerrar();
 namespace pagina_vtx {
 HWND criar(HWND pai, const std::wstring& fonte_pedida);
 bool transmitindo();
-bool usando_rede();  // only Visor receives over the goggles network
+bool usando_rede();  // only PC Sim, on Visor or on the N3, receives over the goggles network
 void atender(const janela::Pedido& p);
 void ao_ativar();      // the window came back to the front, or the pages changed
 void ao_mudar_tema();  // or the scale of the screen

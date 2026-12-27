@@ -13,7 +13,7 @@ A recording of the goggles screen may show serial numbers, maps and places. Do n
 
 ## Keeping Visor working
 
-The author moved to Tinkerglass and no longer has Visor on the goggles, so nobody is testing VTX to PC Sim, on Windows
+The author moved to Tinkerglass and no longer has Visor on the goggles, so nobody is testing VTX to Visor, on Windows
 or on Android, and the DVR conversion with the new versions of Visor. If you use it, you can help even without programming:
 
 - When a version of Visor comes out, try what you use and open an issue with the version of Visor, the firmware of the goggles and

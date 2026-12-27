@@ -1,6 +1,6 @@
 // output.h: where VTX sends the video. The engine, in vtx.h, captures, encodes and sets the pace, and hands
-// each frame to one of these; the one that knows how to talk to PC Sim on Visor is visor.h, and to PC Display
-// on Tinkerglass, pcdisplay.h.
+// each frame to one of these; the one that knows how to talk to PC Sim, on Visor or on the N3, is visor.h, and
+// to PC Display on Tinkerglass, pcdisplay.h.
 
 #pragma once
 

@@ -564,6 +564,17 @@ static void autoteste_do_tinkerglass() {
         confere(de_fabrica && prova && !ruins && d.tipo == Destino::VISOR && d.ler("tinkerglass") && d.tipo == Destino::TINKERGLASS && d.host.empty(),
                 "VTX: the target is Tinkerglass, unless Visor is asked for");
     }
+    {
+        Destino d;
+        const bool goggles3 = !d.over_network() && d.frame_rates().size() == 4 && d.frame_rates().best == 100 && std::string(d.id()) == "tinkerglass";
+        const bool n3 = d.ler("tinkerglass-n3") && d.tipo == Destino::TINKERGLASS_N3 && d.over_network() &&
+                        std::vector<int>(d.frame_rates().begin(), d.frame_rates().end()) == std::vector<int>{60, 120} &&
+                        d.frame_rates().best == 120 && std::string(d.id()) == "tinkerglass-n3";
+        const bool prova = d.ler("tinkerglass-n3@127.0.0.1:9153") && d.host == "127.0.0.1" && d.porta == 9153;
+        const bool ruins = d.ler("n3") || d.ler("tinkerglass-n") || d.ler("tinkerglass-n3@");
+        const bool visor = d.ler("visor") && d.over_network() && d.frame_rates().best == 100 && std::string(d.id()) == "visor";
+        confere(goggles3 && n3 && prova && !ruins && visor, "VTX: the Goggles N3 is a target of its own, over the network, at 120 or 60 fps");
+    }
 }
 
 // The values a text takes, in the order formatar reads them: "%s, %.1f" and "%2$.1f: %1$s" give "s f".
@@ -757,6 +768,16 @@ static int autoteste() {
         p = p.com_taxa(24);
         confere(puxou && manteve && p.fps == 100, "bitrates: the bitrate does not take 120 fps away while it is enough for them");
     }
+    {
+        Par p = Par::de(120, 30, GOGGLES_N3_RATES).com_quadros(60);
+        const bool sixty = p.fps == 60 && p.mbps == 16;
+        p = p.com_taxa(24);
+        const bool kept = p.fps == 60 && p.mbps == 24;
+        p = p.com_taxa(30);
+        confere(sixty && kept && p.fps == 120 && p.mbps == 30 && quadros_indicados(10, GOGGLES_N3_RATES) == 60 &&
+                    quadros_indicados(24, GOGGLES_N3_RATES) == 60 && quadros_indicados(50, GOGGLES_N3_RATES) == 120,
+                "bitrates: on the Goggles N3, they lead to 60 or 120 fps, and never to 50 or 100");
+    }
 
     {
         using E = EnderecoIPv4;
@@ -853,9 +874,9 @@ static constexpr Opcao DO_SEND[] = {
     {"--stats", "", N_("the frames per second and, below, the bitrate, in the corner of the goggles, every 5 s")},
     {"--stats-size", "N", N_("their size, in frame pixels, from 12 to 120 (28)")},  // i18n: of the stats on the goggles
     {"--stats-color", "RRGGBB", N_("their color, in hexadecimal (ffffff, white)")},
-    {"--fps", "N", N_("frames per second (100)")},
+    {"--fps", "N", N_("frames per second (100, or 120 with tinkerglass-n3)")},
     {"--mbps", "X", N_("H.264 bitrate, in Mb/s (the recommended one for --fps: 12 at 50, 16 at 60, 24 at 100, 30 at 120)")},
-    {"--target", "D", N_("tinkerglass (the default) or visor; add @H:P for a test receiver")},
+    {"--target", "D", N_("tinkerglass (the default), tinkerglass-n3 (the Goggles N3) or visor; add @H:P for a test receiver")},
     {"--seconds", "S", N_("stops after S seconds")},
     {"--clock", "R", N_("auto, vblank or timer (auto: vblank if the monitor is a multiple of --fps)")},
     {"--output", N_("FILE"), N_("saves the H.264 that was sent")},
@@ -917,8 +938,8 @@ static std::string linguas() {
 
 static void uso() {
     auto paragrafo = [](const std::string& t) { escrever("%s", em_colunas("", 0, t).c_str()); };
-    paragrafo(formatar(tr("goggles-utils-cli %s: receives LiveView from the Goggles 3, and sends them a screen or a window from the PC, "
-                          "through the Tinkerglass PC Display or the Visor PC Sim"), VERSION));
+    paragrafo(formatar(tr("goggles-utils-cli %s: receives LiveView from the Goggles 3, and sends a screen or a window from the PC "
+                          "to them or to the Goggles N3"), VERSION));
     escrever("\n");
     escrever_opcoes("goggles-utils-cli ", COMANDOS);
     escrever("\n%s\n", tr("with any command:"));
@@ -934,8 +955,9 @@ static void uso() {
     escrever("\n");
     paragrafo(tr("Before liveview: with Tinkerglass, just connect the goggles over USB, and Screen Cast opens by itself; with DJI, set up the "
                  "network and, on the goggles, push the 5D button back and turn on Share Liveview to Mobile Device via Wi-Fi."));
-    paragrafo(tr("Before send: with Tinkerglass, just connect the goggles over USB, and PC Display opens by itself; with Visor, open "
-                 "More > PC Sim on them, set up the network, and stop VisorSim."));
+    paragrafo(tr("Before send: with Tinkerglass, just connect the goggles over USB, and PC Display opens by itself; with tinkerglass-n3, "
+                 "open Mods > PC Sim N3 > Open on them and set up the network; with Visor, open More > PC Sim on them, set up the network, and "
+                 "stop VisorSim."));
     escrever("\n");
     paragrafo(tr("The former Portuguese names of the commands and options still work."));
 }
@@ -1156,7 +1178,7 @@ int main(int argc, char** argv) {
     Fonte f;
     f.tipo = Fonte::TELA;
     std::string janela;
-    bool com_mbps = false;
+    bool com_mbps = false, com_fps = false;
     for (int i = 2; i < argc; i++) {
         const std::string a = nome_de_agora(argv[i]);
         auto valor = [&]() -> std::string {
@@ -1181,7 +1203,7 @@ int main(int argc, char** argv) {
             }
             e.cor_medidas = cor;
         }
-        else if (a == "--fps") o.fps = atoi(valor().c_str());
+        else if (a == "--fps") o.fps = atoi(valor().c_str()), com_fps = true;
         else if (a == "--mbps") o.mbps = atof(valor().c_str()), com_mbps = true;
         else if (a == "--seconds") o.segundos = atof(valor().c_str());
         else if (a == "--clock") o.relogio = valor();
@@ -1190,7 +1212,7 @@ int main(int argc, char** argv) {
         else if (a == "--no-diagnostics") o.diagnostico = false;
         else if (a == "--target") {
             if (!o.destino.ler(valor())) {
-                escrever("%s\n", formatar(tr("the target is tinkerglass or visor, with @H:P added for a test receiver, not %s"), argv[i]).c_str());
+                escrever("%s\n", formatar(tr("the target is tinkerglass, tinkerglass-n3 or visor, with @H:P added for a test receiver, not %s"), argv[i]).c_str());
                 return 2;
             }
         }
@@ -1200,6 +1222,7 @@ int main(int argc, char** argv) {
             return 2;
         }
     }
+    if (!com_fps) o.fps = o.destino.frame_rates().best;
     if (!com_mbps) o.mbps = taxa_indicada(o.fps);
     if (o.fps < 1 || o.fps > 240 || o.mbps <= 0 || (o.relogio != "auto" && o.relogio != "vblank" && o.relogio != "timer") ||
         e.tamanho_medidas < TAMANHO_MEDIDAS_MIN || e.tamanho_medidas > TAMANHO_MEDIDAS_MAX) {

@@ -1,6 +1,7 @@
-// vtx.h: the VTX engine, which sends a screen or a window of the PC to the goggles: to PC Display on
-// Tinkerglass or to PC Sim on Visor, on Goggles 3. The app and the command line share it, and what changes from
-// one target to the other is in pcdisplay.h and visor.h.
+// vtx.h: the VTX engine, which sends a screen or a window of the PC to the goggles: on Goggles 3, to PC Display
+// on Tinkerglass or to PC Sim on Visor; on Goggles N3, to PC Sim on Tinkerglass, which speaks the protocol of
+// Visor's. The app and the command line share it, and what changes from one target to the other is in
+// pcdisplay.h and visor.h.
 //
 // The screen is captured through Desktop Duplication, and the window through Windows.Graphics.Capture, which
 // gets it even behind others. The whole image goes into the 1920 x 1080 frame, centered, scaled down only when
@@ -1457,12 +1458,29 @@ inline std::string energia_gravar(bool ligar) {
 // --- The rates ------------------------------------------------------------------------------
 // The frames per second and the video bitrate that the app offers, and the recommended pair between them. The
 // lowest recommended bitrate is 0.24 Mb per frame, rounded up to the next one in the list: 24 Mb/s at 100
-// frames/s and 16 at 60, the same as VisorSim's. The rate at which the screen of the goggles scans has not been
-// measured: the 120 is chosen by hand, and the best for a bitrate goes up to 100.
+// frames/s and 16 at 60, the same as VisorSim's.
 
 inline constexpr int QUADROS_OPCOES[] = {50, 60, 100, 120};
 inline constexpr int TAXAS_OPCOES[] = {10, 12, 16, 20, 24, 30, 32, 40, 50};
-inline constexpr int QUADROS_MELHOR_MAX = 100;
+
+// The frame rates that go with the goggles: the ones offered, in ascending order, and the best one, which is the
+// default and as far as a bitrate pulls them.
+struct FrameRates {
+    const int *first, *last;
+    int best;
+    const int* begin() const { return first; }
+    const int* end() const { return last; }
+    size_t size() const { return size_t(last - first); }
+};
+
+// The rate at which the screen of the Goggles 3 scans has not been measured: the 120 is chosen by hand.
+inline constexpr FrameRates GOGGLES_3_RATES = {std::begin(QUADROS_OPCOES), std::end(QUADROS_OPCOES), 100};
+
+// The screen of the Goggles N3 is a 60 Hz one, by DJI's specification, and 50 and 100 do not divide evenly into it.
+// The 120 is for the delay, because each image is newer when the screen takes it. On real goggles, it was better to
+// fly a simulator with, and PC Sim counted all 120 as handed to the screen, with no Drops.
+inline constexpr int N3_OPTIONS[] = {60, 120};
+inline constexpr FrameRates GOGGLES_N3_RATES = {std::begin(N3_OPTIONS), std::end(N3_OPTIONS), 120};
 
 // The lowest bitrate in the list that gives 0.24 Mb per frame: 12 at 50, 16 at 60, 24 at 100, 30 at 120.
 inline int taxa_indicada(int fps) {
@@ -1471,11 +1489,11 @@ inline int taxa_indicada(int fps) {
     return TAXAS_OPCOES[std::size(TAXAS_OPCOES) - 1];
 }
 
-// The highest frame rate, up to 100, whose recommended bitrate this one reaches; below all of them, the lowest.
-inline int quadros_indicados(int mbps) {
-    int melhor = QUADROS_OPCOES[0];
-    for (int f : QUADROS_OPCOES)
-        if (f <= QUADROS_MELHOR_MAX && taxa_indicada(f) <= mbps) melhor = f;
+// The highest frame rate, up to the best one, whose recommended bitrate this one reaches; below all of them, the lowest.
+inline int quadros_indicados(int mbps, const FrameRates& rates = GOGGLES_3_RATES) {
+    int melhor = *rates.begin();
+    for (int f : rates)
+        if (f <= rates.best && taxa_indicada(f) <= mbps) melhor = f;
     return melhor;
 }
 
@@ -1489,20 +1507,23 @@ struct Par {
     enum Guia { QUADROS, TAXA };
     int fps = 100, mbps = 24;
     Guia guia = QUADROS;
+    FrameRates rates = GOGGLES_3_RATES;
 
     // On opening, with the saved pair: a bitrate above the recommended one was the person's choice.
-    static Par de(int fps, int mbps) { return {fps, mbps, mbps > taxa_indicada(fps) ? TAXA : QUADROS}; }
+    static Par de(int fps, int mbps, const FrameRates& rates = GOGGLES_3_RATES) {
+        return {fps, mbps, mbps > taxa_indicada(fps) ? TAXA : QUADROS, rates};
+    }
 
     Par com_quadros(int f) const {
-        if (guia == TAXA && mbps >= taxa_indicada(f)) return {f, mbps, TAXA};
-        return {f, taxa_indicada(f), QUADROS};
+        if (guia == TAXA && mbps >= taxa_indicada(f)) return {f, mbps, TAXA, rates};
+        return {f, taxa_indicada(f), QUADROS, rates};
     }
 
     Par com_taxa(int m) const {
-        if (guia == QUADROS && m < taxa_indicada(fps)) return {fps, m, QUADROS};
-        int f = quadros_indicados(m);
+        if (guia == QUADROS && m < taxa_indicada(fps)) return {fps, m, QUADROS, rates};
+        int f = quadros_indicados(m, rates);
         if (fps > f && taxa_indicada(fps) <= m) f = fps;
-        return {f, m, TAXA};
+        return {f, m, TAXA, rates};
     }
 };
 
@@ -1510,23 +1531,38 @@ struct Par {
 
 // Where the video goes. Without host, the real goggles; with it, a test receiver.
 struct Destino {
-    enum Tipo { TINKERGLASS, VISOR };
+    enum Tipo { TINKERGLASS, TINKERGLASS_N3, VISOR };  // the first two are Goggles 3 and Goggles N3, and Visor is on Goggles 3
+    static constexpr const char* IDS[] = {"tinkerglass", "tinkerglass-n3", "visor"};
     Tipo tipo = TINKERGLASS;
     std::string host;
     int porta = 0;
 
-    // i18n: goes inside a sentence, as in "transmitting to %s"; without an article
-    const char* nome() const { return tipo == VISOR ? tr("Visor PC Sim") : tr("Tinkerglass PC Display"); }
+    // The name in --target and in the settings.
+    const char* id() const { return IDS[tipo]; }
 
-    std::unique_ptr<Saida> abrir(bool diagnostico) const {
-        if (tipo == VISOR)
-            return std::make_unique<Visor>(host.empty() ? OCULOS : host, porta ? porta : PORTA_PCSIM, diagnostico);
-        return std::make_unique<tinkerglass::PcDisplay>(host, porta);
+    const char* nome() const {
+        switch (tipo) {
+            case VISOR: return tr("Visor PC Sim");  // i18n: goes inside a sentence, as in "transmitting to %s"; without an article
+            case TINKERGLASS_N3: return tr("Tinkerglass PC Sim");  // i18n: goes inside a sentence, as in "transmitting to %s"; without an article
+            default: return tr("Tinkerglass PC Display");  // i18n: goes inside a sentence, as in "transmitting to %s"; without an article
+        }
     }
 
-    // tinkerglass or visor, followed by @H:P for a test receiver.
+    // Whether the video goes over the goggles USB network, which has to be set up.
+    bool over_network() const { return tipo != TINKERGLASS; }
+
+    const FrameRates& frame_rates() const { return tipo == TINKERGLASS_N3 ? GOGGLES_N3_RATES : GOGGLES_3_RATES; }
+
+    std::unique_ptr<Saida> abrir(bool diagnostico) const {
+        if (!over_network()) return std::make_unique<tinkerglass::PcDisplay>(host, porta);
+        const char* refused = tipo == VISOR ? N_("the goggles refused the connection: open More > PC Sim on them")
+                                            : N_("the goggles refused the connection: open Mods > PC Sim N3 > Open on them");
+        return std::make_unique<Visor>(host.empty() ? OCULOS : host, porta ? porta : PORTA_PCSIM, diagnostico, refused);
+    }
+
+    // One of the IDS, followed by @H:P for a test receiver.
     bool ler(const std::string& s) {
-        const int qual = ler_ponta(s, {"tinkerglass", "visor"}, host, porta);
+        const int qual = ler_ponta(s, {IDS[TINKERGLASS], IDS[TINKERGLASS_N3], IDS[VISOR]}, host, porta);
         if (qual >= 0) tipo = (Tipo)qual;
         return qual >= 0;
     }

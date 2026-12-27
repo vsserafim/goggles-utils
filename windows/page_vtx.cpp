@@ -1,6 +1,6 @@
 // page_vtx.cpp: the page that sends an entire screen or the window of a program to the goggles, through PC
-// Display on Tinkerglass or PC Sim on Visor, with the preview of how it lands in the 1920 x 1080 frame, and the
-// transmit button. The source can be switched with the transmission on, without dropping the connection. With
+// Display or PC Sim on Tinkerglass, or PC Sim on Visor, with the preview of how it lands in the 1920 x 1080
+// frame, and the transmit button. The source can be switched with the transmission on, without dropping the connection. With
 // the option checked, the Windows taskbar stays hidden (its "automatically hide") while an entire screen goes
 // to the goggles, and goes back to how it was on stopping. Two other options take to the goggles the mouse
 // pointer and the stats, in the corner, in the chosen size and color, also with the transmission on. The engine
@@ -36,7 +36,6 @@ enum : int {
 };
 constexpr UINT WM_APP_AVISO = WM_APP + 1, WM_APP_MEDIDAS = WM_APP + 2, WM_APP_PAROU = WM_APP + 3;
 constexpr UINT_PTR TIMER_PREVIA = 1;
-const auto& FPS = QUADROS_OPCOES;
 const auto& MBPS = TAXAS_OPCOES;
 // The size and the color of the stats on the goggles, in frame pixels and as 0xRRGGBB.
 constexpr int TAMANHOS[] = {20, 24, 28, 32, 40, 48, 64};
@@ -46,6 +45,10 @@ struct CorNomeada {
 };
 constexpr CorNomeada CORES[] = {{N_(L"White"), 0xffffff}, {N_(L"Yellow"), 0xffff00}, {N_(L"Green"), 0x00ff00}, {N_(L"Cyan"), 0x00ffff},
                                 {N_(L"Orange"), 0xff9900}, {N_(L"Magenta"), 0xff00ff}, {N_(L"Red"), 0xff3333}};
+
+// In the order of Destino::Tipo. They start with the goggles, which is what the person knows: PC Sim alone would not
+// tell the two mods apart.
+const wchar_t* TARGETS[] = {L"Goggles 3: Tinkerglass (PC Display)", L"Goggles N3: Tinkerglass (PC Sim)", L"Goggles 3: Visor (PC Sim)"};
 
 struct Item {  // a row of the list
     Fonte::Tipo tipo;
@@ -421,14 +424,23 @@ Destino destino() {
     return d.tipo == g.prova.tipo && !g.prova.host.empty() ? g.prova : d;
 }
 
+const wchar_t* instruction(Destino::Tipo target) {
+    switch (target) {
+        case Destino::VISOR:
+            // i18n: a single line, best under 105 characters; Transmit is the button
+            return tr(L"On the goggles, open More > PC Sim. Here, choose what to send and click Transmit.");
+        case Destino::TINKERGLASS_N3:
+            // i18n: a single line, best under 105 characters; Transmit is the button; tinkerglass is a row of the goggles menu
+            return tr(L"On the goggles, in the tinkerglass row, open Mods > PC Sim N3 > Open. Here, click Transmit.");
+        default:
+            // i18n: a single line, best under 105 characters; Transmit is the button
+            return tr(L"Connect the goggles over USB and click Transmit: PC Display opens on them by itself, no network needed.");
+    }
+}
+
 // With the transmission stopped, what is left to do, which depends on the target.
 void mostrar_instrucao() {
-    if (g.situacao != Situacao::PARADO) return;
-    // i18n: a single line, best under 105 characters; Transmit is the button
-    const wchar_t* visor = tr(L"On the goggles, open More > PC Sim. Here, choose what to send and click Transmit.");
-    // i18n: a single line, best under 105 characters; Transmit is the button
-    const wchar_t* tinkerglass = tr(L"Connect the goggles over USB and click Transmit: PC Display opens on them by itself, no network needed.");
-    escrever(g.faixa.medidas, destino().tipo == Destino::VISOR ? visor : tinkerglass);
+    if (g.situacao == Situacao::PARADO) escrever(g.faixa.medidas, instruction(destino().tipo));
 }
 
 int indice_de(const int* lista, size_t n, int valor, int padrao) {
@@ -446,10 +458,25 @@ int mais_perto(const int* lista, size_t n, int valor) {
     return lista[melhor];
 }
 
+// The settings with the frame rate and the bitrate. The N3 has its own, so that going to it and back leaves the
+// ones of the Goggles 3 as they were.
+struct RateSettings {
+    const wchar_t *fps, *mbps;
+};
+
+RateSettings rate_settings() {
+    if (destino().tipo == Destino::TINKERGLASS_N3) return {L"FpsN3", L"MbpsN3"};
+    return {L"Fps", L"Mbps"};
+}
+
+// The list only has the frame rates that the target takes, in the order of its frame_rates().
+int chosen_fps() { return destino().frame_rates().begin()[std::max(0, ComboBox_GetCurSel(g.fps))]; }
+
 void salvar_ajustes() {
-    gravar_texto(L"Destino", destino().tipo == Destino::VISOR ? L"visor" : L"tinkerglass");
-    gravar_dword(L"Fps", (DWORD)FPS[std::max(0, ComboBox_GetCurSel(g.fps))]);
-    gravar_dword(L"Mbps", (DWORD)MBPS[std::max(0, ComboBox_GetCurSel(g.mbps))]);
+    gravar_texto(L"Destino", larga(destino().id()));
+    const RateSettings rates = rate_settings();
+    gravar_dword(rates.fps, (DWORD)chosen_fps());
+    gravar_dword(rates.mbps, (DWORD)MBPS[std::max(0, ComboBox_GetCurSel(g.mbps))]);
     gravar_dword(L"SoConteudo", so_conteudo() ? 1 : 0);
     gravar_dword(L"Cursor", com_cursor() ? 1 : 0);
     gravar_dword(L"MedidasNosOculos", com_medidas_oculos() ? 1 : 0);
@@ -461,15 +488,27 @@ void salvar_ajustes() {
 }
 
 void mostrar_par() {
-    ComboBox_SetCurSel(g.fps, indice_de(FPS, std::size(FPS), g.par.fps, 0));
+    ComboBox_SetCurSel(g.fps, indice_de(g.par.rates.begin(), g.par.rates.size(), g.par.fps, 0));
     ComboBox_SetCurSel(g.mbps, indice_de(MBPS, std::size(MBPS), g.par.mbps, 0));
+}
+
+// What depends on the target: the frame rates offered, the pair saved for it and what is left to do.
+void show_target() {
+    const FrameRates& rates = destino().frame_rates();
+    ComboBox_ResetContent(g.fps);
+    for (int v : rates) ComboBox_AddString(g.fps, std::to_wstring(v).c_str());
+    const RateSettings saved = rate_settings();
+    const int fps = mais_perto(rates.begin(), rates.size(), (int)ler_dword(saved.fps, (DWORD)rates.best));
+    g.par = Par::de(fps, mais_perto(MBPS, std::size(MBPS), (int)ler_dword(saved.mbps, (DWORD)taxa_indicada(fps))), rates);
+    mostrar_par();
+    mostrar_instrucao();
 }
 
 // What the person chose in one of the two adjusts the other, through Par, from vtx.h. ComboBox_SetCurSel does
 // not send CBN_SELCHANGE, so the one that was adjusted does not adjust the other back.
 void ao_trocar_taxa(int id) {
     if (id == ID_FPS)
-        g.par = g.par.com_quadros(FPS[std::max(0, ComboBox_GetCurSel(g.fps))]);
+        g.par = g.par.com_quadros(chosen_fps());
     else
         g.par = g.par.com_taxa(MBPS[std::max(0, ComboBox_GetCurSel(g.mbps))]);
     mostrar_par();
@@ -515,7 +554,7 @@ void iniciar() {
     salvar_ajustes();
     g.fonte_atual = fonte_do_item(*it);
     auto e = std::make_unique<Envio>();
-    e->o.fps = FPS[std::max(0, ComboBox_GetCurSel(g.fps))];
+    e->o.fps = chosen_fps();
     e->o.mbps = MBPS[std::max(0, ComboBox_GetCurSel(g.mbps))];
     e->o.destino = destino();
     e->o.periodo_medidas = 1;
@@ -629,8 +668,8 @@ void dispor(int largura, int altura) {
     int y = 36 + pa + 6;
     por(g.encaixe, x, y, COLUNA, encaixe);
     y += encaixe + 4;
-    por(g.r_destino, x, y + 4, 100, 20);
-    por(g.destino, x + COLUNA - 200, y, 200, 300);
+    por(g.r_destino, x, y + 4, 90, 20);
+    por(g.destino, x + COLUNA - 246, y, 246, 300);
     y += 34;
     por(g.r_fps, x, y + 4, 180, 20);
     por(g.fps, x + COLUNA - 120, y, 120, 300);
@@ -694,19 +733,17 @@ void criar_controles() {
     g.encaixe = rotulo(h, L"", Tom::SUAVE);
     g.r_destino = rotulo(h, tr(L"Target"));
     g.destino = opcoes(h, ID_DESTINO);
-    for (const wchar_t* d : {L"Tinkerglass (PC Display)", L"Visor (PC Sim)"}) ComboBox_AddString(g.destino, d);  // in the order of Tipo
-    ComboBox_SetCurSel(g.destino, ler_texto(L"Destino") == L"visor" ? Destino::VISOR : Destino::TINKERGLASS);
+    for (const wchar_t* t : TARGETS) ComboBox_AddString(g.destino, t);
+    {
+        Destino saved;  // stays on the default one if there is none, or if it is unknown
+        saved.ler(utf8(ler_texto(L"Destino")));
+        ComboBox_SetCurSel(g.destino, saved.tipo);
+    }
     g.r_fps = rotulo(h, tr(L"Frames per second"));
     g.fps = opcoes(h, ID_FPS);
-    for (int v : FPS) ComboBox_AddString(g.fps, std::to_wstring(v).c_str());
     g.r_mbps = rotulo(h, tr(L"Bitrate (Mb/s)"));
     g.mbps = opcoes(h, ID_MBPS);
     for (int v : MBPS) ComboBox_AddString(g.mbps, std::to_wstring(v).c_str());
-    {
-        const int fps = mais_perto(FPS, std::size(FPS), (int)ler_dword(L"Fps", 100));
-        g.par = Par::de(fps, mais_perto(MBPS, std::size(MBPS), (int)ler_dword(L"Mbps", taxa_indicada(fps))));
-        mostrar_par();
-    }
     // i18n: a checkbox, best under 45 characters
     g.conteudo = caixa(h, tr(L"Only the window contents, without the frame"), ID_CONTEUDO, ler_dword(L"SoConteudo", 1) != 0);
     // i18n: a checkbox, best under 45 characters
@@ -752,7 +789,7 @@ LRESULT CALLBACK procedimento(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             atualizar_lista();
             atualizar_controles();
             g.faixa.mostrar(Tom::NORMAL, tr(L"Stopped"));
-            mostrar_instrucao();
+            show_target();
             SetTimer(h, TIMER_PREVIA, 500, nullptr);
             return 0;
         case WM_SIZE: dispor(LOWORD(lp), HIWORD(lp)); return 0;
@@ -776,7 +813,7 @@ LRESULT CALLBACK procedimento(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                 case ID_DESTINO:
                     if (HIWORD(wp) == CBN_SELCHANGE) {
                         g.prova = {};
-                        mostrar_instrucao();
+                        show_target();
                         salvar_ajustes();
                     }
                     break;
@@ -899,16 +936,16 @@ HWND criar(HWND pai, const std::wstring& fonte_pedida) {
 
 bool transmitindo() { return g.situacao != Situacao::PARADO; }
 
-bool usando_rede() { return transmitindo() && g.envio->o.destino.tipo == Destino::VISOR; }
+bool usando_rede() { return transmitindo() && g.envio->o.destino.over_network(); }
 
 void atender(const Pedido& p) {
     if (!p.destino.empty() && g.situacao == Situacao::PARADO) {
         if (!g.prova.ler(p.destino)) {
-            g.faixa.mostrar(Tom::RUIM, larga(formatar(tr("The target is tinkerglass or visor, not %s"), p.destino.c_str())));
+            g.faixa.mostrar(Tom::RUIM, larga(formatar(tr("The target is tinkerglass, tinkerglass-n3 or visor, not %s"), p.destino.c_str())));
             return;  // without transmitting to another one in its place
         }
         ComboBox_SetCurSel(g.destino, g.prova.tipo);
-        mostrar_instrucao();
+        show_target();
     }
     if (!p.fonte.empty()) {
         atualizar_lista();

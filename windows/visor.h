@@ -1,10 +1,13 @@
 // visor.h: the VTX output to PC Sim on Visor, over TCP, on the USB network of the goggles. The protocol is in
-// the header of testing/pcsimtx.py, the Python prototype that came before, with the simulated receiver.
+// the header of testing/pcsimtx.py, the Python prototype that came before, with the simulated receiver. PC Sim on
+// Tinkerglass, on Goggles N3, speaks the same one; it sends no VSCAN, so its Scanout stays at "--".
 
 #pragma once
 
 #include "usb_network.h"
 #include "output.h"
+
+#include <mstcpip.h>
 
 #include <cstring>
 #include <mutex>
@@ -81,8 +84,9 @@ struct Visor : Saida {
     std::string host;
     int porta;
     bool com_diagnostico;
+    const char* refused;  // what to say when nobody listens on the port: how to open the receiver, in English
 
-    Visor(std::string h, int p, bool d) : host(std::move(h)), porta(p), com_diagnostico(d) {}
+    Visor(std::string h, int p, bool d, const char* r) : host(std::move(h)), porta(p), com_diagnostico(d), refused(r) {}
     ~Visor() override { fechar(); }
 
     std::string descrever() const override {
@@ -128,6 +132,11 @@ struct Visor : Saida {
         s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
         u_long sem_bloquear = 1;
         ioctlsocket(s, FIONBIO, &sem_bloquear);
+        // Windows insists on a closed port for 2 s before reporting the refusal, longer than the wait below, and what
+        // to open on the goggles would never be said. The one who insists is the engine, which calls this again.
+        TCP_INITIAL_RTO_PARAMETERS once = {TCP_INITIAL_RTO_UNSPECIFIED_RTT, TCP_INITIAL_RTO_NO_SYN_RETRANSMISSIONS};
+        DWORD unused = 0;
+        WSAIoctl(s, SIO_TCP_INITIAL_RTO, &once, sizeof once, nullptr, 0, &unused, nullptr, nullptr);
         int rc = connect(s, r->ai_addr, (int)r->ai_addrlen);
         freeaddrinfo(r);
         if (rc == SOCKET_ERROR && WSAGetLastError() != WSAEWOULDBLOCK) {
@@ -150,7 +159,7 @@ struct Visor : Saida {
             return TENTAR_DE_NOVO;
         }
         if (FD_ISSET(s, &e) || so != 0) {
-            erro = so == WSAECONNREFUSED ? tr("the goggles refused the connection: open More > PC Sim on them")
+            erro = so == WSAECONNREFUSED ? tr(refused)
                                          : formatar(tr("the connection failed (Winsock %d)"), so);
             fechar();
             return TENTAR_DE_NOVO;

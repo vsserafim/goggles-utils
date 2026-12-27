@@ -1,13 +1,13 @@
 // window.cpp: the Goggles Utils app (goggles-utils.exe). One window with four pages: LiveView, which shows
 // and records what the goggles show; VTX, which sends them a screen or a window of the PC; DVR, which converts
 // the recordings of the analog video; and the diagnostics, with the log of the three. At the bottom of all of them,
-// the goggles USB network, the one of DJI's LiveView and of VTX with Visor. Changing pages does not interrupt the
+// the goggles USB network, the one of DJI's LiveView and of VTX to PC Sim. Changing pages does not interrupt the
 // other one. Closed on the VTX page, while transmitting or in the middle of a conversion, the window goes to the
 // Windows tray, and the app keeps running.
 //
 // On the command line: --source screen:N (N as goggles-utils-cli list numbers it, from 0),
 // --source window:TEXT (part of the title) or --source program:NAME.exe, --transmit, --stop and
-// --target tinkerglass or visor (and @H:P after it, for a test receiver), for VTX; --connect and
+// --target tinkerglass, tinkerglass-n3 or visor (and @H:P after it, for a test receiver), for VTX; --connect and
 // --liveview-source tinkerglass or dji (and @H:P after it), for LiveView; and --lang, with the language for this run.
 // The Portuguese names, the former ones, work too. With the app already open, the second call passes its
 // arguments on to it, and the source changes with the transmission on.
