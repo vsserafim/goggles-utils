@@ -3,6 +3,25 @@
 One version for Windows and Android, the one in the `VERSION` file. Versions 0.1.0 and 0.2.0, only
 for Windows, came before this repository, and their installers are not here.
 
+## 0.4.0 - 2026-12-26
+
+VTX to the Goggles N3. The Android app is the same as in 0.3.0, with the new number.
+
+**New**
+
+- Windows: **VTX** sends to the **Goggles N3**, with Tinkerglass and the [PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3)
+  mod, by the same author. It is a target of its own, **Goggles N3: Tinkerglass (PC Sim)**, or `--target tinkerglass-n3`, at 120
+  frames per second and 30 Mb/s by default, or at 60. Its frames per second and bitrate are kept apart from those of the Goggles 3.
+
+**Changed**
+
+- Windows: the names in the **Target** list start with the goggles: **Goggles 3: Tinkerglass (PC Display)**,
+  **Goggles N3: Tinkerglass (PC Sim)** and **Goggles 3: Visor (PC Sim)**. The saved target stays.
+
+**Fixed**
+
+- Windows: with PC Sim closed on the goggles, VTX said that they did not answer. Now it says what to open on them.
+
 ## 0.3.0 - 2026-12-25
 
 The first version published here, and the first one with the Android app.

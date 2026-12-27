@@ -10,7 +10,7 @@
 
 </div>
 
-**Goggles Utils** è un'app gratuita e open source che collega i DJI Goggles 3 al tuo PC con il solo cavo USB-C. Porta lo schermo del tuo PC dentro gli occhiali, mostra e registra sul PC ciò che mostrano gli occhiali e trasforma le registrazioni del DVR analogico in video belli da vedere. Funziona con **Tinkerglass** e con **Visor**, e LiveView funziona anche con il firmware originale DJI. Sui **Goggles N3** funziona anche VTX, con Tinkerglass.
+**Goggles Utils** è un'app gratuita e open source che collega i DJI Goggles 3 al tuo PC con il solo cavo USB-C. Porta lo schermo del tuo PC dentro gli occhiali, mostra e registra sul PC ciò che mostrano gli occhiali e trasforma le registrazioni del DVR analogico in video belli da vedere. Funziona con **Tinkerglass** e con **Visor**, e LiveView funziona anche con il firmware originale DJI. Sui **Goggles N3** funziona anche VTX, con Tinkerglass e [PC Sim N3](https://github.com/vsserafim/tinkerglass-mod-pcsim-n3), una mod dello stesso autore.
 
 <p align="center"><img src="docs/images/vtx.png" width="820" alt="VTX"><br><sub>VTX su Windows. Le immagini di questa pagina usano occhiali simulati e un volo disegnato, con l'app in inglese.</sub></p>
 
