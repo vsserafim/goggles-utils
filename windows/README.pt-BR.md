@@ -484,14 +484,14 @@ firmware 01.00.1600.
 | VTX para o Tinkerglass, uma tela Full HD a 100 quadros/s, até 50 Mb/s | 7.744 quadros em duas transmissões, nenhum perdido. Decodificar levou 2,7 ms, e do envio à tela dos óculos passaram 3,6 ms, com 95 % em até 5 ms |
 | LiveView e VTX juntos, pelo Tinkerglass | O LiveView seguiu em 30 imagens por segundo, sem perdas, e o VTX em 100 quadros/s, com 4 a 6 ms do envio à tela |
 | Parar o VTX no PC, e sair do PC Display nos óculos | Os dois funcionam |
-| VTX para o Goggles N3, um simulador a 120 quadros/s, até 50 Mb/s, por quase 4 minutos | 27.819 quadros. Os óculos informaram cerca de 120 recebidos e entregues à tela por segundo, e nenhuma perda |
+| VTX para o Goggles N3, um simulador a 120 quadros/s, por 6 minutos a 30 Mb/s e 4 minutos a 50 Mb/s | 74.461 quadros. Os óculos informaram cerca de 120 recebidos e entregues à tela por segundo, e nenhuma perda |
 | VTX para o Goggles N3 a 60 quadros/s, até 50 Mb/s, por 11 minutos | 39.443 quadros, e os óculos não informaram nenhuma perda |
 
 Os tempos do VTX começam quando o quadro sai do PC. Não incluem a captura, a codificação e o período do relógio. A documentação do
 Screen Cast fala em cerca de 45 imagens por segundo sem o drone e 50 com ele, o que não foi visto aqui.
 
-O Goggles N3 estava com o firmware 01.00.0900 e com o PC Sim N3, o 0.1.2 no teste a 120 quadros/s. Os dois testes foram feitos com
-a versão 0.2.0 do aplicativo, que não tinha um destino para esses óculos: ela transmitia como se fosse ao Visor, com o mesmo
+O Goggles N3 estava com o firmware 01.00.0900. O teste a 120 quadros/s foi feito com a versão 0.4.0 e o PC Sim N3 0.1.2. O de 60 foi
+feito com a versão 0.2.0, que não tinha um destino para esses óculos: ela transmitia como se fosse ao Visor, com o mesmo
 protocolo. Os números são os que os óculos contam, e não provam que cada quadro foi visto. O atraso não foi medido neles. Para o
 autor, 120 ficou melhor do que 60 para voar num simulador.
 
@@ -501,7 +501,6 @@ quadros/s, com o ponteiro e as medidas.
 ### Só com óculos simulados
 
 - O VTX para o Visor neste aplicativo.
-- O Goggles N3 como um destino próprio, novo na 0.4.0.
 - Gravar o que vem do Screen Cast.
 - Tirar o cabo no meio de uma transmissão para o Tinkerglass.
 - O LiveView a 60 imagens por segundo, gravando, junto com o VTX a 100 quadros/s.

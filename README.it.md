@@ -76,7 +76,7 @@
 | Sorgente DJI, senza l'intervento di alcun mod | – | LiveView in 1080p a 30 fps |
 | **Visor**, PC Sim | Numero non annotato, prova del 7 dicembre 2026 | VTX a 100 fps, ma con pcsim-vtx, l'app che ha preceduto questa. Goggles Utils ha trasmesso solo a un PC Sim simulato |
 | **Visor**, DVR analogico | – | Due registrazioni NTSC intere convertite |
-| **Goggles N3**, PC Sim N3 | 0.1.2, con il firmware DJI 01.00.0900 | VTX in 1080p a 120 fps per quasi 4 minuti, il 26 dicembre 2026: 27.819 frame, e gli occhiali non hanno segnalato perdite. A trasmettere è stata la versione 0.2.0, come Visor, che usa lo stesso protocollo |
+| **Goggles N3**, PC Sim N3 | 0.1.2, con il firmware DJI 01.00.0900 | VTX in 1080p a 120 fps, il 26 e il 27 dicembre 2026: 74.461 frame in 10 minuti, e gli occhiali non hanno segnalato perdite |
 
 Gli occhiali sono quelli dell'autore. Su Windows 11, tutto ha funzionato con occhiali simulati. L'app per Android ha funzionato con Tinkerglass su questi occhiali, da un tablet con Android 17, ma non è stato misurato nulla. Se provi qualcosa che non è qui, [raccontaci com'è andata](https://github.com/vsserafim/goggles-utils/issues). La [guida per Windows](windows/README.md#measured-results), in inglese, ha tutti i numeri.
 

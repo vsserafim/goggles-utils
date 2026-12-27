@@ -76,7 +76,7 @@ O **Goggles Utils** é um aplicativo gratuito e de código aberto que liga os DJ
 | Fonte da DJI, sem a participação de nenhum mod | – | LiveView em 1080p a 30 quadros/s |
 | **Visor**, PC Sim | Número não anotado, teste de 7 de dezembro de 2026 | VTX a 100 quadros/s, mas com o pcsim-vtx, o aplicativo que veio antes deste. O Goggles Utils em si só transmitiu a um PC Sim simulado |
 | **Visor**, DVR analógico | – | Duas gravações NTSC inteiras convertidas |
-| **Goggles N3**, PC Sim N3 | 0.1.2, no firmware 01.00.0900 da DJI | VTX em 1080p a 120 quadros/s por quase 4 minutos, em 26 de dezembro de 2026: 27.819 quadros, e os óculos não informaram nenhuma perda. Quem mandou foi a versão 0.2.0, como Visor, que usa o mesmo protocolo |
+| **Goggles N3**, PC Sim N3 | 0.1.2, no firmware 01.00.0900 da DJI | VTX em 1080p a 120 quadros/s, em 26 e 27 de dezembro de 2026: 74.461 quadros em 10 minutos, e os óculos não informaram nenhuma perda |
 
 Os óculos são os do autor. No Windows 11, tudo passou com óculos simulados. O aplicativo do Android funcionou com o Tinkerglass nestes óculos, num tablet com o Android 17, mas nada foi medido. Se você experimentar algo que não está aqui, [conte como foi](https://github.com/vsserafim/goggles-utils/issues). O [guia do Windows](windows/README.pt-BR.md#resultados-medidos) tem todos os números.
 

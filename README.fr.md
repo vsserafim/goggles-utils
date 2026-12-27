@@ -76,7 +76,7 @@
 | Source DJI, sans qu'aucun mod intervienne | – | LiveView en 1080p à 30 ips |
 | **Visor**, PC Sim | Numéro non relevé, test du 7 décembre 2026 | VTX à 100 ips, mais avec pcsim-vtx, l'application qui a précédé celle-ci. Goggles Utils lui-même n'a transmis qu'à un PC Sim simulé |
 | **Visor**, DVR analogique | – | Deux enregistrements NTSC entiers convertis |
-| **Goggles N3**, PC Sim N3 | 0.1.2, avec le firmware DJI 01.00.0900 | VTX en 1080p à 120 ips pendant près de 4 minutes, le 26 décembre 2026 : 27 819 images, et le casque n'a signalé aucune perte. L'envoi venait de la version 0.2.0, en tant que Visor, qui utilise le même protocole |
+| **Goggles N3**, PC Sim N3 | 0.1.2, avec le firmware DJI 01.00.0900 | VTX en 1080p à 120 ips, les 26 et 27 décembre 2026 : 74 461 images en 10 minutes, et le casque n'a signalé aucune perte |
 
 Le casque est celui de l'auteur. Sous Windows 11, tout a fonctionné avec un casque simulé. L'application Android a fonctionné avec Tinkerglass sur ce casque, depuis une tablette sous Android 17, mais rien n'a été mesuré. Si vous essayez quelque chose qui n'est pas ici, [dites-nous comment ça s'est passé](https://github.com/vsserafim/goggles-utils/issues). Le [guide Windows](windows/README.md#measured-results), en anglais, contient tous les chiffres.
 

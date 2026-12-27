@@ -490,16 +490,16 @@ The Tinkerglass tests used version 0.5.0-dev-965db8e0, with Screen Cast 0.6.1 an
 | VTX to Tinkerglass, a Full HD screen at 100 fps, up to 50 Mb/s | 7,744 frames in two transmissions, none lost. Decoding took 2.7 ms, and 3.6 ms passed from sending to the screen of the goggles, with 95 % within 5 ms |
 | LiveView and VTX together, through Tinkerglass | LiveView stayed at 30 pictures per second without losses, and VTX at 100 fps, with 4 to 6 ms from sending to the screen |
 | Stopping VTX on the PC, and leaving PC Display on the goggles | Both work |
-| VTX to the Goggles N3, a simulator at 120 fps, up to 50 Mb/s, for almost 4 minutes | 27,819 frames. The goggles reported about 120 received and handed to the screen per second, and no drops |
+| VTX to the Goggles N3, a simulator at 120 fps, for 6 minutes at 30 Mb/s and 4 minutes at 50 Mb/s | 74,461 frames. The goggles reported about 120 received and handed to the screen per second, and no drops |
 | VTX to the Goggles N3 at 60 fps, up to 50 Mb/s, for 11 minutes | 39,443 frames, and the goggles reported no drops |
 
 The VTX times start when the frame leaves the PC. They do not include the capture, the encoding and the period of the clock. The
 Screen Cast documentation mentions about 45 pictures per second without the drone and 50 with it, which was not seen here.
 
-The Goggles N3 had firmware 01.00.0900 and PC Sim N3, 0.1.2 in the test at 120 fps. Both tests were made with version 0.2.0 of the
-app, which had no target for them: it was sending as if to Visor, with the same protocol. The numbers are the ones that
-the goggles count, and do not prove that every frame was seen. The delay was not measured on them. To the author, 120 was better
-than 60 to fly a simulator with.
+The Goggles N3 had firmware 01.00.0900. The test at 120 fps was made with version 0.4.0 and PC Sim N3 0.1.2. The one at 60 fps was
+made with version 0.2.0, which had no target for them: it was sending as if to Visor, with the same protocol. The numbers are the
+ones that the goggles count, and do not prove that every frame was seen. The delay was not measured on them. To the author, 120
+was better than 60 to fly a simulator with.
 
 The version of VTX that came before this app, pcsim-vtx 0.5.0, sent an entire screen to the PC Sim of real goggles at 100 fps, with
 the pointer and the numbers.
@@ -507,7 +507,6 @@ the pointer and the numbers.
 ### Only with simulated goggles
 
 - VTX to Visor in this app.
-- The Goggles N3 as a target of its own, new in 0.4.0.
 - Recording what comes from Screen Cast.
 - Unplugging the cable during a transmission to Tinkerglass.
 - LiveView at 60 pictures per second, recording, together with VTX at 100 fps.
